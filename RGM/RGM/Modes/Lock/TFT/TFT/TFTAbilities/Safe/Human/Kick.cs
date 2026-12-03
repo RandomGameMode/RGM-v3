@@ -7,7 +7,7 @@ namespace RGM.Modes.Lock.TFT.Safe.Human;
 [TFTAbility("태권도", "능력 키(ALT)를 눌러 발차기를 할 수 있습니다. 부위별로 데미지가 다르게 적용됩니다.", TFTAbilityLevel.Safe, TFTAbilityCategory.Human, TFTAbilityPoint.ALT, TFTAbilityType.Kick, "💫")]
 public class Kick : TFTAbility
 {
-    private const float MeleeDamage = 750f;
+    private const float MeleeDamage = 75f;
     private static int _meleeCooldown;
 
     public override void OnEnabled()
@@ -31,7 +31,7 @@ public class Kick : TFTAbility
 
         var damage = DmgCalc(hit?.transform.name);
 
-        if (player.IsScp) damage *= 4;
+        if (player.IsScp) damage *= 2;
 
         Hitmarker.SendHitmarkerDirectly(ev.Player.ReferenceHub, damage / MeleeDamage);
         player.Hit(ev.Player, damage);

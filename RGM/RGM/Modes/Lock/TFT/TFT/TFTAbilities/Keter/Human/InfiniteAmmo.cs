@@ -4,7 +4,7 @@ using Exiled.Events.EventArgs.Player;
 
 namespace RGM.Modes.Lock.TFT.Keter.Human;
 
-[TFTAbility("무한 탄환", "탄약이 무제한이 되며, 탄약을 소모하는 무기의 최종 데미지가 30% 증가합니다.",
+[TFTAbility("무한 탄환", "탄약이 무제한이 되며, 탄약을 소모하는 무기의 최종 데미지가 50% 증가합니다.",
     TFTAbilityLevel.Keter, TFTAbilityCategory.Human, TFTAbilityPoint.Continuous, TFTAbilityType.InfiniteAmmo, "❓")]
 public class InfiniteAmmo : TFTAbility
 {
@@ -62,7 +62,7 @@ public class InfiniteAmmo : TFTAbility
         if (!HitboxIdentity.IsEnemy(ev.Attacker.ReferenceHub, ev.Player.ReferenceHub)) return;
         if (ev.Player.CurrentItem.Type is ItemType.SCP1509 or ItemType.Jailbird) return;
 
-        ev.DamageHandler.Damage *= 1.3f;
+        ev.DamageHandler.Damage *= 1.5f;
     }
 
     private void OnChargingJailbird(ChargingJailbirdEventArgs ev)

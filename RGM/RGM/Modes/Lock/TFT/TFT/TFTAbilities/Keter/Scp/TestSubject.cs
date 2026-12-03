@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace RGM.Modes.Lock.TFT.Keter.Scp;
 
-[TFTAbility("실험체", "크기가 35% 작아집니다. 추가로 3초당 5의 체력을 회복합니다.", 
+[TFTAbility("실험체", "크기가 35% 작아집니다. 추가로 초당 2 체력을 회복합니다.", 
     TFTAbilityLevel.Keter, TFTAbilityCategory.Scp, TFTAbilityPoint.Continuous, TFTAbilityType.TestSubject, "😡")]
 public class TestSubject : TFTAbility
 {
@@ -26,8 +26,8 @@ public class TestSubject : TFTAbility
     {
         while (Owner.IsAlive)
         {
-            Owner.Heal(5);
-            yield return Timing.WaitForSeconds(3);
+            Owner.Heal(2);
+            yield return Timing.WaitForSeconds(1);
         }
     }
 }
