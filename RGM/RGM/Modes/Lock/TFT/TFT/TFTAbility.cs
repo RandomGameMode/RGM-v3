@@ -357,4 +357,8 @@ public enum TFTAbilityType
     ResolveProblem2, // 문제 해결사+
     // SCP-096
     RoaringSound, // 괴성
+    // SCP-106,
+    Return, // 회귀
+    // SCP-173
+    LightningFast, // 전광석화
 }
