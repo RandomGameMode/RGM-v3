@@ -132,6 +132,9 @@ public static class TFTBattle
         foreach (var player in players ?? PlayerManager.List.Where(x =>
                      x.IsAlive && x.GetAbilities().Count() < (Encounter == RoleTypeId.Scp0492 ? 4 : 3)))
         {
+            if (Selections.ContainsKey(player))
+                continue;
+
             var playerLevel = level;
 
             switch (Encounter)
@@ -148,6 +151,10 @@ public static class TFTBattle
                     break;
             }
 
+            var pendingUpgrade = player.GetAbilities().LastOrDefault(x => x.NextUpgradeLevel.HasValue);
+            if (pendingUpgrade != null)
+                playerLevel = pendingUpgrade.NextUpgradeLevel.Value;
+
             var tftAbilityDatas = player.GetValidAbilities(playerLevel);
             Dictionary<TFTAbilityType, int> abilities = new();
 
@@ -157,6 +164,8 @@ public static class TFTBattle
                 continue;
 
             player.StartSelect(abilities, Math.Min(2, abilities.Count));
+            if (pendingUpgrade != null)
+                pendingUpgrade.NextUpgradeLevel = null;
             started = true;
         }
 

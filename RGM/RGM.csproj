@@ -597,11 +597,17 @@
     <Compile Include="RGM\Modes\Lock\TFT\EventArgs\PlayerEvents.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\IEnumerators\Base.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\All\Fortunate.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\All\Mutation2.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Human\Breach.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Human\DefenseBreak.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Human\Miniaturization2.cs" />
-    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\DefenseBreak.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\FallenSword.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\Miniaturization3.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Special\Scp049\CodeBlue.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Special\Scp096\StarTearing.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Special\Scp106\ReturnTFT.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Special\Scp173\LightningFastTFT.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Safe\All\Mutation1.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTInputSetting.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTSetting.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTBattle.cs" />
@@ -638,7 +644,6 @@
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp096\Enraging.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp096\OutSider.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp096\Seer.cs" />
-    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp096\StarTearing.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp106\Capture.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp106\Swamp.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp173\Blink.cs" />
