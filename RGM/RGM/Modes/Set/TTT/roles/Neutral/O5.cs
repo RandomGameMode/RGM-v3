@@ -1,12 +1,4 @@
 ﻿using Exiled.Events.EventArgs.Player;
-using MEC;
-using PlayerRoles;
-using RGM.Modes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using static RGM.Modes.TTT;
 
 namespace RGM.Modes.TTTRoles;
@@ -33,6 +25,7 @@ public class O5 : TttRole
     }
     private void OnDied(DiedEventArgs ev)
     {
+        if (ev.Player != Owner) return;
         Owner.RankName = $"{Name}";
         Owner.RankColor = Instance._teamRankColors[RoleType];
     }

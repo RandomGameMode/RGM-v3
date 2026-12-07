@@ -1,13 +1,7 @@
 ﻿using Exiled.API.Features;
 using Exiled.Events.EventArgs.Player;
 using MEC;
-using PlayerRoles;
 using RGM.API.Features;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UnityEngine;
 using static RGM.Modes.TTT;
 using static RGM.Variables.Variable;
@@ -47,7 +41,7 @@ public class Traitor : TttRole
         if (ev.Player != Owner) return;
         if (_isInstantKillOnCooldown) return;
         if (!ev.Player.TryGetLookPlayer(3, out Player t, out RaycastHit? hit)) return;
-        if (!Instance._playerRoles.TryGetValue(t, out var targetRole) || targetRole.Team != TttTeam.Traitor) return;
+        if (!Instance._playerRoles.TryGetValue(t, out var targetRole) || targetRole.Team == TttTeam.Traitor) return;
         if (GodModePlayers.Contains(t))
             GodModePlayers.Remove(t);
 

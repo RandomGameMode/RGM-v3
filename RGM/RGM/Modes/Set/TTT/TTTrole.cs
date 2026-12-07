@@ -1,5 +1,4 @@
 ﻿using Exiled.API.Features;
-using Exiled.Events.EventArgs.Player;
 using MEC;
 using RGM.API.DataBases;
 using RGM.API.Features;
@@ -39,12 +38,19 @@ public enum  TttRoleType
     O5
 }
 
+
+
 //공용 이벤트 및 코루틴
 public static class TttPublics 
 {
+    // 직업 풀. 직업은 한 판에 한 번씩만 나옴. 직업이 늘면 여기에 추가
+    public static readonly TttRoleType[] TraitorPool = { };                                // 특수 배신자 (아직 없음)
+    public static readonly TttRoleType[] InnocentPool = { TttRoleType.Soulmate };           // 탐정 제외
+    public static readonly TttRoleType[] NeutralPool = { TttRoleType.Jester, TttRoleType.O5 };
+
     public static IEnumerator<float> TraitorFindLocate(Player Owner)
     {
-        while (!Round.IsEnded)
+        while (!Round.IsEnded && Owner.IsAlive)
         {
             if (Owner.TryGetLookPlayer(30, out Player t, out RaycastHit? hit) && Instance._playerRoles.TryGetValue(t, out var targetRole))
             {
@@ -65,13 +71,16 @@ public static class TttPublics
         }
     }
 }
+
+
 /*
 직업을 생성할 때
 1. RankName과 RankColor을 설정하는 것이 필요합니다.(조건에 따라 이벤트에 알아서 하심 됩니다)
 2. 직업을 추가했을 때 필요하면 TraitorFIndLocate와 관련한 메서드, 이벤트를 수정하세요.
-3. Attribute를 사용하지 않기 때문에 TTT.cs에 List에 직업의 클래스를 추가해야 합니다.
+3. TttPublic에 직업 풀 추가하기
 4. _teamRankColors, _teamColors에 직업에 대한 색을 추가하세요.
 5. OnDied에 
     if (Round.IsEnded || !Instance._isTTTStarted) return;
    이게 있으면 좋습니다.
+6. TttRoleType에 직업 추가하기
 */

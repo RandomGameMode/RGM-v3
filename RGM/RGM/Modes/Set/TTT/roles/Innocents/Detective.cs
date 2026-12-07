@@ -29,7 +29,8 @@ public class Detective : TttRole
     }
     public override void OnDisabled()
     {
-        Owner.Role.Set(RoleTypeId.ClassD, RoleSpawnFlags.None);
+        if (Owner != null && Owner.IsAlive)
+            Owner.Role.Set(RoleTypeId.ClassD, RoleSpawnFlags.None);
     }
-    
+
 }

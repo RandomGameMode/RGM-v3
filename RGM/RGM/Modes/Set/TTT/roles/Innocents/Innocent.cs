@@ -1,7 +1,6 @@
 ﻿using Exiled.Events.EventArgs.Player;
 using Exiled.API.Features;
 using static RGM.Modes.TTT;
-using static RGM.Modes.TttPublics;
 
 namespace RGM.Modes.TTTRoles;
 public class  Innocent : TttRole

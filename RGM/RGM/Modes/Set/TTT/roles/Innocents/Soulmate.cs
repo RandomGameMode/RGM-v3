@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using static RGM.Modes.TTT;
 using RGM.API.Features;
-using Random = UnityEngine.Random;
 
 namespace RGM.Modes.TTTRoles;
 
@@ -22,26 +21,36 @@ public class Soulmate : TttRole
     public override void OnEnabled()
     {
         Exiled.Events.Handlers.Player.Died += OnDied;
-        Exiled.Events.Handlers.Player.Hurting += Hurting;
+        //Exiled.Events.Handlers.Player.Hurting += Hurting;
         _handle = Timing.RunCoroutine(FindLocate());
     }
     public override void OnDisabled()
     {
         Exiled.Events.Handlers.Player.Died -= OnDied;
-        Exiled.Events.Handlers.Player.Hurting -= Hurting;
+        //Exiled.Events.Handlers.Player.Hurting -= Hurting;
         Timing.KillCoroutines(_handle);
     }
     private void OnDied(DiedEventArgs ev)
     {
-        if (ev.Player != Owner) return;
-        ev.Player.RankName = $"{Name}";
-        ev.Player.RankColor = Instance._teamColors[RoleType];
+        if (Round.IsEnded || !Instance._isTTTStarted) return;
+
+        if (ev.Player == Owner)
+        {
+            ev.Player.RankName = $"{Name}";
+            ev.Player.RankColor = $"{Instance._teamRankColors[RoleType]}";
+            return;
+        }
+        if (ev.Attacker == null || ev.Attacker != Owner || ev.Attacker == ev.Player) return;
+        if (!Instance._playerRoles.TryGetValue(ev.Player, out var playerRole)) return;
+        if (playerRole.Team != TttTeam.Innocent) return;
+        if (playerRole.RoleType == TttRoleType.Detective) return;
+        Owner.Hurt(50, "같은 무죄인을 죽이는 실수를 범해서는 안됐습니다.");
     }
     private void Hurting(HurtingEventArgs ev) 
     {
         if (Round.IsEnded || !Instance._isTTTStarted) return;
         if (ev.Attacker == Owner && ev.Player == mate) ev.IsAllowed = false;
-    }
+    } // 15.0 이후에 오픈합니다. 신규 기능 추가 X
     private IEnumerator<float> FindLocate()
     {
         while (Owner.IsAlive) 
