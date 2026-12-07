@@ -130,34 +130,6 @@ Trouble in Terrorist Town의 약자.
             GodModePlayers.Clear();
         }
 
-        private void Spawn(Player player)
-        {
-            GodModePlayers.Add(player);
-
-            player.Role.Set(RoleTypeId.ClassD);
-            player.AddItem(_tttprimary.GetRandomValue());
-            player.AddItem(_tttsecondary.GetRandomValue());
-            player.Position = Tools.GetObjectList("Spot Random").GetRandomValue().position;
-            switch (Convert.ToByte(Random.Range(1, 101)))
-            {
-                case 1:
-                    player.AddCandy(CandyKindID.Pink);
-                    break;
-
-                case >= 2 and <= 16:
-                    player.AddItem(ItemType.GrenadeHE);
-                    break;
-
-                case >= 17 and <= 33:
-                    player.AddItem(ItemType.Painkillers);
-                    break;
-                            
-                case >= 34 and <= 50:
-                    player.AddItem(ItemType.Medkit);
-                    break;
-            }
-        }
-
         private IEnumerator<float> OnModeStarted()
         {
             Tools.LoadMap($"{Maps.GetRandomValue()}");
@@ -196,6 +168,34 @@ Trouble in Terrorist Town의 약자.
             _isTTTStarted = true;
         }
 
+        private void Spawn(Player player)
+        {
+            GodModePlayers.Add(player);
+
+            player.Role.Set(RoleTypeId.ClassD);
+            player.AddItem(_tttprimary.GetRandomValue());
+            player.AddItem(_tttsecondary.GetRandomValue());
+            player.Position = Tools.GetObjectList("Spot Random").GetRandomValue().position;
+            switch (Convert.ToByte(Random.Range(1, 101)))
+            {
+                case 1:
+                    player.AddCandy(CandyKindID.Pink);
+                    break;
+
+                case >= 2 and <= 16:
+                    player.AddItem(ItemType.GrenadeHE);
+                    break;
+
+                case >= 17 and <= 33:
+                    player.AddItem(ItemType.Painkillers);
+                    break;
+
+                case >= 34 and <= 50:
+                    player.AddItem(ItemType.Medkit);
+                    break;
+            }
+        }
+
         private IEnumerator<float> Timer()
         {
             for (int i = 1; i < 480; i++)
@@ -211,64 +211,6 @@ Trouble in Terrorist Town의 약자.
             ResolveTimeout();
         }
 
-        private void OnRoundEnded(RoundEndedEventArgs ev)
-        {
-            foreach (var player in PlayerManager.List)
-            {
-                if (_playerRoles.TryGetValue(player, out var playerRole))
-                {
-                    player.RankName = playerRole.Name;
-                    player.RankColor = $"{_teamRankColors[playerRole.RoleType]}";
-                }
-            }
-        }
-        private void OnShot(ShotEventArgs ev)
-        {
-            ev.Player.AddAmmo(ev.Firearm.AmmoType, 1);
-        }
-
-        private void OnTogglingNoClip(TogglingNoClipEventArgs ev)
-        {
-            ev.Player.Grab();
-        }
-
-        private void OnDied(DiedEventArgs ev)
-        {
-            if (Round.IsEnded || !_isTTTStarted || _gameEnded)
-                return;
-
-            CheckWin();
-        }
-
-        public int GetTraitorCount(int count) => count switch
-        {
-            < 2 => 0,
-            >= 2 and <= 5 => 1,
-            >= 6 and <= 12 => 2,
-            >= 13 and <= 19 => 3,
-            >= 20 and <= 26 => 4,
-            >= 27 and <= 30 => 5,
-            _ => 6
-        };
-
-        public int GetInnocentRoleCount(int count) => count switch
-        {
-            >= 1 and <= 5 => 1,
-            >= 6 and <= 12 => 3,
-            >= 13 and <= 19 => 4,
-            >= 20 and <= 26 => 5,
-            >= 27 and <= 30 => 7,
-            _ => 8
-        };
-
-        public int GetNeutralRoleCount(int count) => count switch
-        {
-            < 2 => 0,
-            >= 2 and <= 5 => 0,
-            >= 6 and <= 19=> 1,
-            >= 20 and <= 30 => 2,
-            _ => 3
-        };
         private void AssignRoles()
         {
             DisableRoles();
@@ -276,7 +218,7 @@ Trouble in Terrorist Town의 약자.
             _gameEnded = false;
             _rolesDisabled = false;
 
-            // 아직 직업을 못 받은 사람들(섞인 상태). 직업을 줄 때마다 여기서 빠지므로 제외 리스트 역할을 함
+            // 아직 직업을 못 받은 사람들(섞인 상태). 직업을 줄 때마다 여기서 빠지므로 제외 리스트 역할
             List<Player> remaining = PlayerManager.List.OrderBy(_ => Random.value).ToList();
             int count = remaining.Count;
 
@@ -360,31 +302,11 @@ Trouble in Terrorist Town의 약자.
             _playerRoles[player] = role;
         }
 
-        private static int GetReward(TttRole role) => role.RoleType switch
-        {
-            TttRoleType.Traitor => 4,
-            TttRoleType.Jester => 13,
-            TttRoleType.O5 => 8,
-            _ => 1,   // 무죄인 팀 (탐정, 소울메이트 포함)
-        };
-
         private List<TttRole> AliveRoles() =>
             _playerRoles.Values.Where(r => r.Owner != null && r.Owner.IsAlive).ToList();
 
         private List<TttRole> RolesOfTeam(TttTeam team) =>
             _playerRoles.Values.Where(r => r.Team == team).ToList();
-
-        // 광대와 O5만 남았으면 부활한 광대(과학자)의 승리, 아니면 O5의 승리. 한 명만 남았으면 그 사람
-        private TttRole PickNeutralWinner(List<TttRole> alive)
-        {
-            TttRole jester = alive.FirstOrDefault(r => r.RoleType == TttRoleType.Jester);
-            TttRole o5 = alive.FirstOrDefault(r => r.RoleType == TttRoleType.O5);
-
-            if (alive.Count == 2 && jester != null && o5 != null)
-                return jester.Owner.Role == RoleTypeId.Scientist ? jester : o5;
-
-            return alive.Count == 1 ? alive[0] : null;
-        }
 
         private void CheckWin()
         {
@@ -417,6 +339,18 @@ Trouble in Terrorist Town의 약자.
                 EndGame("<color=red>배신자</color> 팀의 승리입니다!", RolesOfTeam(TttTeam.Traitor));
             else
                 EndGame("<color=orange>무죄인</color> 팀의 승리입니다!", RolesOfTeam(TttTeam.Innocent));
+        }
+
+        // 광대와 O5만 남았으면 부활한 광대(과학자)의 승리, 아니면 O5의 승리. 한 명만 남았으면 그 사람
+        private TttRole PickNeutralWinner(List<TttRole> alive)
+        {
+            TttRole jester = alive.FirstOrDefault(r => r.RoleType == TttRoleType.Jester);
+            TttRole o5 = alive.FirstOrDefault(r => r.RoleType == TttRoleType.O5);
+
+            if (alive.Count == 2 && jester != null && o5 != null)
+                return jester.Owner.Role == RoleTypeId.Scientist ? jester : o5;
+
+            return alive.Count == 1 ? alive[0] : null;
         }
         //foreach (TttRole role in alive.Where(r => !winners.Contains(r)))
         private void EndGame(string message, List<TttRole> winners)
@@ -458,6 +392,15 @@ Trouble in Terrorist Town의 약자.
                 }
             }
         }
+
+        private static int GetReward(TttRole role) => role.RoleType switch
+        {
+            TttRoleType.Traitor => 4,
+            TttRoleType.Jester => 13,
+            TttRoleType.O5 => 8,
+            _ => 1,   // 무죄인 팀 (탐정, 소울메이트 포함)
+        };
+
         private void ResolveTimeout()
         {
             if (_gameEnded)
@@ -508,5 +451,65 @@ Trouble in Terrorist Town의 약자.
 
             EndGame(winMessage, winners);
         }
+
+        private void OnDied(DiedEventArgs ev)
+        {
+            if (Round.IsEnded || !_isTTTStarted || _gameEnded)
+                return;
+
+            CheckWin();
+        }
+
+        private void OnShot(ShotEventArgs ev)
+        {
+            ev.Player.AddAmmo(ev.Firearm.AmmoType, 1);
+        }
+
+        private void OnTogglingNoClip(TogglingNoClipEventArgs ev)
+        {
+            ev.Player.Grab();
+        }
+
+        private void OnRoundEnded(RoundEndedEventArgs ev)
+        {
+            foreach (var player in PlayerManager.List)
+            {
+                if (_playerRoles.TryGetValue(player, out var playerRole))
+                {
+                    player.RankName = playerRole.Name;
+                    player.RankColor = $"{_teamRankColors[playerRole.RoleType]}";
+                }
+            }
+        }
+
+        public int GetTraitorCount(int count) => count switch
+        {
+            < 2 => 0,
+            >= 2 and <= 5 => 1,
+            >= 6 and <= 12 => 2,
+            >= 13 and <= 19 => 3,
+            >= 20 and <= 26 => 4,
+            >= 27 and <= 30 => 5,
+            _ => 6
+        };
+
+        public int GetInnocentRoleCount(int count) => count switch
+        {
+            >= 1 and <= 5 => 1,
+            >= 6 and <= 12 => 3,
+            >= 13 and <= 19 => 4,
+            >= 20 and <= 26 => 5,
+            >= 27 and <= 30 => 7,
+            _ => 8
+        };
+
+        public int GetNeutralRoleCount(int count) => count switch
+        {
+            < 2 => 0,
+            >= 2 and <= 5 => 0,
+            >= 6 and <= 19=> 1,
+            >= 20 and <= 30 => 2,
+            _ => 3
+        };
     }
 }
