@@ -1,17 +1,44 @@
-﻿using Exiled.API.Extensions;
+﻿using System;
+using Exiled.API.Extensions;
 using Exiled.API.Features.Items;
-using Exiled.API.Features.Pickups;
 using Exiled.Events.EventArgs.Player;
 using System.Collections.Generic;
 using System.Linq;
+using Exiled.API.Enums;
+using RGM.API.Features;
+using Random = UnityEngine.Random;
 
-namespace DAONTFT.Core.TFT.Keter.Human;
+namespace RGM.Modes.Lock.TFT.Keter.Human;
 
-[TFTAbility("고귀한 모험", "500 데미지를 가하는 데 성공하면 큰 보상을 획득합니다.", TFTAbilityLevel.Keter, TFTAbilityCategory.Human, TFTAbilityPoint.Continuous, TFTAbilityType.Adventure, "🚩")]
+[TFTAbility("고귀한 모험", "100 데미지를 가할 때 마다 보상을 획득합니다.",
+    TFTAbilityLevel.Keter, TFTAbilityCategory.Human, TFTAbilityPoint.Continuous, TFTAbilityType.Adventure, "🚩")]
 public class Adventure : TFTAbility
 {
-    float damage = 0;
-    bool isGiven = false;
+    private float _damage;
+    private byte _rand;
+    private ushort _itemCount;
+    private float _totalHealth;
+    private float _totalDamage;
+    private ushort _totalSpeed;
+
+    private readonly List<ItemType> _items =
+    [
+        ItemType.ArmorHeavy,
+        ItemType.SCP500,
+        ItemType.GrenadeFlash,
+        ItemType.GrenadeHE,
+        ItemType.KeycardO5,
+        ItemType.AntiSCP207,
+        ItemType.SCP207,
+        ItemType.SCP1853,
+        ItemType.SCP1344,
+        ItemType.SCP268,
+        ItemType.Jailbird,
+        ItemType.MicroHID,
+        ItemType.ParticleDisruptor,
+        ItemType.GunLogicer,
+        ItemType.GunFRMG0
+    ];
 
     public override void OnEnabled()
     {
@@ -23,55 +50,51 @@ public class Adventure : TFTAbility
         Exiled.Events.Handlers.Player.Hurting -= OnHurting;
     }
 
-    void OnHurting(HurtingEventArgs ev)
+    private void OnHurting(HurtingEventArgs ev)
     {
-        if (ev.Attacker != null && ev.Attacker == Owner)
+        if (ev.Attacker == null || ev.Attacker != Owner) return;
+
+        _damage += ev.Amount;
+
+        Data.Description =
+            $"100 데미지를 가할 때 마다 보상 획득(현재: {_damage} / 100 | Item {_itemCount}개 | HP+ {_totalHealth} | ATK+ {_totalDamage} | SPD+ {_totalSpeed})";
+
+        if (_damage >= 100)
         {
-            damage += ev.Amount;
+            _damage -= 100;
+            _rand = Convert.ToByte(Random.Range(1, 5));
+        }
 
-            Data.Description = $"500 데미지를 가하는 데 성공하면 큰 보상을 획득합니다. (현재: {damage} / 500)";
+        foreach (var item in Item.List.Where(x => x.IsAmmo)) Owner.AddItem(item.Type, 1);
 
-            if (damage > 500 && !isGiven)
-            {
-                isGiven = true;
-
-                List<ItemType> weapons = new()
+        switch (_rand)
+        {
+            case 1:
+                do
                 {
-                    ItemType.Jailbird,
-                    ItemType.MicroHID,
-                    ItemType.ParticleDisruptor
-                };
+                    Owner.AddItem(_items.GetRandomValue());
+                    _itemCount++;
+                } while (Random.Range(1, 101) <= 25);
 
-                List<ItemType> items = new()
-                {
-                    ItemType.ArmorHeavy,
-                    ItemType.Adrenaline,
-                    ItemType.Adrenaline,
-                    ItemType.GrenadeFlash,
-                    ItemType.GrenadeHE,
-                    ItemType.KeycardO5,
-                    ItemType.GunLogicer,
-                    ItemType.GunFRMG0,
-                    ItemType.AntiSCP207,
-                    ItemType.SCP207,
-                    ItemType.SCP1853,
-                    ItemType.SCP1344,
-                    ItemType.SCP018,
-                    ItemType.SCP268
-                };
+                break;
 
-                Pickup.CreateAndSpawn(weapons.GetRandomValue(), Owner.Position);
+            case 2:
+                var addHealth = Random.Range(1, 101) <= 40 ? Random.Range(1, 101) <= 25 ? 400 : 150 : 50;
+                _totalHealth += addHealth;
+                Owner.MaxHealth += addHealth;
+                Owner.Heal(Owner.MaxHealth);
+                break;
 
-                for (int i = 0; i < 10; i++)
-                {
-                    Pickup.CreateAndSpawn(items.GetRandomValue(), Owner.Position);
-                }
+            case 3:
+                _totalDamage += Random.Range(1, 101) <= 40 ? Random.Range(1, 101) <= 25 ? 6 : 3 : 1;
+                ev.DamageHandler.Damage += _totalDamage;
+                break;
 
-                foreach (var item in Item.List.Where(x => x.IsAmmo))
-                {
-                    Owner.AddItem(item.Type, 3);
-                }
-            }
+            case 4:
+                var addSpeed = Convert.ToUInt16(Random.Range(1, 101) <= 40 ? Random.Range(1, 101) <= 25 ? 20 : 12 : 5);
+                Owner.AddEffect(EffectType.MovementBoost, addSpeed);
+                _totalSpeed += addSpeed;
+                break;
         }
     }
 }
