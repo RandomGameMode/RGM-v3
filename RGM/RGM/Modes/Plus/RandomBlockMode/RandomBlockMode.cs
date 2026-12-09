@@ -238,7 +238,7 @@ namespace RGM.Modes
             if (ev.Attacker != null && _dict.ContainsKey(ev.Attacker) && _dict[ev.Attacker] == BlockedActions.Attacking)
                 Punish(ev.Attacker);
         }
-
+        
         private void OnVoiceChatting(VoiceChattingEventArgs ev)
         {
             if (ev.Player.IsDead)
