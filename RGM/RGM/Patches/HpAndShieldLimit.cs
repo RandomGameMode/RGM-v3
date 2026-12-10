@@ -8,19 +8,19 @@ namespace RGM.Patches;
 /// </summary>
 public static class HpAndShieldLimit
 {
-    public const float MaxHealth = ushort.MaxValue;
-    public const float MaxShield = short.MaxValue;
+    private const float MaxHealth = ushort.MaxValue;
+    private const float MaxShield = short.MaxValue;
 
     public static void Apply(Harmony harmony)
     {
         // HealthStat와 AhpStat은 CurValue 설정자를 SyncedStatBase에서 공유합니다.
         harmony.Patch(
             AccessTools.PropertySetter(typeof(SyncedStatBase), nameof(SyncedStatBase.CurValue)),
-            prefix: new HarmonyMethod(typeof(HpAndShieldLimit), nameof(ClampSyncedCurrentValue)));
+            new HarmonyMethod(typeof(HpAndShieldLimit), nameof(ClampSyncedCurrentValue)));
 
         harmony.Patch(
             AccessTools.PropertySetter(typeof(HumeShieldStat), nameof(HumeShieldStat.CurValue)),
-            prefix: new HarmonyMethod(typeof(HpAndShieldLimit), nameof(ClampHumeShieldCurrentValue)));
+            new HarmonyMethod(typeof(HpAndShieldLimit), nameof(ClampHumeShieldCurrentValue)));
 
         PatchMaxValue(harmony, typeof(HealthStat), nameof(ClampHealthMaxValue));
         PatchMaxValue(harmony, typeof(AhpStat), nameof(ClampShieldMaxValue));
@@ -30,14 +30,14 @@ public static class HpAndShieldLimit
         harmony.Patch(
             AccessTools.Method(typeof(AhpStat), nameof(AhpStat.ServerAddProcess),
                 [typeof(float), typeof(float), typeof(float), typeof(float), typeof(float), typeof(bool)]),
-            prefix: new HarmonyMethod(typeof(HpAndShieldLimit), nameof(ClampAhpProcess)));
+            new HarmonyMethod(typeof(HpAndShieldLimit), nameof(ClampAhpProcess)));
     }
 
     private static void PatchMaxValue(Harmony harmony, System.Type statType, string prefixName)
     {
         harmony.Patch(
             AccessTools.PropertySetter(statType, nameof(StatBase.MaxValue)),
-            prefix: new HarmonyMethod(typeof(HpAndShieldLimit), prefixName));
+            new HarmonyMethod(typeof(HpAndShieldLimit), prefixName));
     }
 
     private static void ClampSyncedCurrentValue(SyncedStatBase __instance, ref float value)
@@ -46,18 +46,24 @@ public static class HpAndShieldLimit
         {
             HealthStat => System.Math.Min(value, MaxHealth),
             AhpStat => System.Math.Min(value, MaxShield),
-            _ => value,
+            _ => value
         };
     }
 
-    private static void ClampHumeShieldCurrentValue(ref float value) =>
+    private static void ClampHumeShieldCurrentValue(ref float value)
+    {
         value = System.Math.Min(value, MaxShield);
+    }
 
-    private static void ClampHealthMaxValue(ref float value) =>
+    private static void ClampHealthMaxValue(ref float value)
+    {
         value = System.Math.Min(value, MaxHealth);
+    }
 
-    private static void ClampShieldMaxValue(ref float value) =>
+    private static void ClampShieldMaxValue(ref float value)
+    {
         value = System.Math.Min(value, MaxShield);
+    }
 
     private static void ClampAhpProcess(ref float amount, ref float limit)
     {
