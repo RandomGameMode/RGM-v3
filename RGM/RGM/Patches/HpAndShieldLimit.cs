@@ -9,7 +9,7 @@ namespace RGM.Patches;
 public static class HpAndShieldLimit
 {
     public const float MaxHealth = ushort.MaxValue;
-    public const float MaxShield = ushort.MaxValue;
+    public const float MaxShield = short.MaxValue;
 
     public static void Apply(Harmony harmony)
     {
