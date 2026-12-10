@@ -45,6 +45,8 @@ namespace RGM.Variables
         public static TimeSpan BanTime =>
             TimeSpan.TryParse(Main.Instance?.Config?.BanTime, out var data) ? data : TimeSpan.FromDays(7);
 
+        public static bool IsPortableRadioPlaying(string userId) => PortableRadioPlayingUsers.Contains(userId);
+
         // -------------------------------------------------------------------------------------------------
 
         public static List<Transform> First = [];
@@ -150,7 +152,7 @@ namespace RGM.Variables
                 Name = "휴대용 라디오",
                 Description = $".구매 휴대용 라디오/<노래 이름>ㅣ지정한 소리 파일이 없으면 랜덤으로 재생합니다. 자신의 휴대용 라디오가 재생 중이면 사용할 수 없습니다.",
                 Price = 5,
-                Check = (player, _) => player.IsAlive && !PortableRadioPlayingUsers.Contains(player.UserId),
+                Check = (player, _) => player.IsAlive && !IsPortableRadioPlaying(player.UserId),
                 Script = (player, arg) =>
                 {
                     _ = AsyncScript();

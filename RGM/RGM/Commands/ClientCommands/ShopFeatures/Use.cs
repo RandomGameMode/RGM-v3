@@ -20,6 +20,12 @@ namespace RGM.Commands.ClientCommands
             string[] input = string.Join(" ", arguments).Split('/');
             Player player = Player.Get(sender);
 
+            if (input.Length > 1 && input[0] == "휴대용 라디오" && IsPortableRadioPlaying(player.UserId))
+            {
+                response = "휴대용 라디오가 이미 재생 중입니다. 재생이 끝난 후 다시 사용해주세요.";
+                return false;
+            }
+
             if (!ShopCooldown.Contains(player))
             {
                 ShopCooldown.Add(player);
