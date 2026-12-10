@@ -981,9 +981,6 @@
     <Reference Include="SemanticVersioning">
       <HintPath>$(EXILED_REFERENCES)\SemanticVersioning.dll</HintPath>
     </Reference>
-    <Reference Include="SLPlayerRotation">
-      <HintPath>$(EXILED_REFERENCES)\SLPlayerRotation.dll</HintPath>
-    </Reference>
     <Reference Include="Snake">
       <HintPath>$(EXILED_REFERENCES)\Snake.dll</HintPath>
     </Reference>
