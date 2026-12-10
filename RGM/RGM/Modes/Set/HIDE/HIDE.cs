@@ -79,11 +79,11 @@ namespace RGM.Modes
                     _monster.RankColor = "red";
                     _monster.Position = new Vector3(-0.6015625f, 332.9026f, -32.56641f);
 
-                    float health = 13 * PlayerManager.List.Count;
+                    float health = 15 * PlayerManager.List.Count;
                     _monster.MaxHealth = health;
                     _monster.Health = health;
                     _monster.IsUsingStamina = false;
-                    _monster.MaxHumeShield = 60;
+                    _monster.MaxHumeShield = 50;
                     _monster.HumeShield = _monster.MaxHumeShield;
                     _monster.EnableEffect(EffectType.MovementBoost, 70);
                     _monster.EnableEffect(EffectType.Fade, 204);
@@ -131,7 +131,7 @@ namespace RGM.Modes
         {
             if (!ev.Attacker.IsScpRole() || ev.DamageHandler.Type == DamageType.Strangled) return;
             ev.DamageHandler.Damage += 79;
-            ev.Attacker.HumeShield += 12;
+            ev.Attacker.HumeShield += 10;
         }
 
         private static void OnRoundEnded(RoundEndedEventArgs ev)

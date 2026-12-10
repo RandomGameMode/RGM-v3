@@ -1,10 +1,10 @@
 ﻿using Exiled.Events.EventArgs.Player;
 using RGM.API.Features;
 
-namespace RGM.Modes.Lock.TFT.Keter.Human;
+namespace RGM.Modes.Lock.TFT.Euclid.Human;
 
 [TFTAbility("디펜스 브레이크", "자신의 모든 공격이 방어 무시 데미지로 변환됩니다.",
-    TFTAbilityLevel.Keter, TFTAbilityCategory.Human, TFTAbilityPoint.Continuous, TFTAbilityType.DefenseBreak)]
+    TFTAbilityLevel.Euclid, TFTAbilityCategory.Human, TFTAbilityPoint.Continuous, TFTAbilityType.DefenseBreak)]
 public class DefenseBreak : TFTAbility
 {
     public override void OnEnabled()

@@ -15,6 +15,7 @@ public abstract class TFTAbility
 
     public TFTAbilityData Data { get; set; }
     public Player Owner { get; set; }
+    public TFTAbilityLevel? NextUpgradeLevel { get; set; }
 }
 
 public class TFTAbilityData
@@ -241,6 +242,7 @@ public enum TFTAbilityType
     AddQuick1, // 순발력Ⅰ
     BomberMan, // 봄버맨
     TransparentCloak, // 투명 망토
+    Mutation1, // 변이 
     // Human
     RemoteSteal, // 슬쩍하기
     Miniaturization1, // 소인화 · 입문
@@ -268,6 +270,7 @@ public enum TFTAbilityType
     AddJump2, // 종아리Ⅱ
     AddQuick2, // 순발력Ⅱ
     QuickJudgement, // 빠른 판단
+    Mutation2, // 상급 변이 
     // Human
     AmmoBox, // 탄약고
     Survivor, // 생존 전문가
@@ -354,4 +357,8 @@ public enum TFTAbilityType
     ResolveProblem2, // 문제 해결사+
     // SCP-096
     RoaringSound, // 괴성
+    // SCP-106,
+    Return, // 회귀
+    // SCP-173
+    LightningFast, // 전광석화
 }

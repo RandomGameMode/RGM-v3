@@ -353,6 +353,7 @@ namespace RGM.API.Features
         public static IEnumerator<float> SetWinner(List<Player> playerList, int amount)
         {
             const bool isPreSeason = false; // 프리시즌 때 마다 Toggle. True 시 EXP 지급을 pass.
+            // 랜덤게임모드 시즌 3 정식 시작 일자: 2027년 1월 7일. 그 전까지는 프리시즌 운영
             if (IsWinnerSelected || Main.Instance.Config.FixedModes.Any()) yield break;
 
             IsWinnerSelected = true;
