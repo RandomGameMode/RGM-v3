@@ -6,6 +6,7 @@ using Exiled.API.Features.Core.UserSettings;
 using Exiled.API.Features.Doors;
 using Exiled.API.Features.Toys;
 using InventorySystem.Items.Usables.Scp330;
+using MEC;
 
 using PlayerRoles;
 using RGM.API.DataBases;
@@ -39,6 +40,7 @@ namespace RGM.Variables
         public static bool IsSuggestProcessing = false;
         public static bool IsWaveEnabled = true;
         public static bool IsNonePlayerAllowed = true;
+        private static readonly HashSet<string> PortableRadioPlayingUsers = [];
         
         public static TimeSpan BanTime =>
             TimeSpan.TryParse(Main.Instance?.Config?.BanTime, out var data) ? data : TimeSpan.FromDays(7);
@@ -143,38 +145,48 @@ namespace RGM.Variables
             },
 
             new()
-            {   
+            {
                 IsPubliced = true,
                 Name = "휴대용 라디오",
-                Description = $".구매 휴대용 라디오/<노래 이름>ㅣ이 서버에 등록된 소리 파일 중 하나를 랜덤으로 재생합니다.",
+                Description = $".구매 휴대용 라디오/<노래 이름>ㅣ지정한 소리 파일이 없으면 랜덤으로 재생합니다. 자신의 휴대용 라디오가 재생 중이면 사용할 수 없습니다.",
                 Price = 5,
-                Check = (player, _) => player.IsAlive,
+                Check = (player, _) => player.IsAlive && !PortableRadioPlayingUsers.Contains(player.UserId),
                 Script = (player, arg) =>
                 {
+                    _ = AsyncScript();
+                    return;
+
                     async Task AsyncScript()
                     {
-                        AudioPlayer radio = AudioPlayer.CreateOrGet($"Radio {player.UserId}", condition: hub => !MuteBGMPlayers.Contains(Player.Get(hub)), onIntialCreation: (p) =>
-                        {
-                            p.transform.parent = player.GameObject.transform;
-                            Speaker speaker = p.AddSpeaker("Main", isSpatial: true, minDistance: 1f, maxDistance: 50f);
-                            speaker.transform.parent = player.GameObject.transform;
-                            speaker.transform.localPosition = Vector3.zero;
-                        });
+                        var radio = AudioPlayer.CreateOrGet($"Radio {player.UserId}",
+                            condition: hub => !MuteBGMPlayers.Contains(Player.Get(hub)), onIntialCreation: (p) =>
+                            {
+                                p.transform.parent = player.GameObject.transform;
+                                var speaker = p.AddSpeaker("Main", isSpatial: true, minDistance: 1f, maxDistance: 50f);
+                                speaker.transform.parent = player.GameObject.transform;
+                                speaker.transform.localPosition = Vector3.zero;
+                            });
 
-                        string audioDir = Paths.Plugins + "/audio/";
-                        string[] audioFiles = Directory.GetFiles(audioDir).Select(Path.GetFileName).ToArray();
-                        string clipName = audioFiles.GetRandomValue().Replace(".ogg", "").Replace(audioDir, "");
+                        var audioDir = Paths.Plugins + "/audio/";
+                        var audioFiles = Directory.GetFiles(audioDir).Select(Path.GetFileName).ToArray();
+                        var clipName = audioFiles.GetRandomValue().Replace(".ogg", "").Replace(audioDir, "");
 
-                        if (radio.TryPlay(arg, 0.5f) != null)
+                        var clip = radio.TryPlay(arg, 0.5f);
+                        if (clip != null)
                             clipName = arg;
+                        else
+                            clip = radio.TryPlay(clipName, 0.5f);
 
-                        else radio.TryPlay(clipName, 0.5f);
+                        if (clip == null)
+                            return;
+
+                        var userId = player.UserId;
+                        PortableRadioPlayingUsers.Add(userId);
+                        Timing.CallDelayed((float)clip.Duration.TotalSeconds, () => PortableRadioPlayingUsers.Remove(userId));
                         await Task.Delay(200);
 
                         player.AddHint("휴대용 라디오", $"<size=20>{clipName} 재생 중..</size>", 5);
                     }
-
-                    _ = AsyncScript();
                 }
             },
 
