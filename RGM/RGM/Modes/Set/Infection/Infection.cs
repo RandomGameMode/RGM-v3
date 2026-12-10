@@ -84,7 +84,7 @@ namespace RGM.Modes
             Respawn.PauseWaves();
             Round.IsLocked = true;
 
-            Warhead.Starting += OnStarting;
+            //Warhead.Starting += OnStarting;
             Warhead.Detonating += OnDetonating;
             Warhead.Stopping += OnStopping;
 
@@ -100,7 +100,7 @@ namespace RGM.Modes
 
         public override void OnDisabled()
         {
-            Warhead.Starting -= OnStarting;
+            //Warhead.Starting -= OnStarting;
             Warhead.Detonating -= OnDetonating;
             Warhead.Stopping -= OnStopping;
 
@@ -324,11 +324,12 @@ namespace RGM.Modes
                 ev.DamageHandler.Damage += 30;
         }
 
-        private static void OnStarting(StartingEventArgs ev)
+        // 게임 시작 180초 까지는 알파 탄두 작동 못 하는 기능 구현
+        /*private static void OnStarting(StartingEventArgs ev)
         {
             ev.IsAllowed = false;
             Timing.CallDelayed(180f, () => ev.IsAllowed = true);
-        }
+        }*/
         
         private static void OnStopping(StoppingEventArgs ev)
         {
