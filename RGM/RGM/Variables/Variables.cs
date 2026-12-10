@@ -84,18 +84,21 @@ namespace RGM.Variables
             "TarkovStreet",
             "Airplane6",
             "OperationHarvest",
-            // "OperationNightFlight",
+            // "OperationNightFlight", // 맵버그가 심함
             "China",
             "CityPlusCITY",
             "Castle",
             "FNAF2",
             // "VirtualWorld",
             "SnowForest"
-        ];
+        ]; // 맵 사이즈 별로 분할 예정. (소형, 중형, 대형)
+
+        public static readonly List<string> SmallMaps = [];
+        public static readonly List<string> MediumMaps = [];
+        public static readonly List<string> LargeMaps = [];
         
         public static readonly List<string> Specials =
         [
-            //"TRRBR",
             "Moszka",
             "Agar"
         ];
