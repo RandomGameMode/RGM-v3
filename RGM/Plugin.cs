@@ -217,7 +217,13 @@ namespace RGM
             }
             OnGround.Remove(ev.Player.UserId);
             EffectIntensities.Remove(ev.Player);
-            PlayersAudio.Remove(ev.Player);
+            if (PlayersAudio.TryGetValue(ev.Player, out var playerAudio))
+            {
+                if (playerAudio != null)
+                    playerAudio.Destroy();
+
+                PlayersAudio.Remove(ev.Player);
+            }
         }
     }
 }

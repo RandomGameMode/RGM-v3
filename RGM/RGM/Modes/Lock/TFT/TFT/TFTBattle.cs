@@ -42,7 +42,7 @@ public static class TFTBattle
 
         if (PlayersAudio.TryGetValue(player, out var audio) && audio != null)
         {
-            foreach (var clip in audio.ClipsById.Values)
+            foreach (var clip in audio.GetClips())
             {
                 if (clip.Clip.Contains("증강"))
                     clip.IsPaused = true;

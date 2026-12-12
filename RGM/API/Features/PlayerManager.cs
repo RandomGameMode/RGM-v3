@@ -15,9 +15,13 @@ using ProjectMER.Features;
 using ProjectMER.Features.Objects;
 using RGM.API.Interfaces;
 using RGM.Modes.SubClass;
+using SecretLabNAudio.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using InventorySystem.Items.Firearms.Modules;
+using InventorySystem.Items.Firearms.ShotEvents;
+using InventorySystem.Items.Identifiers;
 using UnityEngine;
 using static RGM.Variables.Variable;
 
@@ -129,17 +133,10 @@ namespace RGM.API.Features
 
             if (!PlayersAudio.ContainsKey(player))
             {
-                AudioPlayer audioPlayer = AudioPlayer.CreateOrGet($"Player - {player.UserId}", condition: (hub) =>
-                    {
-                        Player ply = Player.Get(hub);
-
-                        return (ply == player && !MuteBGMPlayers.Contains(ply)) ||
-                               (player.CurrentSpectatingPlayers.Contains(ply) && !MuteBGMPlayers.Contains(ply));
-                    }
-                    , onIntialCreation: p =>
-                    {
-                        Speaker speaker = p.AddSpeaker("Main", isSpatial: false, minDistance: 0, maxDistance: 5000);
-                    });
+                AudioPlayer audioPlayer = AudioManager.CreateOrGet($"Player - {player.UserId}",
+                    new SpeakerSettings { IsSpatial = false, Volume = 1, MinDistance = 0, MaxDistance = 5000 },
+                    ply => (ply == player && !MuteBGMPlayers.Contains(ply)) ||
+                           (player.CurrentSpectatingPlayers.Contains(ply) && !MuteBGMPlayers.Contains(ply)));
 
                 PlayersAudio.Add(player, audioPlayer);
             }
@@ -251,10 +248,10 @@ namespace RGM.API.Features
         public static void Hit(this Player player, Player attacker, float damage)
         {
             attacker.ShowHitMarker(damage / 10);
-            player.Hurt(new DisruptorDamageHandler(new InventorySystem.Items.Firearms.ShotEvents.DisruptorShotEvent(
-                    InventorySystem.Items.ItemIdentifier.None,
+            player.Hurt(new DisruptorDamageHandler(new DisruptorShotEvent(
+                    ItemIdentifier.None,
                     attacker.Footprint,
-                    InventorySystem.Items.Firearms.Modules.DisruptorActionModule.FiringState.FiringRapid),
+                    DisruptorActionModule.FiringState.FiringRapid),
                 player.Position,
                 damage));
         }

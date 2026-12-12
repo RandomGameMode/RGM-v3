@@ -8,6 +8,8 @@ using Exiled.API.Enums;
 using CustomPlayerEffects;
 using PlayerRoles;
 using Exiled.API.Features.Toys;
+using RGM.API.Features;
+using SecretLabNAudio.Core;
 
 namespace RGM.Modes.PveExiledSystem.Enemies
 {
@@ -47,13 +49,9 @@ namespace RGM.Modes.PveExiledSystem.Enemies
             selfPlayer.Health = 300 + waveConfig.MulCount * 10;
             fpc = selfPlayer.RoleManager.CurrentRole as IFpcRole;
 
-            audioPlayer = AudioPlayer.CreateOrGet($"Enemy {selfPlayer.Id}", onIntialCreation: (p) =>
-            {
-                p.transform.parent = selfPlayer.GameObject.transform;
-                Speaker speaker = p.AddSpeaker("Main", isSpatial: true, minDistance: 5f, maxDistance: 20f);
-                speaker.transform.parent = selfPlayer.GameObject.transform;
-                speaker.transform.localPosition = Vector3.zero;
-            });
+            audioPlayer = AudioManager.CreateOrGet($"Enemy {selfPlayer.Id}",
+                new SpeakerSettings { IsSpatial = true, Volume = 1, MinDistance = 5f, MaxDistance = 20f },
+                parent: selfPlayer.GameObject.transform);
 
             ItemBase item = selfPlayer.Inventory.ServerAddItem(ItemType.MicroHID, ItemAddReason.AdminCommand);
             selfPlayer.Inventory.ServerSelectItem(item.ItemSerial);
@@ -75,11 +73,7 @@ namespace RGM.Modes.PveExiledSystem.Enemies
             Timing.KillCoroutines(enemyRootine);
 
             if (audioPlayer != null)
-            {
-                audioPlayer.RemoveAllClips();
-                audioPlayer.RemoveSpeaker("Main");
                 audioPlayer.Destroy();
-            }//destroyAudioplayer
 
             foreach(Primitive primitive in primitives)
             {
@@ -139,8 +133,8 @@ namespace RGM.Modes.PveExiledSystem.Enemies
 
         private void Attack(List<Exiled.API.Features.Player> players)
         {
-            audioPlayer.AddClip("Seige_Striker1");
-            audioPlayer.AddClip("Seige_Striker2");
+            audioPlayer.TryPlay("Seige_Striker1");
+            audioPlayer.TryPlay("Seige_Striker2");
 
             MakeChain(selfPlayer.Position, players[0].Position);
             for (int i = 1; i < players.Count; i++)

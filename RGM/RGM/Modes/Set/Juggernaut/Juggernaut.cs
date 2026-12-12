@@ -17,6 +17,7 @@ using Exiled.API.Features.Waves;
 using Exiled.Events.EventArgs.Item;
 using RGM.Events;
 using RGM.Patches;
+using SecretLabNAudio.Core;
 using Door = Exiled.API.Features.Doors.Door;
 using ChaosMiniWave = Respawning.Waves.ChaosMiniWave;
 using Item = Exiled.Events.Handlers.Item;
@@ -54,7 +55,7 @@ namespace RGM.Modes
         private readonly List<Player> _scpAttackCooldown = [];
         private readonly Dictionary<Player, float> _playerDamages = [];
         private readonly HashSet<SpawnableWaveBase> _juggernautExternalSupportWaves = [];
-        private Speaker _speaker;
+        private AudioPlayer _music;
 
         private float _stack;
 
@@ -110,8 +111,8 @@ namespace RGM.Modes
             Timing.KillCoroutines(_reduceWaveTimer);
             _autoWarhead.KillCoroutine();
 
-            if (_speaker != null)
-                _speaker.Destroy();
+            if (_music != null)
+                _music.Destroy();
         }
 
         private static IEnumerator<float> JuggernautExternalTimer()
@@ -362,19 +363,11 @@ namespace RGM.Modes
 
         private IEnumerator<float> MusicAsync()
         {
-            var audioPlayer = AudioPlayer.CreateOrGet($"Player {_juggernaut.DisplayNickname}",
-                condition: hub => { return !MuteBGMPlayers.Contains(Player.Get(hub)); },
-                onIntialCreation: p =>
-                {
-                    p.transform.parent = _juggernaut.GameObject.transform;
+            _music = AudioManager.Create(
+                new SpeakerSettings { IsSpatial = true, Volume = 1, MinDistance = 5f, MaxDistance = 20f },
+                listener => !MuteBGMPlayers.Contains(listener), _juggernaut.GameObject.transform);
 
-                    var speaker = p.AddSpeaker("Main", isSpatial: true, minDistance: 5f, maxDistance: 20f);
-
-                    speaker.transform.parent = _juggernaut.GameObject.transform;
-                    speaker.transform.localPosition = Vector3.zero;
-                });
-
-            audioPlayer.TryPlay("JuggernautTheme", loop: true);
+            _music.TryPlay("JuggernautTheme", loop: true);
 
             yield return 0;
         }

@@ -3,6 +3,7 @@ using Exiled.API.Features;
 using Exiled.Events.EventArgs.Player;
 using MEC;
 using RGM.API.Features;
+using SecretLabNAudio.Core;
 using System.Collections.Generic;
 using UnityEngine;
 using static RGM.Variables.Variable;
@@ -66,18 +67,9 @@ namespace RGM.Modes
                 ev.Player.IsNoclipPermitted || !ev.Player.IsHuman) yield break;
             PlayerStatuses[ev.Player].IsChangingSitDownState = true;
 
-            var audioPlayer = AudioPlayer.CreateOrGet($"Player {ev.Player.Nickname}",
-                condition: hub => !MuteBGMPlayers.Contains(Player.Get(hub)),
-                onIntialCreation: p =>
-                {
-                    var speaker = p.AddSpeaker("Main", maxDistance: 3);
-
-                    p.transform.parent = ev.Player.GameObject.transform;
-
-                    speaker.transform.parent = ev.Player.GameObject.transform;
-
-                    speaker.transform.localPosition = Vector3.zero;
-                });
+            var audioPlayer = AudioManager.CreateOrGet($"Player {ev.Player.Nickname}",
+                new SpeakerSettings { IsSpatial = true, Volume = 1, MinDistance = 5, MaxDistance = 3 },
+                listener => !MuteBGMPlayers.Contains(listener), ev.Player.GameObject.transform);
 
             if (PlayerStatuses[ev.Player].IsSitDown)
             {

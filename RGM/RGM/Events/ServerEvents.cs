@@ -137,7 +137,7 @@ namespace RGM.Events
             IntercomPlayers.Clear();
             EnabledModeList.Clear();
 
-            if (AudioPlayer.TryGet("Global AudioPlayer", out AudioPlayer ap))
+            if (AudioManager.TryGet("Global AudioPlayer", out var ap))
                 ap.RemoveAllClips();
 
             if (CurrentMode == ModeType.None)

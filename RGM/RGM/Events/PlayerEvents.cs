@@ -502,7 +502,13 @@ namespace RGM.Events
             }
 
             OnGround.Remove(ev.Player.UserId);
-            PlayersAudio.Remove(ev.Player);
+            if (PlayersAudio.TryGetValue(ev.Player, out var playerAudio))
+            {
+                if (playerAudio != null)
+                    playerAudio.Destroy();
+
+                PlayersAudio.Remove(ev.Player);
+            }
             EffectIntensities.Remove(ev.Player);
 
             if (Round.IsLobby)
