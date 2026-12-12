@@ -976,6 +976,9 @@
       <HintPath>$(EXILED_REFERENCES_NEW)\Northwood.SCPSL-Publicized.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Northwood.Snake">
+      <HintPath>$(EXILED_REFERENCES_NEW)\Northwood.Snake.dll</HintPath>
+    </Reference>
     <Reference Include="Northwood.Versioning">
       <HintPath>$(EXILED_REFERENCES_NEW)\Northwood.Versioning.dll</HintPath>
     </Reference>
@@ -1002,9 +1005,6 @@
     </Reference>
     <Reference Include="SemanticVersioning">
       <HintPath>$(EXILED_REFERENCES_NEW)\SemanticVersioning.dll</HintPath>
-    </Reference>
-    <Reference Include="Snake">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Snake.dll</HintPath>
     </Reference>
     <Reference Include="StandardAssets">
       <HintPath>$(EXILED_REFERENCES_NEW)\StandardAssets.dll</HintPath>
