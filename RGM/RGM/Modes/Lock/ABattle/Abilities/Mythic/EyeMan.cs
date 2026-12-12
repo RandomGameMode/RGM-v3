@@ -9,7 +9,7 @@ using Exiled.API.Enums;
 using ProjectMER.Features.Objects;
 using ProjectMER.Features;
 using Mirror;
-using LabApi.Features.Wrappers;
+using AdminToys;
 
 namespace RGM.Modes.Abilities.Mythic;
 

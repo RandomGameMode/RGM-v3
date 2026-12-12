@@ -267,12 +267,19 @@ namespace RGM.API.Features
                 : player.Items.Any(item => item is Keycard keycard && (keycard.Permissions & permissions) != 0);
         }
 
+        public static void SetGlobalIntercom(this Player player, bool enabled)
+        {
+            if (player == null || player.ReferenceHub == null)
+                return;
+
+            var labPlayer = LabApi.Features.Wrappers.Player.Get(player.ReferenceHub);
+            if (labPlayer != null)
+                labPlayer.IsGlobalIntercomEnabled = enabled;
+        }
+
         public static void AddCustomKeycard(this Player player, string info)
         {
             Server.ExecuteCommand($"/ckeycard {player.Id} {info}");
-
-            Server.ExecuteCommand(
-                $"/ckeycard 1 KeycardCustomSite02 커스텀_키카드 0 0 0 #56C491 #C1CE79 jumpscare-Scp939 #891064 AudioClips 100");
         }
 
         public static bool AddBadge(this string userId, string args, out string response,
@@ -652,7 +659,9 @@ namespace RGM.API.Features
                 player.ReferenceHub.PlayerCameraReference.position +
                 player.ReferenceHub.PlayerCameraReference.forward * 0.2f,
                 player.ReferenceHub.PlayerCameraReference.forward,
-                distance);
+                distance,
+                Physics.DefaultRaycastLayers,
+                QueryTriggerInteraction.Collide);
 
             RaycastHit? validHit = null;
             foreach (var h in hits.OrderBy(hit => hit.distance))

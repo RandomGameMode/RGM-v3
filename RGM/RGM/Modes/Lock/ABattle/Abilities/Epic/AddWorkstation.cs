@@ -45,7 +45,8 @@ public class AddWorkstation : Ability
         forward.Normalize();
 
         Vector3 rayOrigin = player.Position + forward * ForwardOffset + Vector3.up;
-        if (!Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 100, (LayerMask)1))
+        if (!Physics.Raycast(rayOrigin, Vector3.down, out RaycastHit hit, 100, (LayerMask)1,
+                QueryTriggerInteraction.Collide))
             return;
 
         new SerializableWorkstation

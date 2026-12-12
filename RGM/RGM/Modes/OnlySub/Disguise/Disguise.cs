@@ -43,6 +43,12 @@ namespace RGM.Modes
             RoleTypeId.CustomRole,
             RoleTypeId.Destroyed,
             RoleTypeId.Scp3114,
+            RoleTypeId.Flamingo,
+            RoleTypeId.AlphaFlamingo,
+            RoleTypeId.ChaosFlamingo,
+            RoleTypeId.NtfFlamingo,
+            RoleTypeId.ZombieFlamingo,
+            RoleTypeId.Scp953,
             RoleTypeId.None
         ];
 

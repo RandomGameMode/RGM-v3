@@ -27,7 +27,11 @@ namespace RGM.Modes.Sets.AddScp.Scps
 
         public static void OnDroppedItem(DroppedItemEventArgs ev)
         {
-            if (Physics.Raycast(ev.Player.ReferenceHub.PlayerCameraReference.position + ev.Player.ReferenceHub.PlayerCameraReference.forward * 0.2f, ev.Player.ReferenceHub.PlayerCameraReference.forward, out RaycastHit hit, 2))
+            if (Physics.Raycast(
+                    ev.Player.ReferenceHub.PlayerCameraReference.position +
+                    ev.Player.ReferenceHub.PlayerCameraReference.forward * 0.2f,
+                    ev.Player.ReferenceHub.PlayerCameraReference.forward, out RaycastHit hit, 2,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
             {
                 if (hit.transform.name == "Scp1162")
                 {

@@ -178,7 +178,7 @@ namespace RGM.API.Features
 
         public static List<Transform> GetObjectList(string name)
         {
-            return GameObject.FindObjectsByType<Transform>(FindObjectsSortMode.InstanceID).Where(t => t.name == name)
+            return UnityEngine.Object.FindObjectsByType<Transform>().Where(t => t.name == name)
                 .ToList();
         }
 
@@ -192,7 +192,7 @@ namespace RGM.API.Features
             if (keys == null || keys.Length == 0)
                 return positions;
 
-            var transforms = GameObject.FindObjectsByType<Transform>(FindObjectsSortMode.InstanceID);
+            var transforms = UnityEngine.Object.FindObjectsByType<Transform>();
             foreach (var key in keys)
             {
                 if (string.IsNullOrEmpty(key))
@@ -440,7 +440,7 @@ namespace RGM.API.Features
 
             var camera = player.ReferenceHub.PlayerCameraReference;
             if (Physics.Raycast(camera.position + camera.forward * 0.2f, camera.forward, out RaycastHit hit,
-                    distance) &&
+                    distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide) &&
                 hit.collider != null &&
                 hit.collider.TryGetComponent<IDestructible>(out _) &&
                 hit.collider.GetComponentInParent<ReferenceHub>() is { } referenceHub)
@@ -469,7 +469,8 @@ namespace RGM.API.Features
             var camera = player.ReferenceHub.PlayerCameraReference;
             var origin = camera.position + camera.forward * 0.2f;
             var direction = camera.forward;
-            RaycastHit[] hits = Physics.RaycastAll(origin, direction, distance);
+            RaycastHit[] hits = Physics.RaycastAll(origin, direction, distance, Physics.DefaultRaycastLayers,
+                QueryTriggerInteraction.Collide);
 
             foreach (var hit in hits.OrderBy(h => h.distance))
             {
@@ -557,7 +558,7 @@ namespace RGM.API.Features
             ];
 
             int visionMask = VisionInformation.VisionLayerMask;
-            return options.Any(x => !Physics.Linecast(observerEyePos, x, visionMask));
+            return options.Any(x => !Physics.Linecast(observerEyePos, x, visionMask, QueryTriggerInteraction.Collide));
         }
 
         /// <summary>
@@ -591,7 +592,7 @@ namespace RGM.API.Features
                 targetPos + Vector3.up * 0.1f
             ];
 
-            return options.Any(x => !Physics.Linecast(pos, x, visionMask));
+            return options.Any(x => !Physics.Linecast(pos, x, visionMask, QueryTriggerInteraction.Collide));
         }
 
         /// <summary>
@@ -630,9 +631,10 @@ namespace RGM.API.Features
             int visionMask = VisionInformation.VisionLayerMask;
 
             if (offset != 0 && options.Any(option
-                    => !Physics.Linecast(observerEyePos, position + option * offset, visionMask))) return true;
+                    => !Physics.Linecast(observerEyePos, position + option * offset, visionMask,
+                        QueryTriggerInteraction.Collide))) return true;
 
-            return !Physics.Linecast(observerEyePos, position, visionMask);
+            return !Physics.Linecast(observerEyePos, position, visionMask, QueryTriggerInteraction.Collide);
         }
 
         // 
@@ -644,7 +646,8 @@ namespace RGM.API.Features
             Vector3 forward = player.CameraTransform.forward;
             Vector3 origin = player.CameraTransform.position + forward * 0.2f;
 
-            if (!Physics.Raycast(origin, forward, out RaycastHit hit, distance, layerMask))
+            if (!Physics.Raycast(origin, forward, out RaycastHit hit, distance, layerMask,
+                    QueryTriggerInteraction.Collide))
                 return false;
 
             bool isFloor = hit.normal.y >= floorNormalThreshold;
@@ -669,7 +672,8 @@ namespace RGM.API.Features
 
             // 최대 5개의 충돌체를 감지 (적당히 넉넉하게 설정)
             RaycastHit[] hits = new RaycastHit[5];
-            int hitCount = Physics.RaycastNonAlloc(origin, forward, hits, distance, layerMask);
+            int hitCount = Physics.RaycastNonAlloc(origin, forward, hits, distance, layerMask,
+                QueryTriggerInteraction.Collide);
 
             if (hitCount == 0) return false;
 
@@ -985,7 +989,8 @@ namespace RGM.API.Features
         {
             Vector3 forward = player.CameraTransform.forward;
 
-            if (!Physics.Raycast(player.CameraTransform.position + forward, forward, out var raycastHit, _distance))
+            if (!Physics.Raycast(player.CameraTransform.position + forward, forward, out var raycastHit, _distance,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
             {
                 _point = Vector3.zero;
                 return false;

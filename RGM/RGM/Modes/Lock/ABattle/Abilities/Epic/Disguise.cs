@@ -28,7 +28,7 @@ public class Disguise : Ability
         RoleTypeId.ChaosFlamingo,
         RoleTypeId.NtfFlamingo,
         RoleTypeId.ZombieFlamingo,
-        // RoleTypeId.Scp953
+        RoleTypeId.Scp953
     ];
     
     private CoroutineHandle _disguise;

@@ -195,7 +195,7 @@ namespace RGM.Events
             }
             else
             {
-                Server.ExecuteCommand($"/speak {ev.Player.Id} 1");
+                ev.Player.SetGlobalIntercom(true);
                 IntercomPlayers.Add(ev.Player);
 
                 yield return Timing.WaitForOneFrame;
@@ -230,7 +230,8 @@ namespace RGM.Events
                 {
                     try
                     {
-                        if (Physics.Raycast(ev.Player.Position, Vector3.down, out RaycastHit hit, 5f, (LayerMask)1))
+                        if (Physics.Raycast(ev.Player.Position, Vector3.down, out RaycastHit hit, 5f, (LayerMask)1,
+                                QueryTriggerInteraction.Collide))
                         {
                             if (hit.transform.name == "Credit")
                             {
@@ -493,6 +494,9 @@ namespace RGM.Events
 
         public static IEnumerator<float> OnLeft(LeftEventArgs ev)
         {
+            if (ev.Player == null)
+                yield break;
+
             TranslatorPlayers.Remove(ev.Player);
             Chats.Remove(ev.Player);
             if (Texts.ContainsKey(ev.Player))
@@ -501,7 +505,8 @@ namespace RGM.Events
                 Texts.Remove(ev.Player);
             }
 
-            OnGround.Remove(ev.Player.UserId);
+            if (!string.IsNullOrEmpty(ev.Player.UserId))
+                OnGround.Remove(ev.Player.UserId);
             if (PlayersAudio.TryGetValue(ev.Player, out var playerAudio))
             {
                 if (playerAudio != null)
@@ -522,9 +527,9 @@ namespace RGM.Events
             }
             else
             {
-                if (!PlayersInfo.ContainsKey(ev.Player.UserId)) yield break;
+                if (string.IsNullOrEmpty(ev.Player.UserId) || !PlayersInfo.ContainsKey(ev.Player.UserId)) yield break;
                 string nickname = ev.Player.Nickname;
-                string role = ev.Player.Role.Name;
+                string role = ev.Player.Role?.Name ?? "Unknown";
                 string userId = ev.Player.UserId;
 
                 yield return Timing.WaitForSeconds(1f);

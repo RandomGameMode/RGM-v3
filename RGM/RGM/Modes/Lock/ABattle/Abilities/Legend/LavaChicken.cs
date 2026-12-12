@@ -42,7 +42,8 @@ public class LavaChicken : Ability
                 Vector3 ownerPosition = Owner.Position;
                 var abilityCount = Owner.AbilityCount(AbilityType.LEGEND_LAVACHICKEN);
 
-                if (_lava != null && Physics.Raycast(ownerPosition, Vector3.down, out RaycastHit hit, 100, (LayerMask)1))
+                if (_lava != null && Physics.Raycast(ownerPosition, Vector3.down, out RaycastHit hit, 100, (LayerMask)1,
+                        QueryTriggerInteraction.Collide))
                 {
                     _lava.Position = hit.point;
                 }

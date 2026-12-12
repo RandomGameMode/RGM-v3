@@ -311,7 +311,8 @@ namespace RGM.Donator
 
             if (ev.Player.IsAlive)
             {
-                if (Physics.Raycast(ev.Player.Position, Vector3.down, out RaycastHit hit, 100, (LayerMask)1))
+                if (Physics.Raycast(ev.Player.Position, Vector3.down, out RaycastHit hit, 100, (LayerMask)1,
+                        QueryTriggerInteraction.Collide))
                 {
                     Vector3 _pos = hit.point;
 

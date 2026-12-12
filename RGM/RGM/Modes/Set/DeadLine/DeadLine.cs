@@ -77,7 +77,8 @@ namespace RGM.Modes
             {
                 foreach (var player in PlayerManager.List.Where(x => !x.IsNPC && x.IsAlive))
                 {
-                    if (!Physics.Raycast(player.Position, Vector3.down, out RaycastHit hit, 1, (LayerMask)1)) continue;
+                    if (!Physics.Raycast(player.Position, Vector3.down, out RaycastHit hit, 1, (LayerMask)1,
+                            QueryTriggerInteraction.Collide)) continue;
                     if (!hit.transform.name.Contains("Dead")) continue;
                     if (!_pl.Contains(player)) continue;
                     _pl.Remove(player);
@@ -99,7 +100,7 @@ namespace RGM.Modes
 
         private void OnSpawned(Exiled.Events.EventArgs.Player.SpawnedEventArgs ev)
         {
-            Server.ExecuteCommand($"/speak {ev.Player.Id} 1");
+            ev.Player.SetGlobalIntercom(true);
             IntercomPlayers.Add(ev.Player);
         }
 

@@ -29,7 +29,7 @@ namespace RGM
         public override string Name => "RGM";
         public override string Author => "GoldenPig1205";
         public override Version Version { get; } = new(4, 0, 0);
-        public override Version RequiredExiledVersion { get; } = new(9, 15, 0, 0);
+        public override Version RequiredExiledVersion { get; } = new(9, 15, 3, 0);
 
         public override void OnEnabled()
         {
@@ -208,6 +208,9 @@ namespace RGM
 
         private static void OnFixedModeLeft(LeftEventArgs ev)
         {
+            if (ev.Player == null)
+                return;
+
             TranslatorPlayers.Remove(ev.Player);
             Chats.Remove(ev.Player);
             if (Texts.ContainsKey(ev.Player))
@@ -215,7 +218,8 @@ namespace RGM
                 Texts[ev.Player].Destroy();
                 Texts.Remove(ev.Player);
             }
-            OnGround.Remove(ev.Player.UserId);
+            if (!string.IsNullOrEmpty(ev.Player.UserId))
+                OnGround.Remove(ev.Player.UserId);
             EffectIntensities.Remove(ev.Player);
             if (PlayersAudio.TryGetValue(ev.Player, out var playerAudio))
             {

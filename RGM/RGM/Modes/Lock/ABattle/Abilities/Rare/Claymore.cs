@@ -165,7 +165,7 @@ public class Claymore : Ability
                 if (!inRange)
                     continue;
 
-                if (Physics.Linecast(position, player.Position, visionMask))
+                if (Physics.Linecast(position, player.Position, visionMask, QueryTriggerInteraction.Collide))
                     continue;
 
                 eg.SpawnActive(Tools.GetPointForward(schematic.transform, 2.5f), ownerValid ? Owner : null);
@@ -188,7 +188,8 @@ public class Claymore : Ability
         if (Physics.Raycast(
                 ev.Player.ReferenceHub.PlayerCameraReference.position +
                 ev.Player.ReferenceHub.PlayerCameraReference.forward * 0.2f,
-                ev.Player.ReferenceHub.PlayerCameraReference.forward, out RaycastHit hit, 1000, (LayerMask)1) &&
+                ev.Player.ReferenceHub.PlayerCameraReference.forward, out RaycastHit hit, 1000, (LayerMask)1,
+                QueryTriggerInteraction.Collide) &&
             hit.transform.IsChildOf(_schematic.transform))
         {
             _health -= Firearm[ev.Firearm.FirearmType];
@@ -206,7 +207,8 @@ public class Claymore : Ability
             if (Physics.Raycast(
                     ev.Player.ReferenceHub.PlayerCameraReference.position +
                     ev.Player.ReferenceHub.PlayerCameraReference.forward * 0.2f,
-                    ev.Player.ReferenceHub.PlayerCameraReference.forward, out RaycastHit hit, 5, (LayerMask)1) &&
+                    ev.Player.ReferenceHub.PlayerCameraReference.forward, out RaycastHit hit, 5, (LayerMask)1,
+                    QueryTriggerInteraction.Collide) &&
                 hit.transform.IsChildOf(_schematic.transform))
             {
                 _health -= 120;
@@ -229,7 +231,8 @@ public class Claymore : Ability
         if (Physics.Raycast(
                 ev.Player.ReferenceHub.PlayerCameraReference.position +
                 ev.Player.ReferenceHub.PlayerCameraReference.forward * 0.2f,
-                ev.Player.ReferenceHub.PlayerCameraReference.forward, out RaycastHit hit, 3, (LayerMask)1) &&
+                ev.Player.ReferenceHub.PlayerCameraReference.forward, out RaycastHit hit, 3, (LayerMask)1,
+                QueryTriggerInteraction.Collide) &&
             hit.transform.IsChildOf(_schematic.transform))
         {
             _health -= 50;

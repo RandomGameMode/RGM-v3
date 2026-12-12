@@ -32,7 +32,8 @@ public class IllegalWeapon : TFTAbility
             {
                 while (!grenade.IsAlreadyDetonated)
                 {
-                    if (Physics.OverlapSphere(grenade.Position, 0.3f).Count() > 4)
+                    if (Physics.OverlapSphere(grenade.Position, 0.3f, Physics.AllLayers,
+                            QueryTriggerInteraction.Collide).Count() > 4)
                     {
                         grenade.Base.Network_syncTargetTime = 0.1f;
                     }

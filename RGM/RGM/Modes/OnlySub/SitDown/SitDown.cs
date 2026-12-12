@@ -89,7 +89,8 @@ namespace RGM.Modes
             }
             else
             {
-                if (!Physics.Raycast(ev.Player.Position, Vector3.up, out var hit, 1, (LayerMask)1))
+                if (!Physics.Raycast(ev.Player.Position, Vector3.up, out var hit, 1, (LayerMask)1,
+                        QueryTriggerInteraction.Collide))
                 {
                     audioPlayer.TryPlay($"sitting");
 

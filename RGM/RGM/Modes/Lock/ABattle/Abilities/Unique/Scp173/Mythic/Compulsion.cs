@@ -64,7 +64,8 @@ public class Compulsion : Ability
         {
             foreach (var target in PlayerManager.List.Where(target => target != Owner && target.IsAlive && Vector3.Distance(target.Position, Owner.Position) <= 40f))
             {
-                if (Physics.Linecast(target.CameraTransform.position, Owner.CameraTransform.position, visionMask)) continue;
+                if (Physics.Linecast(target.CameraTransform.position, Owner.CameraTransform.position, visionMask,
+                        QueryTriggerInteraction.Collide)) continue;
                 target.ForceLookAt(Owner.CameraTransform.position);
                 target.AddHint("강박증", "<b><color=#FF0000>눈을 떼지 않으면 안돼...</color></b>");
                 target.AddEffect(EffectType.Blinded, 1, 1);

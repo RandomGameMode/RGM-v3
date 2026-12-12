@@ -24,9 +24,12 @@ public class AutoTesla : TFTAbility
     {
         while (true)
         {
-            LabApi.Features.Wrappers.Tesla tesla = LabApi.Features.Wrappers.Tesla.List.GetRandomValue();
-            tesla.Trigger();
-            tesla.InstantTrigger();
+            var teslas = LabApi.Features.Wrappers.Tesla.List;
+            if (teslas.Count > 0)
+            {
+                var tesla = teslas.GetRandomValue();
+                tesla?.InstantTrigger(TeslaGate.TriggerReason.Custom);
+            }
 
             yield return Timing.WaitForSeconds(Random.Range(1, 60));
         }

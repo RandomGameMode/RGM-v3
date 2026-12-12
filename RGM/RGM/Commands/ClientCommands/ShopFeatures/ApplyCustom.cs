@@ -1,11 +1,14 @@
 ﻿using CommandSystem;
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
+using Interactables.Interobjects.DoorUtils;
 using RGM.API.Features;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using LabKeycardItem = LabApi.Features.Wrappers.KeycardItem;
+using LabPlayer = LabApi.Features.Wrappers.Player;
 
 namespace RGM.Commands.ClientCommands
 {
@@ -149,14 +152,6 @@ namespace RGM.Commands.ClientCommands
             ["magenta"] = "#ff00ff",
         };
 
-        private static Dictionary<ItemType, string> CustomKeycardCmdFormat { get; set; } = new Dictionary<ItemType, string>()
-        {
-            {ItemType.KeycardCustomTaskForce,   "{sys_keycard} {string_inv_name} {sys_level1} {sys_level2} {sys_level3} {color_permission} {color_tint} {string_label} {int_serial} {sys_rank}" },
-            {ItemType.KeycardCustomSite02,      "{sys_keycard} {string_inv_name} {sys_level1} {sys_level2} {sys_level3} {color_permission} {color_tint} {string_label} {color_label} {string_holder} {int_wear}" },
-            {ItemType.KeycardCustomManagement,  "{sys_keycard} {string_inv_name} {sys_level1} {sys_level2} {sys_level3} {color_permission} {color_tint} {string_label} {color_label}" },
-            {ItemType.KeycardCustomMetalCase,   "{sys_keycard} {string_inv_name} {sys_level1} {sys_level2} {sys_level3} {color_permission} {color_tint} {string_label} {color_label} {string_holder} {int_serial}" }
-        };
-
         private static HashSet<ItemType> CustomKeycards { get; set; } = new HashSet<ItemType>()
         {
             ItemType.KeycardCustomManagement,
@@ -244,48 +239,71 @@ namespace RGM.Commands.ClientCommands
                 return false;
             }
 
-            if (!TryNormalizeColor(permColorArg, out string permHex))
+            if (!TryParseColor(permColorArg, out Color permColor))
             {
                 response = $"잘못된 권한 색상: {permColorArg}";
                 return false;
             }
-            if (!TryNormalizeColor(tintColorArg, out string tintHex))
+            if (!TryParseColor(tintColorArg, out Color tintColor))
             {
                 response = $"잘못된 기본 색조 색상: {tintColorArg}";
                 return false;
             }
-            if (!TryNormalizeColor(labelTextColorArg, out string labelTextHex))
+            if (!TryParseColor(labelTextColorArg, out Color labelTextColor))
             {
                 response = $"잘못된 라벨 텍스트 색상: {labelTextColorArg}";
                 return false;
             }
 
+            LabPlayer labPlayer = LabPlayer.Get(player.ReferenceHub);
+            if (labPlayer == null)
+            {
+                response = "플레이어 정보를 찾을 수 없습니다.";
+                return false;
+            }
+
             var (lvl1, lvl2, lvl3) = GetLevelsFromVanillaCard(heldKeycard.Type);
+            KeycardLevels permissions = new(lvl1, lvl2, lvl3);
 
             string invName = label;
-            string holder = player.DisplayNickname;
+            string holder = (player.DisplayNickname ?? string.Empty).Trim();
+            if (holder.Length > 100)
+                holder = holder.Substring(0, 100);
 
-            int wear = 0;
-            int serial = MakeSerial(player);
+            byte wear = 0;
+            string serial = MakeSerial(player).ToString();
             int rankDetail = 0;
 
+            ItemType originalType = heldKeycard.Type;
             player.RemoveItem(heldKeycard);
 
-            string generated = BuildCustomKeycardArgs(
-                targetCustomType,
-                invName,
-                label,
-                permHex,
-                tintHex,
-                labelTextHex,
-                holder,
-                serial,
-                wear,
-                lvl1, lvl2, lvl3,
-                rankDetail
-            );
+            LabKeycardItem created = targetCustomType switch
+            {
+                ItemType.KeycardCustomSite02 => LabKeycardItem.CreateCustomKeycardSite02(
+                    labPlayer,
+                    new LabApi.Features.Wrappers.CustomKeycardSite02Params(
+                        invName, holder, label, permissions, tintColor, permColor, labelTextColor, wear)),
+                ItemType.KeycardCustomTaskForce => LabKeycardItem.CreateCustomKeycardTaskForce(
+                    labPlayer,
+                    new LabApi.Features.Wrappers.CustomKeycardTaskForceParams(
+                        invName, label, permissions, tintColor, permColor, serial, rankDetail)),
+                ItemType.KeycardCustomMetalCase => LabKeycardItem.CreateCustomKeycardMetal(
+                    labPlayer,
+                    new LabApi.Features.Wrappers.CustomKeycardMetalParams(
+                        invName, holder, label, permissions, tintColor, permColor, labelTextColor, serial)),
+                ItemType.KeycardCustomManagement => LabKeycardItem.CreateCustomKeycardManagement(
+                    labPlayer,
+                    new LabApi.Features.Wrappers.CustomKeycardManagementParams(
+                        invName, label, permissions, tintColor, permColor, labelTextColor)),
+                _ => null
+            };
 
-            Server.ExecuteCommand($"/ckeycard {player.Id} {generated}");
+            if (created == null)
+            {
+                player.AddItem(originalType);
+                response = "커스텀 키카드 생성에 실패했습니다.";
+                return false;
+            }
 
             response = $"커스텀 키카드가 만들어졌습니다: [{typeArg}] {label}";
             return true;
@@ -299,29 +317,20 @@ namespace RGM.Commands.ClientCommands
                     "| 키카드 유형은 TaskForce/Site02/Management/MetalCase 입니다.";
         }
 
-        private static bool TryNormalizeColor(string input, out string hexOut)
+        private static bool TryParseColor(string input, out Color colorOut)
         {
-            hexOut = null;
+            colorOut = default;
             if (string.IsNullOrWhiteSpace(input)) return false;
 
             input = input.Trim();
 
             if (NamedColors.TryGetValue(input, out string mapped))
-            {
-                hexOut = mapped;
-                return true;
-            }
+                return ColorUtility.TryParseHtmlString(mapped, out colorOut);
 
             if (!input.StartsWith("#")) input = "#" + input;
 
-            if (!ColorUtility.TryParseHtmlString(input, out _))
-                return false;
-
-            hexOut = input.ToLowerInvariant();
-            return true;
+            return ColorUtility.TryParseHtmlString(input, out colorOut);
         }
-
-        private static string EscapeArg(string s) => (s ?? "").Trim().Replace(' ', '_');
 
         private static int MakeSerial(Player p)
         {
@@ -333,51 +342,6 @@ namespace RGM.Commands.ClientCommands
                 return Math.Abs(h % 1000000) + 1;
             }
         }
-
-        private static string BuildCustomKeycardArgs(
-            ItemType customType,
-            string invName,
-            string label,
-            string permColor,
-            string tintColor,
-            string labelTextColor,
-            string holder,
-            int serial,
-            int wear,
-            int level1, int level2, int level3,
-            int rankDetail
-        )
-        {
-            if (!CustomKeycardCmdFormat.TryGetValue(customType, out string fmt))
-                throw new Exception($"CustomKeycardCmdFormat missing for {customType}");
-
-            string invArg = EscapeArg(invName);
-            string labelArg = EscapeArg(label);
-            string holderArg = EscapeArg(holder);
-
-            fmt = ReplaceIfContains(fmt, "{sys_keycard}", customType.ToString());
-            fmt = ReplaceIfContains(fmt, "{string_inv_name}", invArg);
-            fmt = ReplaceIfContains(fmt, "{string_label}", labelArg);
-            fmt = ReplaceIfContains(fmt, "{string_holder}", holderArg);
-
-            fmt = ReplaceIfContains(fmt, "{sys_level1}", level1.ToString());
-            fmt = ReplaceIfContains(fmt, "{sys_level2}", level2.ToString());
-            fmt = ReplaceIfContains(fmt, "{sys_level3}", level3.ToString());
-
-            fmt = ReplaceIfContains(fmt, "{color_permission}", permColor);
-            fmt = ReplaceIfContains(fmt, "{color_tint}", tintColor);
-            fmt = ReplaceIfContains(fmt, "{color_label}", labelTextColor);
-
-            fmt = ReplaceIfContains(fmt, "{int_serial}", serial.ToString());
-            fmt = ReplaceIfContains(fmt, "{int_wear}", wear.ToString());
-
-            fmt = ReplaceIfContains(fmt, "{sys_rank}", rankDetail.ToString());
-
-            return fmt;
-        }
-
-        private static string ReplaceIfContains(string src, string token, string value)
-            => src.Contains(token) ? src.Replace(token, value) : src;
 
         private static (int level1, int level2, int level3) GetLevelsFromVanillaCard(ItemType vanilla)
         {

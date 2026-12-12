@@ -121,7 +121,8 @@ namespace RGM.Modes.Sets.AddScp.Scps
                 {
                     while (!grenade.IsAlreadyDetonated)
                     {
-                        if (Physics.OverlapSphere(grenade.Position, 0.3f).Length > 4)
+                        if (Physics.OverlapSphere(grenade.Position, 0.3f, Physics.AllLayers,
+                                QueryTriggerInteraction.Collide).Length > 4)
                         {
                             grenade.Base.Network_syncTargetTime = 0.1f;
 
@@ -135,7 +136,7 @@ namespace RGM.Modes.Sets.AddScp.Scps
                                     new Quaternion(0, 0, 0, 0), new Vector3(0.4f, 0.4f, 0.4f));
 
                                 if (Physics.Raycast(new Vector3(pos.x, pos.y + 1, pos.z), Vector3.down,
-                                        out RaycastHit hit, 100, (LayerMask)1))
+                                        out RaycastHit hit, 100, (LayerMask)1, QueryTriggerInteraction.Collide))
                                 {
                                     lava.Position = hit.point;
                                 }

@@ -133,7 +133,8 @@ namespace RGM.Events
             RandomLights.Clear();
             Balls.Clear();
 
-            Server.ExecuteCommand($"/speak {string.Join(".", PlayerManager.List.Select(x => x.Id))}. 0");
+            foreach (var player in PlayerManager.List)
+                player.SetGlobalIntercom(false);
             IntercomPlayers.Clear();
             EnabledModeList.Clear();
 
@@ -300,7 +301,7 @@ namespace RGM.Events
 
             foreach (var player in Player.List)
             {
-                Server.ExecuteCommand($"/speak {player.Id} 1");
+                player.SetGlobalIntercom(true);
                 IntercomPlayers.Add(player);
             }
 

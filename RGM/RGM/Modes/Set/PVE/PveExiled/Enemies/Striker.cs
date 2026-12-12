@@ -2,7 +2,6 @@
 using PlayerRoles.FirstPersonControl;
 using UnityEngine;
 using InventorySystem;
-using InventorySystem.Items;
 using System.Collections.Generic;
 using Exiled.API.Enums;
 using CustomPlayerEffects;
@@ -15,23 +14,23 @@ namespace RGM.Modes.PveExiledSystem.Enemies
 {
     public class Striker : Enemy
     {
-        float fireRate = 0.6f;
-        float updateDuration = 0.1f;
-        bool canShoot = true;
-        float moveBackMinDist = 8f;
+        private readonly float fireRate = 0.6f;
+        private readonly float updateDuration = 0.1f;
+        private bool canShoot = true;
+        private readonly float moveBackMinDist = 8f;
 
-        float Damage = 5;
-        int ChainCount = 5;
-        float ChainDamage = 10;
-        float ChainRangeSqr = 25;
+        private readonly float Damage = 5;
+        private readonly int ChainCount = 5;
+        private readonly float ChainDamage = 10;
+        private readonly float ChainRangeSqr = 25;
 
-        AudioPlayer audioPlayer;
+        private readonly AudioPlayer audioPlayer;
 
-        CoroutineHandle followootine;
-        CoroutineHandle targetSetRootine;
-        CoroutineHandle enemyRootine;
+        private CoroutineHandle followootine;
+        private CoroutineHandle targetSetRootine;
+        private CoroutineHandle enemyRootine;
 
-        List<Exiled.API.Features.Toys.Primitive> primitives = new List<Exiled.API.Features.Toys.Primitive>();
+        private readonly List<Primitive> primitives = new();
 
         public Striker(string enemyName, Vector3 spawnPos, int id, Dictionary<int, Enemy> container, WaveConfig waveConfig) : base(enemyName, spawnPos, id, container, waveConfig)
         {
@@ -89,6 +88,7 @@ namespace RGM.Modes.PveExiledSystem.Enemies
         {
             Vector3 gap = (pos1 - pos2);
             if (gap.sqrMagnitude == 0) return;
+            // 문제 발생 시 PrimitiveToyType 로 교체 요망.
             Primitive primitive = Primitive.Create(primitiveType: PrimitiveType.Cube, position: (pos1 + pos2) / 2, scale: new Vector3(0.05f, 0.05f, gap.magnitude), spawn: false);
             primitives.Add(primitive);
             primitive.Collidable = false;
@@ -199,7 +199,7 @@ namespace RGM.Modes.PveExiledSystem.Enemies
             }
         }
 
-        protected bool IsAttackablePlayer(Exiled.API.Features.Player player)
+        private bool IsAttackablePlayer(Exiled.API.Features.Player player)
         {
             if (player == null) return false;
             if (player.UserId == "ID_Dedicated" || player.UserId == "ID_Dummy" || player.IsNPC)
