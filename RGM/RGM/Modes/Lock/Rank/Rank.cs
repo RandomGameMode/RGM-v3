@@ -13,7 +13,7 @@ using UserSettings.ServerSpecific;
 
 namespace RGM.Modes
 {
-    [Mode(ModeCategory.Public, ModeInfo.Lock, ModeType.Rank)]
+    [Mode(ModeCategory.Private, ModeInfo.Lock, ModeType.Rank)]
     public class Rank : Mode
     {
         public override string Name => "경쟁전";
