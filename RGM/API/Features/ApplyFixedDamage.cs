@@ -3,9 +3,9 @@ using CustomPlayerEffects;
 using Exiled.API.Enums;
 using Exiled.API.Features;
 using Footprinting;
-using InventorySystem.Items;
 using InventorySystem.Items.Firearms.Modules;
 using InventorySystem.Items.Firearms.ShotEvents;
+using InventorySystem.Items.Identifiers;
 using PlayerStatsSystem;
 
 namespace RGM.API.Features;
