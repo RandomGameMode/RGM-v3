@@ -1,7 +1,7 @@
 ﻿using Exiled.API.Features.Roles;
 using Exiled.Events.EventArgs.Player;
 using RGM.Modes;
-using Exiled.API.Enums;
+using Exiled.API.Extensions;
 
 namespace RGM.RGM.Modes.Lock.Rank.RankAbilityList.변칙성
 {
@@ -21,7 +21,7 @@ namespace RGM.RGM.Modes.Lock.Rank.RankAbilityList.변칙성
         private void OnHurting(HurtingEventArgs ev)
         {
             if (Owner.Role is not Scp096Role scp096) return;
-            if (ev.DamageHandler.Type != DamageType.Scp096) return;
+            if (!ev.DamageHandler.Type.IsScp096()) return;
             if (ev.Attacker != null && ev.Attacker == Owner && ev.Attacker.ReferenceHub == scp096.Owner.ReferenceHub)
                 ev.DamageHandler.Damage = 90;
         }
