@@ -5,9 +5,9 @@ using Exiled.API.Features;
 using MEC;
 using UnityEngine;
 using RGM.API.Features;
+using RGM.Modes.TTTRoles;
 
 using PlayerRoles;
-using RGM.API.DataBases;
 using Exiled.API.Extensions;
 using static RGM.Variables.Variable;
 using Exiled.Events.EventArgs.Player;
@@ -50,16 +50,31 @@ Trouble in Terrorist Town의 약자.
 @vasileii, @sleeplessbutter
 """;
 
-        private bool _isStarted;
-        private Player _detective;
-        private Player _o5;
-        private Player _jester;
-        private List<Player> _traitors = [];
-        private List<Player> _soulMates = [];
-        private List<Player> _innocentRewardTargets = [];
-        private List<Player> _instantKillCooldown = [];
+        public bool _isTTTStarted;
+        private bool _gameEnded;
+        private bool _rolesDisabled;
+        private bool _suppressWinCheck;
+        private CoroutineHandle _timerHandle;
+        public Dictionary<Player, TttRole> _playerRoles = new Dictionary<Player, TttRole>();
+        public Dictionary<TttRoleType, string> _teamRankColors = new Dictionary<TttRoleType, string>(){
+            { TttRoleType.Innocent, "orange" },
+            { TttRoleType.Detective, "cyan" },
+            { TttRoleType.Soulmate, "pink" },
+            { TttRoleType.Traitor, "red" },
+            { TttRoleType.Jester, "pink" },
+            { TttRoleType.O5, "brown" }
+        };
 
-        private readonly List<ItemType> _primary =
+        public Dictionary<TttRoleType, string> _teamColors = new Dictionary<TttRoleType, string>(){
+            { TttRoleType.Innocent, RoleTypeId.ClassD.GetColor().ToHex() },
+            { TttRoleType.Detective, "#2ECCFA" },
+            { TttRoleType.Soulmate, "#c753d9" },
+            { TttRoleType.Traitor, "red" },
+            { TttRoleType.Jester, "#f178fc" },
+            { TttRoleType.O5, "#000000" }
+        };
+
+        public readonly List<ItemType> _tttprimary =
         [
             ItemType.GunAK,
             ItemType.GunShotgun,
@@ -68,24 +83,30 @@ Trouble in Terrorist Town의 약자.
             ItemType.GunFRMG0
         ];
 
-        private readonly List<ItemType> _secondary =
+        public readonly List<ItemType> _tttsecondary =
         [
             ItemType.GunRevolver,
             ItemType.GunCOM18,
             ItemType.GunCrossvec
         ];
+        public readonly TttRoleType[] TraitorPool = TttPublics.TraitorPool;
+        public readonly TttRoleType[] InnocentPool = TttPublics.InnocentPool;
+        public readonly TttRoleType[] NeutralPool = TttPublics.NeutralPool;
 
         private CoroutineHandle _onModeStarted;
 
         public override void OnEnabled()
         {
+            Instance = this;
+            _isTTTStarted = false;
+            _gameEnded = false;
+            _playerRoles.Clear();
             Server.FriendlyFire = true;
             Round.IsLocked = true;
             Respawn.PauseWaves();
 
             Exiled.Events.Handlers.Server.RoundEnded += OnRoundEnded;
 
-            Exiled.Events.Handlers.Player.Shooting += OnShooting;
             Exiled.Events.Handlers.Player.Shot += OnShot;
             Exiled.Events.Handlers.Player.TogglingNoClip += OnTogglingNoClip;
             Exiled.Events.Handlers.Player.Died += OnDied;
@@ -97,50 +118,16 @@ Trouble in Terrorist Town의 약자.
         {
             Exiled.Events.Handlers.Server.RoundEnded -= OnRoundEnded;
 
-            Exiled.Events.Handlers.Player.Shooting -= OnShooting;
             Exiled.Events.Handlers.Player.Shot -= OnShot;
             Exiled.Events.Handlers.Player.TogglingNoClip -= OnTogglingNoClip;
             Exiled.Events.Handlers.Player.Died -= OnDied;
 
             Timing.KillCoroutines(_onModeStarted);
-        }
-
-        private void Spawn(Player player)
-        {
-            GodModePlayers.Add(player);
-
-            player.Role.Set(RoleTypeId.ClassD);
-            player.AddItem(_primary.GetRandomValue());
-            player.AddItem(_secondary.GetRandomValue());
-            player.Position = Tools.GetObjectList("Spot Random").GetRandomValue().position;
-            switch (Convert.ToByte(Random.Range(1, 101)))
-            {
-                case 1:
-                    player.AddCandy(CandyKindID.Pink);
-                    break;
-
-                case >= 2 and <= 16:
-                    player.AddItem(ItemType.GrenadeHE);
-                    break;
-
-                case >= 17 and <= 33:
-                    player.AddItem(ItemType.Painkillers);
-                    break;
-                            
-                case >= 34 and <= 50:
-                    player.AddItem(ItemType.Medkit);
-                    break;
-            }
-        }
-
-        private List<Player> GetInnocentRewardTargets()
-        {
-            return PlayerManager.List.Where(x =>
-                _innocentRewardTargets.Contains(x) ||
-                x.RankName == "무죄인" ||
-                x.RankName == "탐정" ||
-                x.RankName == "소울메이트"
-            ).ToList();
+            DisableRoles();
+            _playerRoles.Clear();
+            _isTTTStarted = false;
+            _gameEnded = false;
+            GodModePlayers.Clear();
         }
 
         private IEnumerator<float> OnModeStarted()
@@ -170,7 +157,6 @@ Trouble in Terrorist Town의 약자.
             }
 
             Timing.RunCoroutine(Timer());
-            Timing.RunCoroutine(FindLocate());
 
             foreach (var player in PlayerManager.List.Where(x => x.IsDead))
             {
@@ -178,107 +164,36 @@ Trouble in Terrorist Town의 약자.
             }
 
             GodModePlayers.Clear();
-            _innocentRewardTargets.Clear();
+            AssignRoles();
+            _isTTTStarted = true;
+        }
 
-            byte traitorCount = 0;
-            var playerCount = PlayerManager.List.Count;
+        private void Spawn(Player player)
+        {
+            GodModePlayers.Add(player);
 
-            switch (playerCount)
+            player.Role.Set(RoleTypeId.ClassD);
+            player.AddItem(_tttprimary.GetRandomValue());
+            player.AddItem(_tttsecondary.GetRandomValue());
+            player.Position = Tools.GetObjectList("Spot Random").GetRandomValue().position;
+            switch (Convert.ToByte(Random.Range(1, 101)))
             {
-                case >= 2 and <= 5:
-                    traitorCount = 1;
+                case 1:
+                    player.AddCandy(CandyKindID.Pink);
                     break;
-                case >= 6 and <= 12:
-                    traitorCount = 2;
+
+                case >= 2 and <= 16:
+                    player.AddItem(ItemType.GrenadeHE);
                     break;
-                case >= 13 and <= 19:
-                    traitorCount = 3;
-                    break;
-                case >= 20 and <= 26:
-                    traitorCount = 4;
-                    break;
-                case >= 27 and <= 30:
-                    traitorCount = 5;
-                    break;
-                case >= 31 and <= 35:
-                    traitorCount = 6;
-                    break;
-            }
 
-            for (int i = 0; i < traitorCount; i++)
-            {
-                Player traitor = PlayerManager.List.Where(x => !_traitors.Contains(x)).GetRandomValue();
-
-                _traitors.Add(traitor);
-            }
-
-            if (playerCount >= 20)
-            {
-                _jester = PlayerManager.List.Where(x => !_traitors.Contains(x)).GetRandomValue();
-            }
-
-            if (playerCount >= 15)
-            {
-                for (int i = 0; i < 2; i++)
-                {
-                    Player soulMate = PlayerManager.List.Where(x => !_traitors.Contains(x) && !_soulMates.Contains(x) && _jester != x).GetRandomValue();
-
-                    _soulMates.Add(soulMate);
-                }
-
-                _o5 = PlayerManager.List.Where(x => !_traitors.Contains(x) && !_soulMates.Contains(x) && _jester != x).GetRandomValue();
-            }
-
-            _detective = PlayerManager.List.Where(x => !_traitors.Contains(x) && !_soulMates.Contains(x) && _jester != x && _o5 != x).GetRandomValue();
-            _detective.Role.Set(RoleTypeId.FacilityGuard, RoleSpawnFlags.None);
-            _detective.RankName = "탐정";
-            _detective.RankColor = "cyan";
-            _innocentRewardTargets.Add(_detective);
-            foreach (var item in new List<ItemType>
-            {
-                ItemType.ArmorCombat,
-                ItemType.Painkillers,
-                ItemType.Adrenaline,
-                ItemType.Medkit
-            })
-            {
-                _detective.AddItem(item);
-            }
-
-            foreach (var player in PlayerManager.List)
-            {
-                if (_traitors.Contains(player))
-                {
-                    player.AddHint("TTT 배신자", $"당신은 <color=red>배신자</color>입니다. <color=red>배신자</color>들을 제외한 나머지를 모두 사살하세요.\n<size=25>{_traitors.Count()}명의 <color=red>배신자</color>가 존재합니다.\n<b>[ALT]ㅣ근접한 플레이어를 즉시 처형할 수 있습니다. (쿨다운 10초)</b></size>", 20);
-                }
-                else if (_soulMates.Contains(player))
-                {
-                    _innocentRewardTargets.Add(player);
-                    player.AddHint("TTT 소울메이트", $"당신은 <color=#c753d9>소울메이트</color>입니다. 당신의 짝이 어디있는지 실시간으로 확인할 수 있습니다.", 20);
-                }
-                else if (player == _detective)
-                {
-                    player.AddHint("TTT 탐정", $"당신은 <color=#2ECCFA>탐정</color>입니다. <color=red>배신자</color>들을 처단하세요.", 20);
-                }
-                else if (player == _o5)
-                {
-                    player.AddHint("TTT O5", $"당신은 <color=#000000>O5 평의회</color>입니다. 끝까지 생존하거나, 나머지를 전부 죽이세요!", 20);
-                    player.MaxHealth = 240;
-                    player.Health = player.MaxHealth;
+                case >= 17 and <= 33:
                     player.AddItem(ItemType.Painkillers);
-                }
-                else if (player == _jester)
-                {
-                    player.AddHint("TTT 광대", $"당신은 <color=#f178fc>광대</color>입니다. 사망하기 전까지 공격할 수 없으며,\n<color={RoleTypeId.ClassD.GetColor().ToHex()}>무죄인</color>에게 사망할 경우 1번 부활하고, 모두가 당신의 정체에 대해 알게 됩니다.", 20);
-                }
-                else
-                {
-                    _innocentRewardTargets.Add(player);
-                    player.AddHint("TTT 무죄인", $"당신은 <color={RoleTypeId.ClassD.GetColor().ToHex()}>무죄인</color>입니다. <color=#2ECCFA>탐정</color>과 함께 <color=red>배신자</color>들을 처단하세요.", 20);
-                }
-            }
+                    break;
 
-            _isStarted = true;
+                case >= 34 and <= 50:
+                    player.AddItem(ItemType.Medkit);
+                    break;
+            }
         }
 
         private IEnumerator<float> Timer()
@@ -293,139 +208,256 @@ Trouble in Terrorist Town의 약자.
                 yield return Timing.WaitForSeconds(1f);
             }
 
-            // 게임 종료 시점: 무죄인이 살아있으면 무죄인 승리
-            var innocents = PlayerManager.List.Where(x =>
-                !_traitors.Contains(x) &&
-                x != _o5 &&
-                x != _jester &&
-                x.IsAlive
-            ).ToList();
+            ResolveTimeout();
+        }
+
+        private void AssignRoles()
+        {
+            DisableRoles();
+            _playerRoles.Clear();
+            _gameEnded = false;
+            _rolesDisabled = false;
+
+            // 아직 직업을 못 받은 사람들(섞인 상태). 직업을 줄 때마다 여기서 빠지므로 제외 리스트 역할
+            List<Player> remaining = PlayerManager.List.OrderBy(_ => Random.value).ToList();
+            int count = remaining.Count;
+
+            AssignGroup(remaining, GetTraitorCount(count), TraitorPool, TttRoleType.Traitor);   // 1) 배신자 (부족분은 일반 배신자)
+            TryAssign(TttRoleType.Detective, remaining);                                        // 2) 탐정은 확정
+            AssignGroup(remaining, GetNeutralRoleCount(count), NeutralPool, null);              // 3) 중립
+            AssignGroup(remaining, GetInnocentRoleCount(count), InnocentPool, null);            // 4) 탐정 제외 무죄인 직업
+
+            foreach (Player player in remaining)                                                // 5) 남은 사람은 일반 무죄인
+                Give(new Innocent(), player);
+
+            // 전원 배정이 끝난 뒤에 활성화하고 안내 힌트를 띄움
+            foreach (TttRole role in _playerRoles.Values.ToList())
+            {
+                role.OnEnabled();
+                role.Owner.AddHint($"TTT {role.Name}", role.Description, 20);
+            }
+        }
+        // 한 팀의 직업을 배정: 풀에서 겹치지 않게 amount개를 뽑고, 풀이 모자란 만큼은 plain 직업으로 채움
+        private void AssignGroup(List<Player> remaining, int amount, TttRoleType[] pool, TttRoleType? plain)
+        {
+            List<TttRoleType> picked = pool.OrderBy(_ => Random.value).Take(amount).ToList();
+
+            foreach (TttRoleType type in picked)
+                TryAssign(type, remaining);
+
+            if (plain != null)
+                for (int i = picked.Count; i < amount; i++)
+                    TryAssign(plain.Value, remaining);
+        }
+
+        // 직업 하나를 배정. 필요한 인원이 모자라면 스폰하지 않고 false
+        private bool TryAssign(TttRoleType type, List<Player> remaining)
+        {
+            int need = type == TttRoleType.Soulmate ? 2 : 1;
+            if (remaining.Count < need)
+                return false;
+
+            switch (type)
+            {
+                case TttRoleType.Traitor:
+                    Give(new Traitor(), Take(remaining));
+                    break;
+                case TttRoleType.Detective:
+                    Give(new Detective(), Take(remaining));
+                    break;
+                case TttRoleType.Jester:
+                    Give(new Jester(), Take(remaining));
+                    break;
+                case TttRoleType.O5:
+                    Give(new O5(), Take(remaining));
+                    break;
+                case TttRoleType.Soulmate:
+                    {
+                        var a = new Soulmate();
+                        var b = new Soulmate();
+                        Give(a, Take(remaining));
+                        Give(b, Take(remaining));
+                        a.mate = b.Owner;   // 고유 변수가 있는 직업은 여기서 채움
+                        b.mate = a.Owner;
+                        break;
+                    }
+                default:
+                    return false;
+            }
+
+            return true;
+        }
+
+        // 남은 사람 중 맨 앞 사람을 꺼냄 (이미 섞여 있으니 랜덤)
+        private static Player Take(List<Player> remaining)
+        {
+            Player player = remaining[0];
+            remaining.RemoveAt(0);
+            return player;
+        }
+
+        private void Give(TttRole role, Player player)
+        {
+            role.Owner = player;
+            _playerRoles[player] = role;
+        }
+
+        private List<TttRole> AliveRoles() =>
+            _playerRoles.Values.Where(r => r.Owner != null && r.Owner.IsAlive).ToList();
+
+        private List<TttRole> RolesOfTeam(TttTeam team) =>
+            _playerRoles.Values.Where(r => r.Team == team).ToList();
+
+        private void CheckWin()
+        {
+            if (_gameEnded || _suppressWinCheck)
+                return;
+
+            List<TttRole> alive = AliveRoles();
+
+            if (alive.Count == 0)
+            {
+                EndGame("<color=orange>무죄인</color> 팀의 승리입니다!", RolesOfTeam(TttTeam.Innocent));
+                return;
+            }
+
+            // 살아있는 사람이 전부 중립이면 중립 승리 규칙으로 판정
+            if (alive.All(r => r.Team == TttTeam.Neutral))
+            {
+                TttRole winner = PickNeutralWinner(alive);
+                if (winner != null)
+                    EndGame($"<color={_teamColors[winner.RoleType]}>{winner.Name}</color>의 승리입니다!", new List<TttRole> { winner });
+                return;
+            }
+
+            // 살아있는 사람이 전부 같은 팀이면 그 팀의 승리. 섞여 있으면 계속 진행
+            TttTeam team = alive[0].Team;
+            if (alive.Any(r => r.Team != team))
+                return;
+
+            if (team == TttTeam.Traitor)
+                EndGame("<color=red>배신자</color> 팀의 승리입니다!", RolesOfTeam(TttTeam.Traitor));
+            else
+                EndGame("<color=orange>무죄인</color> 팀의 승리입니다!", RolesOfTeam(TttTeam.Innocent));
+        }
+
+        // 광대와 O5만 남았으면 부활한 광대(과학자)의 승리, 아니면 O5의 승리. 한 명만 남았으면 그 사람
+        private TttRole PickNeutralWinner(List<TttRole> alive)
+        {
+            TttRole jester = alive.FirstOrDefault(r => r.RoleType == TttRoleType.Jester);
+            TttRole o5 = alive.FirstOrDefault(r => r.RoleType == TttRoleType.O5);
+
+            if (alive.Count == 2 && jester != null && o5 != null)
+                return jester.Owner.Role == RoleTypeId.Scientist ? jester : o5;
+
+            return alive.Count == 1 ? alive[0] : null;
+        }
+        //foreach (TttRole role in alive.Where(r => !winners.Contains(r)))
+        private void EndGame(string message, List<TttRole> winners)
+        {
+            if (_gameEnded)
+                return;
+            _gameEnded = true;
+
+            Round.IsLocked = false;
+
+            foreach (var player in PlayerManager.List)
+                player.AddBroadcast(20, message);
+
+            if (winners.Count > 0)
+            {
+                List<Player> rewardTargets = winners.Select(r => r.Owner).Where(p => p != null && p.IsConnected).ToList();
+                Timing.RunCoroutine(Tools.SetWinner(rewardTargets, GetReward(winners[0])));
+            }
+
+            // 직업들의 이벤트를 해제 (탐정이 D계급으로 돌아가 라운드가 끝남). 이벤트 처리가 끝난 뒤에 실행
+            Timing.CallDelayed(0.1f, DisableRoles);
+        }
+
+        private void DisableRoles()
+        {
+            if (_rolesDisabled)
+                return;
+            _rolesDisabled = true;
+
+            foreach (TttRole role in _playerRoles.Values.ToList())
+            {
+                try
+                {
+                    role.OnDisabled();
+                }
+                catch (Exception e)
+                {
+                    Log.Error($"TTT 직업 비활성화 중 오류: {e}");
+                }
+            }
+        }
+
+        private static int GetReward(TttRole role) => role.RoleType switch
+        {
+            TttRoleType.Traitor => 4,
+            TttRoleType.Jester => 13,
+            TttRoleType.O5 => 8,
+            _ => 1,   // 무죄인 팀 (탐정, 소울메이트 포함)
+        };
+
+        private void ResolveTimeout()
+        {
+            if (_gameEnded)
+                return;
+
+            List<TttRole> alive = AliveRoles();
+            List<TttRole> innocents = alive.Where(r => r.Team == TttTeam.Innocent).ToList();
+
+            List<TttRole> winners;
+            string killMessage;
+            string winMessage;
 
             if (innocents.Count > 0)
             {
-                foreach (var player in PlayerManager.List.Where(x => x.IsAlive && !innocents.Contains(x)))
-                {
-                    if (GodModePlayers.Contains(player))
-                        GodModePlayers.Remove(player);
-
-                    player.Kill("무죄인 팀이 승리하였습니다!");
-                }
-
-                foreach (var player in innocents)
-                {
-                    player.AddBroadcast(20, $"<color=orange>무죄인</color> 팀의 승리입니다!");
-                }
-                Timing.RunCoroutine(Tools.SetWinner(GetInnocentRewardTargets(), 1));
-                yield break;
+                winners = RolesOfTeam(TttTeam.Innocent);
+                killMessage = "무죄인 팀이 승리하였습니다!";
+                winMessage = "<color=orange>무죄인</color> 팀의 승리입니다!";
             }
-
-            // 무죄인 없으면 광대 또는 O5 평의회 중에서 승리자 결정
-            if (_jester != null && _jester.IsAlive)
+            else
             {
-                foreach (var player in PlayerManager.List.Where(x => x.IsAlive && x != _jester))
+                TttRole neutral = PickNeutralWinner(alive.Where(r => r.Team == TttTeam.Neutral).ToList());
+                if (neutral == null)
                 {
-                    if (GodModePlayers.Contains(player))
-                        GodModePlayers.Remove(player);
-
-                    player.Kill("광대가 승리를 탈취해갔습니다!");
+                    CheckWin();
+                    return;
                 }
-                _jester.AddBroadcast(20, $"<color=#f178fc>광대</color>의 승리입니다!");
-                Timing.RunCoroutine(Tools.SetWinner(PlayerManager.List.Where(x => x == _jester).ToList(), 13));
+
+                winners = new List<TttRole> { neutral };
+                killMessage = neutral.RoleType == TttRoleType.Jester ? "광대가 승리를 탈취해갔습니다!" : "아뿔싸! O5 평의회가 살아있었군요!";
+                winMessage = $"<color={_teamColors[neutral.RoleType]}>{neutral.Name}</color>의 승리입니다!";
             }
-            else if (_o5 != null && _o5.IsAlive)
+
+            // 승리하지 못한 생존자는 처형. 처형 도중에 승리 판정이 끼어들지 않게 막아 둠
+            _suppressWinCheck = true;
+            try
             {
-                foreach (var player in PlayerManager.List.Where(x => x.IsAlive && x != _o5))
+                foreach (TttRole role in alive.Where(r => !winners.Contains(r)))
                 {
-                    if (GodModePlayers.Contains(player))
-                        GodModePlayers.Remove(player);
-
-                    player.Kill("아뿔싸! O5 평의회가 살아있었군요!");
+                    GodModePlayers.Remove(role.Owner);
+                    role.Owner.Kill(killMessage);
                 }
-                _o5.AddBroadcast(20, $"<color=#000000>O5 평의회</color>의 승리입니다!");
-                Timing.RunCoroutine(Tools.SetWinner(PlayerManager.List.Where(x => x == _o5).ToList(), 8));
             }
+            finally
+            {
+                _suppressWinCheck = false;
+            }
+            _suppressWinCheck = false;
+
+            EndGame(winMessage, winners);
         }
 
-        private IEnumerator<float> FindLocate()
+        private void OnDied(DiedEventArgs ev)
         {
-            while (!Round.IsEnded)
-            {
-                foreach (var traitor in _traitors.Where(x => x.IsAlive))
-                {
-                    if (traitor.TryGetLookPlayer(30, out Player t, out RaycastHit? hit))
-                    {
-                        if (_traitors.Contains(t))
-                            traitor.AddHint("TTT 배신자 확인", $"그는 당신의 동료, 같은 <color=red>배신자</color>입니다.", 1.05f);
+            if (Round.IsEnded || !_isTTTStarted || _gameEnded)
+                return;
 
-                        else if (t == _jester)
-                            traitor.AddHint("TTT 광대 확인", $"그는 <color=#f178fc>광대</color>입니다.", 1.05f);
-
-                        else if (t == _o5)
-                            traitor.AddHint("TTT O5 평의회 확인", $"그는 <color=#000000>O5 평의회</color>입니다.", 1.05f);
-
-                        else
-                            traitor.AddHint("TTT 무죄인 확인", $"[ALT]ㅣ해당 <color={RoleTypeId.ClassD.GetColor().ToHex()}>무죄인</color>을 일격에 즉사시키십시오.", 1.05f);
-                    }
-                    else if (traitor.TryGetNearestPlayer(out Player nearestPlayer, out float radius, Player.List.Where(_traitors.Contains).ToList()))
-                        traitor.AddHint("TTT 생존자 거리 확인", $"<b>[ <color={nearestPlayer.Role.Color.ToHex()}>{Trans.Role[nearestPlayer.Role.Type]}</color>, 거리: {radius:F1}m ]</b>", 1.05f);
-
-                    else
-                        traitor.AddHint("TTT 배신자 임무 완수", "당신은 임무를 완수하였습니다.", 1.05f);
-                }
-
-                foreach (var soulMate in _soulMates.Where(x => x.IsAlive))
-                {
-                    if (_soulMates.Count == 2)
-                    {
-                        Player s = _soulMates.FirstOrDefault(x => x != soulMate);
-                        soulMate.AddHint("TTT 소울메이트", $"당신의 짝은 {s.DisplayNickname}({(int)Vector3.Distance(s.Position, soulMate.Position)}m)입니다.", 1.05f);
-                    }
-                    else
-                        soulMate.AddHint("TTT 소울메이트", $"당신의 짝은 사망했습니다!", 1.05f);
-                }
-
-                yield return Timing.WaitForSeconds(1f);
-            }
-        }
-
-        private void OnRoundEnded(RoundEndedEventArgs ev)
-        {
-            foreach (var player in PlayerManager.List)
-            {
-                if (_traitors.Contains(player))
-                {
-                    player.RankName = "배신자";
-                    player.RankColor = "red";
-                }
-                else if (_soulMates.Contains(player))
-                {
-                    player.RankName = "소울메이트";
-                    player.RankColor = "pink";
-                }
-                else if (player == _o5)
-                {
-                    player.RankName = "O5 평의회";
-                    player.RankColor = "brown";
-                }
-                else if (player == _jester)
-                {
-                    player.RankName = "광대";
-                    player.RankColor = "pink";
-                }
-                else if (player != _detective)
-                {
-                    player.RankName = "무죄인";
-                    player.RankColor = "orange";
-                }
-            }
-        }
-
-        private void OnShooting(ShootingEventArgs ev)
-        {
-            if (ev.Player == _jester && ev.Player.RankName != "광대")
-            {
-                ev.IsAllowed = false;
-            }
+            CheckWin();
         }
 
         private void OnShot(ShotEventArgs ev)
@@ -436,144 +468,48 @@ Trouble in Terrorist Town의 약자.
         private void OnTogglingNoClip(TogglingNoClipEventArgs ev)
         {
             ev.Player.Grab();
-
-            if (_instantKillCooldown.Contains(ev.Player)) return;
-            if (!ev.Player.TryGetLookPlayer(3, out Player t, out RaycastHit? hit)) return;
-            if (!_traitors.Contains(ev.Player) || _traitors.Contains(t)) return;
-            if (GodModePlayers.Contains(t))
-                GodModePlayers.Remove(t);
-
-            t.Hit(ev.Player, ev.Player.MaxHealth);
-            ev.Player.ShowHitMarker();
-
-            _instantKillCooldown.Add(ev.Player);
-
-            Timing.CallDelayed(10, () =>
-            {
-                _instantKillCooldown.Remove(ev.Player);
-            });
         }
 
-        private void OnDied(DiedEventArgs ev)
+        private void OnRoundEnded(RoundEndedEventArgs ev)
         {
-            if (Round.IsEnded || !_isStarted)
-                return;
-
-            if (ev.Attacker != null)
+            foreach (var player in PlayerManager.List)
             {
-                if (!(ev.Attacker == _o5 || ev.Attacker == _jester))
+                if (_playerRoles.TryGetValue(player, out var playerRole))
                 {
-                    if (ev.Attacker != _detective && !_traitors.Contains(ev.Attacker))
-                    {
-                        if (ev.Player != _detective && !_traitors.Contains(ev.Player) && ev.Player != _jester && ev.Player != _o5)
-                        {
-                            ev.Attacker.Hurt(50, "같은 무죄인을 죽이는 실수를 범해서는 안됐습니다.");
-                        }
-                    }
+                    player.RankName = playerRole.Name;
+                    player.RankColor = $"{_teamRankColors[playerRole.RoleType]}";
                 }
-            }
-
-            if (_traitors.Contains(ev.Player))
-            {
-                ev.Player.RankName = "배신자";
-                ev.Player.RankColor = "red";
-            }
-            else if (_soulMates.Contains(ev.Player))
-            {
-                ev.Player.RankName = "소울메이트";
-                ev.Player.RankColor = "pink";
-
-                _soulMates.Remove(ev.Player);
-            }
-            else if (ev.Player == _o5)
-            {
-                ev.Player.RankName = "O5 평의회";
-                ev.Player.RankColor = "brown";
-            }
-            else if (ev.Player == _jester && ev.Player.RankName != "광대")
-            {
-                ev.Player.RankName = "광대";
-                ev.Player.RankColor = "pink";
-
-                if (ev.Attacker != null && !(_traitors.Contains(ev.Attacker) || ev.Attacker == _o5))
-                {
-                    Timing.CallDelayed(3, () =>
-                    {
-                        ev.Player.Role.Set(RoleTypeId.Scientist, RoleSpawnFlags.None);
-                        ev.Player.AddItem(_primary.GetRandomValue());
-                        ev.Player.AddItem(_secondary.GetRandomValue());
-                        ev.Player.Position = Tools.GetObjectList("Spot Random").GetRandomValue().position;
-                        switch (Convert.ToByte(Random.Range(1, 101)))
-                        {
-                            case 1:
-                                ev.Player.AddCandy(CandyKindID.Pink);
-                                break;
-
-                            case >= 2 and <= 16:
-                                ev.Player.AddItem(ItemType.GrenadeHE);
-                                break;
-
-                            case >= 17 and <= 33:
-                                ev.Player.AddItem(ItemType.Painkillers);
-                                break;
-                            
-                            case >= 34 and <= 50:
-                                ev.Player.AddItem(ItemType.Medkit);
-                                break;
-                        }
-                    });
-                }
-            }
-            else if (ev.Player != _detective)
-            {
-                ev.Player.RankName = "무죄인";
-                ev.Player.RankColor = "orange";
-            }
-
-            if (_traitors.Count(x => x.IsAlive) == 0 && !PlayerManager.List.Any(x => (x == _o5 || x == _jester) && x.IsAlive))
-            {
-                Round.IsLocked = false;
-
-                if (_detective != null && _detective.IsAlive)
-                    _detective.Role.Set(RoleTypeId.ClassD, RoleSpawnFlags.None);
-
-                foreach (var player in PlayerManager.List)
-                {
-                    player.AddBroadcast(20, $"<color=orange>무죄인</color> 팀의 승리입니다!");
-                }
-                Timing.RunCoroutine(Tools.SetWinner(GetInnocentRewardTargets(), 1));
-            }
-            else if (PlayerManager.List.Count(x => x.IsAlive) == 1 && PlayerManager.List.FirstOrDefault(x => x.IsAlive) == _jester)
-            {
-                Round.IsLocked = false;
-
-                foreach (var player in PlayerManager.List)
-                {
-                    player.AddBroadcast(20, $"<color=#f178fc>광대</color>의 승리입니다!");
-                }
-
-                Timing.RunCoroutine(Tools.SetWinner(PlayerManager.List.Where(x => x == _jester).ToList(), 13));
-            }
-            else if (PlayerManager.List.Count(x => x.IsAlive) == 1 && PlayerManager.List.FirstOrDefault(x => x.IsAlive) == _o5)
-            {
-                Round.IsLocked = false;
-
-                foreach (var player in PlayerManager.List)
-                {
-                    player.AddBroadcast(20, $"<color=#000000>O5 평의회</color>의 승리입니다!");
-                }
-                Timing.RunCoroutine(Tools.SetWinner(PlayerManager.List.Where(x => x == _o5).ToList(), 8));
-            }
-            else if (PlayerManager.List.Where(x => !_traitors.Contains(x)).Count(x => x.IsAlive) == 0)
-            {
-                Round.IsLocked = false;
-
-                foreach (var player in PlayerManager.List)
-                {
-                    player.AddBroadcast(20, $"<color=red>배신자</color> 팀의 승리입니다!");
-                }
-                Timing.RunCoroutine(Tools.SetWinner(PlayerManager.List.Where(_traitors.Contains).ToList(), 4));
             }
         }
+
+        public int GetTraitorCount(int count) => count switch
+        {
+            < 2 => 0,
+            >= 2 and <= 5 => 1,
+            >= 6 and <= 12 => 2,
+            >= 13 and <= 19 => 3,
+            >= 20 and <= 26 => 4,
+            >= 27 and <= 30 => 5,
+            _ => 6
+        };
+
+        public int GetInnocentRoleCount(int count) => count switch
+        {
+            >= 1 and <= 5 => 1,
+            >= 6 and <= 12 => 3,
+            >= 13 and <= 19 => 4,
+            >= 20 and <= 26 => 5,
+            >= 27 and <= 30 => 7,
+            _ => 8
+        };
+
+        public int GetNeutralRoleCount(int count) => count switch
+        {
+            < 2 => 0,
+            >= 2 and <= 5 => 0,
+            >= 6 and <= 19=> 1,
+            >= 20 and <= 30 => 2,
+            _ => 3
+        };
     }
 }
