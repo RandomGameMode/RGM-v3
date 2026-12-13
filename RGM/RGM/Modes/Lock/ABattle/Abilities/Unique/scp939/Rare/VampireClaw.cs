@@ -21,7 +21,7 @@ public class VampireClaw : Ability
     private void OnHurting(HurtingEventArgs ev)
     {
         if (Owner.Role is not Scp939Role scp939) return;
-        if (ev.DamageHandler.Type != DamageType.Scp939) return;
+        if (ev.DamageHandler.Type != DamageType.Scp939Claw) return;
         if (ev.Attacker.ReferenceHub == scp939.Owner.ReferenceHub && scp939.Owner.HumeShield < 2500)
             scp939.Owner.HumeShield += 65;
     }

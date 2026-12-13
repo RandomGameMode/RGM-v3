@@ -34,7 +34,7 @@ public class ReinforceClaw : Ability
     {
         if (Owner.Role is not Scp939Role scp939) return;
         if (ev.Attacker == null || ev.Attacker.ReferenceHub != scp939.Owner.ReferenceHub) return;
-        if (ev.DamageHandler.Type != DamageType.Scp939) return;
+        if (ev.DamageHandler.Type != DamageType.Scp939Claw) return;
 
         DateTime now = DateTime.UtcNow;
 
