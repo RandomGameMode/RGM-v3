@@ -97,7 +97,8 @@ namespace RGM.Modes
             {
                 foreach (var player in PlayerManager.List.Where(x => x.IsAlive).ToList())
                 {
-                    if (Physics.Raycast(player.Position, Vector3.down, out RaycastHit hit, 3f, (LayerMask)1))
+                    if (Physics.Raycast(player.Position, Vector3.down, out RaycastHit hit, 3f, (LayerMask)1,
+                            QueryTriggerInteraction.Collide))
                     {
                         OnGround[player] = 2.1f;
 

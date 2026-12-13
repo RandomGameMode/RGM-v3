@@ -91,11 +91,11 @@ namespace RGM.Modes
                     if (s >= 5)
                     {
                         t = "더 많은 관전자들이 당신을 싸늘하게 지켜봅니다.";
-                        player.EnableEffect(EffectType.Blinded);
+                        player.EnableEffect(EffectType.Blindness);
                     }
                     else
                     {
-                        player.DisableEffect(EffectType.Blinded);
+                        player.DisableEffect(EffectType.Blindness);
                     }
 
                     if (s >= 8)
@@ -121,7 +121,7 @@ namespace RGM.Modes
                     }
                     else
                     {
-                        player.DisableEffect(EffectType.Blinded);
+                        player.DisableEffect(EffectType.Blindness);
                     }
 
                     if (s >= 16)

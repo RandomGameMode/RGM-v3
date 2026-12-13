@@ -98,7 +98,7 @@ namespace RGM.Modes
                 player.Role.Set(RoleTypeId.Scp3114);
                 player.Position = new Vector3(77.66434f, 315.4858f, -42.20193f);
 
-                Server.ExecuteCommand($"/speak {player.Id} 1");
+                player.SetGlobalIntercom(true);
                 IntercomPlayers.Add(player);
             }
 
@@ -130,7 +130,8 @@ namespace RGM.Modes
                 yield return Timing.WaitForSeconds(3 - _phase * 0.2f);
 
                 foreach (var player in PlayerManager.List.Where(_pl.Contains))
-                    if (Physics.Raycast(player.Position, Vector3.down, out var hit, 3f, (LayerMask)1))
+                    if (Physics.Raycast(player.Position, Vector3.down, out var hit, 3f, (LayerMask)1,
+                            QueryTriggerInteraction.Collide))
                     {
                         try
                         {
@@ -228,7 +229,7 @@ namespace RGM.Modes
 
         private void OnSpawned(SpawnedEventArgs ev)
         {
-            Server.ExecuteCommand($"/speak {ev.Player.Id} 1");
+            ev.Player.SetGlobalIntercom(true);
             IntercomPlayers.Add(ev.Player);
         }
 

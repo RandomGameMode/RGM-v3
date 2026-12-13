@@ -83,7 +83,7 @@ namespace RGM.Modes
                 finder.Role.Set(RoleTypeId.Tutorial);
                 finder.Role.Set(RoleTypeId.Scp049, RoleSpawnFlags.None);
 
-                Server.ExecuteCommand($"/speak {finder.Id} 1");
+                finder.SetGlobalIntercom(true);
             }
 
             foreach (var player in PlayerManager.List.Where(x => !_finders.Contains(x)))
@@ -93,7 +93,7 @@ namespace RGM.Modes
                 player.EnableEffect(EffectType.Lightweight, 100);
                 player.Position = Door.Get(DoorType.HIDLab).Position + new Vector3(0, 2, 0);
 
-                Server.ExecuteCommand($"/speak {player.Id} 1");
+                player.SetGlobalIntercom(true);
             }
 
             for (var i = 60; i > 0; i--)

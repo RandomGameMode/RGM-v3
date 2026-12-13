@@ -97,8 +97,16 @@ namespace RGM.Modes.Sets.AddScp.Scps
             {
                 if (ev.Player != player)
                     return;
-
-                if (ev.DamageHandler.Type == DamageType.Explosion)
+                
+                // 폭발 피해 전체로 통합 필요(
+                // `ExplosionGrenade`,
+                // `ExplosionScp018`,
+                // `ExplosionCola`,
+                // `ExplosionPinkCandy`,
+                // `ExplosionDisruptor`,
+                // `ExplosionJailbird`,
+                // `ExplosionCustom`)
+                if (ev.DamageHandler.Type == DamageType.ExplosionGrenade)
                 {
                     ev.DamageHandler.Damage /= 5;
                 }
@@ -121,7 +129,8 @@ namespace RGM.Modes.Sets.AddScp.Scps
                 {
                     while (!grenade.IsAlreadyDetonated)
                     {
-                        if (Physics.OverlapSphere(grenade.Position, 0.3f).Length > 4)
+                        if (Physics.OverlapSphere(grenade.Position, 0.3f, Physics.AllLayers,
+                                QueryTriggerInteraction.Collide).Length > 4)
                         {
                             grenade.Base.Network_syncTargetTime = 0.1f;
 
@@ -135,7 +144,7 @@ namespace RGM.Modes.Sets.AddScp.Scps
                                     new Quaternion(0, 0, 0, 0), new Vector3(0.4f, 0.4f, 0.4f));
 
                                 if (Physics.Raycast(new Vector3(pos.x, pos.y + 1, pos.z), Vector3.down,
-                                        out RaycastHit hit, 100, (LayerMask)1))
+                                        out RaycastHit hit, 100, (LayerMask)1, QueryTriggerInteraction.Collide))
                                 {
                                     lava.Position = hit.point;
                                 }
@@ -205,7 +214,7 @@ namespace RGM.Modes.Sets.AddScp.Scps
                     {
                         if (hurtingEv.Player == null ||
                             hurtingEv.Attacker != Server.Host ||
-                            hurtingEv.DamageHandler.Type != DamageType.Explosion)
+                            hurtingEv.DamageHandler.Type != DamageType.ExplosionGrenade)
                             return;
 
                         hurtingEv.IsAllowed = false;
@@ -219,7 +228,7 @@ namespace RGM.Modes.Sets.AddScp.Scps
 
                         victim.Hurt(
                             amount: hurtingEv.DamageHandler.Damage,
-                            damageType: DamageType.Explosion,
+                            damageType: DamageType.ExplosionGrenade,
                             attacker: player);
                     }
 

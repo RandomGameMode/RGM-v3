@@ -61,7 +61,7 @@ public class BombGun : Ability
 
     private void OnHurting(HurtingEventArgs ev)
     {
-        if (ev.DamageHandler.Type != DamageType.Explosion) return;
+        if (!ev.DamageHandler.Type.IsExplosion()) return;
 
         if (ABattle.Instance.HasAbility(ev.Player, AbilityType.MYTHIC_BOMBGUN))
             ev.IsAllowed = false;
@@ -90,7 +90,7 @@ public class BombGun : Ability
 
             _bombGunGrenadePositions[grenade] = position;
 
-            if (Physics.OverlapSphere(position, 0.3f).Count() > 4)
+            if (Physics.OverlapSphere(position, 0.3f, Physics.AllLayers, QueryTriggerInteraction.Collide).Count() > 4)
             {
                 grenade.Base.Network_syncTargetTime = 0.1f;
             }

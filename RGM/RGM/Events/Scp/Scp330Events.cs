@@ -27,7 +27,7 @@ namespace RGM.Events
             
             Timing.CallDelayed(Timing.WaitForOneFrame, () =>
             {
-                ev.Player.TryRemoveCandу(ev.Candy);
+                ev.Player.TryRemoveCandy(ev.Candy);
                 ev.Player.AddRandomCandy();
             });
         }
@@ -71,7 +71,7 @@ namespace RGM.Events
                 if (ev.Player.IsScpRole())
                 {
                     ev.IsAllowed = false;
-                    ev.Player.TryRemoveCandу(CandyKindID.Brown);
+                    ev.Player.TryRemoveCandy(CandyKindID.Brown);
 
                     TantrumHazard.PlaceTantrum(ev.Player.Position);
                 }
@@ -80,7 +80,7 @@ namespace RGM.Events
                     if (Random.Range(1, 101) == 1)
                     {
                         ev.IsAllowed = false;
-                        ev.Player.TryRemoveCandу(CandyKindID.Brown);
+                        ev.Player.TryRemoveCandy(CandyKindID.Brown);
 
                         Tools.PlaySound(ev.Player.Transform, "brown-candy-shit");
 
@@ -101,7 +101,7 @@ namespace RGM.Events
             if (ev.Candy.Kind == CandyKindID.Evil)
             {
                 ev.IsAllowed = false;
-                ev.Player.TryRemoveCandу(CandyKindID.Evil);
+                ev.Player.TryRemoveCandy(CandyKindID.Evil);
 
                 var g = (ExplosiveGrenade)Item.Create(ItemType.GrenadeHE, ev.Player);
                 g.FuseTime = 0.01f;
@@ -118,7 +118,7 @@ namespace RGM.Events
             if (ev.Candy.Kind == CandyKindID.Black)
             {
                 ev.IsAllowed = false;
-                ev.Player.TryRemoveCandу(CandyKindID.Black);
+                ev.Player.TryRemoveCandy(CandyKindID.Black);
 
                 var c = Random.Range(1, 20);
 
@@ -312,7 +312,7 @@ namespace RGM.Events
 
             void RemoveCandy(CandyKindID candyKindID)
             {
-                ev.Player.TryRemoveCandу(candyKindID);
+                ev.Player.TryRemoveCandy(candyKindID);
                 ev.IsAllowed = false;
                 ev.Player.CurrentItem = null;
             }

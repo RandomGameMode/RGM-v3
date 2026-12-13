@@ -2,6 +2,7 @@
 using InventorySystem.Configs;
 using InventorySystem.Items.Usables.Scp330;
 using MEC;
+using SecretLabNAudio.Core;
 using static RGM.IEnumerators.ServerIEnumerator;
 using static RGM.Variables.Variable;
 
@@ -20,11 +21,9 @@ namespace RGM.API.Features
             foreach (var data in CandyDataDict)
                 Scp330Candies.DictionarizedCandies.Add(data.Key, data.Value);
 
-            GlobalPlayer = AudioPlayer.CreateOrGet($"Global AudioPlayer",
-                condition: (ReferenceHub hub) => !MuteBGMPlayers.Contains(Player.Get(hub)), onIntialCreation: (p) =>
-                {
-                    Speaker speaker = p.AddSpeaker("Main", isSpatial: false, maxDistance: 5000);
-                });
+            GlobalPlayer = AudioManager.CreateOrGet("Global AudioPlayer",
+                new SpeakerSettings { IsSpatial = false, Volume = 1, MinDistance = 5, MaxDistance = 5000 },
+                player => !MuteBGMPlayers.Contains(player));
 
             Timing.RunCoroutine(InputCooldown());
             Timing.RunCoroutine(SyncSpectatedHint());

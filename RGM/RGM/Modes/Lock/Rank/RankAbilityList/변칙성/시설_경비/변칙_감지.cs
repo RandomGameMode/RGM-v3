@@ -43,7 +43,7 @@ namespace RGM.RGM.Modes.Lock.Rank.RankAbilityList.변칙성
                 while (!isDetected())
                     yield return Timing.WaitForSeconds(1);
 
-                Owner.AddEffect(EffectType.Blinded, 1, 0.5f);
+                Owner.AddEffect(EffectType.Blindness, 1, 0.5f);
 
                 yield return Timing.WaitForSeconds(cooldown);
             }

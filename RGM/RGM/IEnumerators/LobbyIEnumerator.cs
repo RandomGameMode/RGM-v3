@@ -29,7 +29,8 @@ public static class LobbyIEnumerator
                     if (player == null || !player.IsConnected)
                         continue;
 
-                    if (!Physics.Raycast(player.Position, Vector3.down, out var hit, 1f, (LayerMask)1)) continue;
+                    if (!Physics.Raycast(player.Position, Vector3.down, out var hit, 1f, (LayerMask)1,
+                            QueryTriggerInteraction.Collide)) continue;
                     if (hit.transform.name != "GameStartRed") continue;
                     if (PlayerManager.List.Count() > 1 && remainingPress <= 0) buttonPressed = true;
 
@@ -83,7 +84,8 @@ public static class LobbyIEnumerator
                 if (player == null || !player.IsConnected)
                     continue;
 
-                if (!Physics.Raycast(player.Position, Vector3.down, out var hit, 1f, (LayerMask)1)) continue;
+                if (!Physics.Raycast(player.Position, Vector3.down, out var hit, 1f, (LayerMask)1,
+                        QueryTriggerInteraction.Collide)) continue;
                 if (hit.transform.name != "ModeResetRed") continue;
                 stack += 1;
                 redObject = hit.transform;

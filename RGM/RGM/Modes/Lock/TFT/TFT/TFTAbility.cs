@@ -141,6 +141,7 @@ public static class PlayerExtensions
                 case RoleTypeId.Scp106: add(TFTAbilityCategory.Scp106); return abilities;
                 case RoleTypeId.Scp939: add(TFTAbilityCategory.Scp939); return abilities;
                 case RoleTypeId.Scp3114: add(TFTAbilityCategory.Scp3114); return abilities;
+                case RoleTypeId.Scp953: add(TFTAbilityCategory.Scp953); return abilities;
                 default: return abilities;
             }
         }
@@ -185,7 +186,8 @@ public enum TFTAbilityCategory
     Scp106,
     Scp939,
     Scp3114,
-    Scp079
+    Scp079,
+    Scp953
 }
 
 public enum TFTAbilityPoint

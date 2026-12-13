@@ -1,8 +1,6 @@
 ﻿using SecretAPI.Features.UserSettings;
 using System.Collections.Generic;
-using Exiled.API.Features;
 using MEC;
-using UserSettings.ServerSpecific;
 
 namespace RGM.UserSettings;
 

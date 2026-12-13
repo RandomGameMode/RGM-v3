@@ -114,6 +114,9 @@ namespace RGM.Modes
 
         private void OnLeft(LeftEventArgs ev)
         {
+            if (ev.Player == null)
+                return;
+
             _dict.Remove(ev.Player);
             _posDict.Remove(ev.Player);
         }

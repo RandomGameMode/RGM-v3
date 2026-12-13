@@ -169,6 +169,7 @@ public enum RoleAbility
     Scp939,
     Scp3114,
     Scp079,
+    Scp953,
     Flamingo,
     Human,
     Scps
@@ -242,6 +243,7 @@ public static class RoleAbilityExtensions
             RoleTypeId.Scp939 => RoleAbility.Scp939,
             RoleTypeId.Scp3114 => RoleAbility.Scp3114,
             RoleTypeId.Scp079 => RoleAbility.Scp079,
+            RoleTypeId.Scp953 => RoleAbility.Scp953,
             RoleTypeId.Flamingo => RoleAbility.Flamingo,
             RoleTypeId.AlphaFlamingo => RoleAbility.Flamingo,
             RoleTypeId.ChaosFlamingo => RoleAbility.Flamingo,

@@ -19,7 +19,8 @@ public class ManagerialObligationPerson : Ability
         RoleTypeId.Scp173,
         RoleTypeId.Scp939,
         RoleTypeId.Scp3114,
-        RoleTypeId.Scp0492
+        RoleTypeId.Scp0492,
+        RoleTypeId.Scp953
     ];  
     
     private static readonly List<ItemType> ManageDuty =
@@ -44,7 +45,7 @@ public class ManagerialObligationPerson : Ability
 
     public override void OnDisabled()
     {
-        Exiled.Events.Handlers.Player.Hurting += OnHurting;
+        Exiled.Events.Handlers.Player.Hurting -= OnHurting;
     }
 
     private void OnHurting(HurtingEventArgs ev)

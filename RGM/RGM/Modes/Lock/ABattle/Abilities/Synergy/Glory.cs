@@ -14,6 +14,7 @@ namespace RGM.Modes.Abilities.Synergy;
 public class Glory : Ability
 {
     private CoroutineHandle _radiation;
+    private LightSourceToy _lightSource;
 
     public override void OnEnabled()
     {
@@ -23,23 +24,42 @@ public class Glory : Ability
     public override void OnDisabled()
     {
         Timing.KillCoroutines(_radiation);
+        DestroyLightSource();
+    }
+
+    private void DestroyLightSource()
+    {
+        if (_lightSource == null)
+            return;
+
+        if (!_lightSource.IsDestroyed)
+            _lightSource.Destroy();
+
+        _lightSource = null;
     }
 
     private IEnumerator<float> Radiation()
     {
-        LightSourceToy lightSource = LightSourceToy.Create();
-        lightSource.Color = Color.yellow;
-        lightSource.Intensity = 10;
-        lightSource.Range = 25;
+        DestroyLightSource();
 
-        while (Owner.IsAlive)
+        _lightSource = LightSourceToy.Create();
+        if (_lightSource == null)
+            yield break;
+
+        try
         {
+            _lightSource.Color = Color.yellow;
+            _lightSource.Intensity = 10;
+            _lightSource.Range = 25;
+
+            while (Owner != null && Owner.IsAlive)
+            {
                 foreach (var player in PlayerManager.List)
                 {
                     if (player == Owner || !player.IsAlive) continue;
                     if (!HitboxIdentity.IsEnemy(player.ReferenceHub, Owner.ReferenceHub)) continue;
 
-                    lightSource.Position = Owner.Position;
+                    _lightSource.Position = Owner.Position;
 
                     if (!player.IsLookingAt(Owner, fov: 5)) continue;
 
@@ -49,11 +69,18 @@ public class Glory : Ability
                         player.Hit(Owner, damage);
                         player.EnableEffect(EffectType.Burned, 1, 10f);
                     }
+
                     Hitmarker.SendHitmarkerDirectly(Owner.ReferenceHub, 1f);
                     player.EnableEffect(EffectType.Flashed, 1, 1f);
                 }
-                lightSource.Position = Owner.Position;
+
+                _lightSource.Position = Owner.Position;
                 yield return Timing.WaitForSeconds(0.067f);
+            }
+        }
+        finally
+        {
+            DestroyLightSource();
         }
     }
 }

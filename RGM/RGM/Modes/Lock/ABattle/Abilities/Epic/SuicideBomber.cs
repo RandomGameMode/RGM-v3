@@ -79,9 +79,11 @@ public class SuicideBomber : Ability
 
     private static void OnHurting(HurtingEventArgs ev)
     {
+        // "수류탄 폭발만 대상이라면 `DamageType.ExplosionGrenade`로,
+        // 모든 폭발 타입을 포함하려면 별도 확장 메서드(예: `IsExplosion()`)나 패턴 매칭으로 교체"
         if (ev.Player == null ||
             ev.Attacker != Server.Host ||
-            ev.DamageHandler.Type != DamageType.Explosion)
+            ev.DamageHandler.Type != DamageType.ExplosionGrenade)
             return;
 
         ChainSession session = FindSession(ev.Player);
@@ -102,7 +104,7 @@ public class SuicideBomber : Ability
 
         victim.Hurt(
             amount: ev.DamageHandler.Damage * session.DamageMultiplier,
-            damageType: DamageType.Explosion,
+            damageType: DamageType.ExplosionGrenade,
             attacker: session.Owner);
     }
 

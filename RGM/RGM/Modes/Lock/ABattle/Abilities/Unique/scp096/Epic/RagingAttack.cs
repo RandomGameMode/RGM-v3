@@ -1,4 +1,4 @@
-﻿using Exiled.API.Enums;
+﻿using Exiled.API.Extensions;
 using Exiled.API.Features.Roles;
 using Exiled.Events.EventArgs.Player;
 
@@ -24,7 +24,7 @@ public class RagingAttack : Ability
     {
         if (Owner.Role is not Scp096Role scp096) return;
         if (ev.Attacker == null || ev.Attacker.ReferenceHub != scp096.Owner.ReferenceHub) return;
-        if (ev.DamageHandler.Type != DamageType.Scp096) return;
+        if (!ev.DamageHandler.Type.IsScp096()) return;
 
         ev.DamageHandler.Damage += DamageIncrease;
     }

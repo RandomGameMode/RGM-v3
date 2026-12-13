@@ -64,7 +64,7 @@ public class ToolGun : Ability
         _coinStacks--;
 
         var rayOrigin = player.Position + forward * ForwardOffset + Vector3.up;
-        if (!Physics.Raycast(rayOrigin, Vector3.down, out var hit, 100, (LayerMask)1))
+        if (!Physics.Raycast(rayOrigin, Vector3.down, out var hit, 100, (LayerMask)1, QueryTriggerInteraction.Collide))
             return;
 
         new SerializableWorkstation

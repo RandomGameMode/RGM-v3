@@ -42,7 +42,8 @@ public class TripleAxel : Mode
         RoleTypeId.Scp096,
         RoleTypeId.Scp106,
         RoleTypeId.Scp939,
-        RoleTypeId.Scp3114
+        RoleTypeId.Scp3114,
+        RoleTypeId.Scp953
     ];
         
     public override void OnEnabled()

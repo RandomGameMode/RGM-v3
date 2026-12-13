@@ -145,7 +145,9 @@ public class DemonCore : Ability
     {
         if (ev.Attacker?.CurrentItem is not Jailbird jailbird ||
             jailbird.Serial != _demonCoreSerial ||
-            ev.DamageHandler.Type != DamageType.Jailbird)
+            ev.DamageHandler.Type is not (DamageType.JailbirdSwing
+                or DamageType.JailbirdCharged
+                or DamageType.JailbirdOther))
         {
             return;
         }

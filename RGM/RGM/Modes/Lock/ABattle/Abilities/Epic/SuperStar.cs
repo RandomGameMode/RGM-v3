@@ -14,7 +14,7 @@ public class SuperStar : Ability
 {
     public override void OnEnabled()
     {
-        Server.ExecuteCommand($"/speak {Owner.Id} 1");
+        Owner.SetGlobalIntercom(true);
         IntercomPlayers.Add(Owner);
 
         Exiled.Events.Handlers.Player.Died += OnDied;
@@ -22,7 +22,7 @@ public class SuperStar : Ability
 
     public override void OnDisabled()
     {
-        Server.ExecuteCommand($"/speak {Owner.Id} 0");
+        Owner.SetGlobalIntercom(false);
         IntercomPlayers.Remove(Owner);
 
         Exiled.Events.Handlers.Player.Died -= OnDied;

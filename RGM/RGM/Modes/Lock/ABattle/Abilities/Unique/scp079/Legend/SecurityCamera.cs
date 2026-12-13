@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using Exiled.API.Features.Roles;
+using Camera = LabApi.Features.Wrappers.Camera;
 
 namespace RGM.Modes.Abilities.Unique.Scp079.Legend;
 
@@ -66,12 +67,12 @@ public class SecurityCamera : Ability
 
         if (player.Role is Scp079Role scp079)
         {
-            var cam = scp079.Base.CurrentCamera; // TryGetCurrentCamera로 변경해야 함.
+            var cam = scp079.Camera;
 
             if (cam != null)
             {
-                pos = cam.CameraPosition;
-                dir = cam.CameraAnchor.forward;
+                /*pos = cam.CameraPosition;
+                dir = cam.CameraAnchor.forward;*/
             }
         }
 

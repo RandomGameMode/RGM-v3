@@ -3,6 +3,7 @@ using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.API.Features.Doors;
 using Exiled.Events.EventArgs.Warhead;
+using Interactables.Interobjects;
 using MEC;
 using PlayerRoles;
 using RGM.API.Features;
@@ -17,11 +18,11 @@ namespace RGM.Events
     {
         public static IEnumerator<float> OnDetonating(DetonatingEventArgs ev)
         {
-            foreach (var door in Door.List)
+            /*foreach (var door in Door.List)
             {
                 if (door is BreakableDoor breakableDoor)
                     breakableDoor.IsDestroyed = true;
-            }
+            }*/
 
             foreach (var player in PlayerManager.List.Where(ShouldDieFromWarhead))
             {
@@ -63,6 +64,10 @@ namespace RGM.Events
             if (!player.IsAlive)
                 return false;
 
+            // 15.0 이후 SCP-079 5티어 등 조건부 핵 생존 역할은 바닐라 면역 판정을 따른다.
+            if (player.Role.Base is IWarheadImmuneRole immuneRole && immuneRole.IsImmuneToWarhead())
+                return false;
+
             // SCP-079 Zone은 현재 카메라 기준이라 Surface면 기존 필터에서 빠짐
             if (player.Role.Type == RoleTypeId.Scp079)
                 return true;
@@ -70,9 +75,8 @@ namespace RGM.Events
             if (player.Zone != ZoneType.Surface)
                 return true;
 
-            return Physics.RaycastAll(player.Position, Vector3.down, 5, (LayerMask)1).Any(hit =>
-                hit.transform.parent != null &&
-                hit.transform.parent.name == "ElevatorChamber Gates(Clone)");
+            return Physics.RaycastAll(player.Position, Vector3.down, 5, (LayerMask)1, QueryTriggerInteraction.Collide)
+                .Any(hit => hit.transform != null && hit.transform.GetComponentInParent<ElevatorChamber>() != null);
         }
     }
 }
