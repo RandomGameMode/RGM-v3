@@ -43,7 +43,7 @@ internal class Unlimited : Mode
     {
         Exiled.Events.Handlers.Player.Spawned += OnSpawned;
         Exiled.Events.Handlers.Player.Healing += OnHealing;
-        Exiled.Events.Handlers.Player.UsingItem += OnUsingItem;
+        // Exiled.Events.Handlers.Player.UsingItem += OnUsingItem;
         Exiled.Events.Handlers.Player.UsingRadioBattery += OnUsingRadioBattery;
         Exiled.Events.Handlers.Player.Shooting += OnShooting;
         Exiled.Events.Handlers.Player.ChangingMicroHIDState += OnChangingMicroHIDState;
@@ -76,7 +76,7 @@ internal class Unlimited : Mode
     {
         Exiled.Events.Handlers.Player.Spawned -= OnSpawned;
         Exiled.Events.Handlers.Player.Healing -= OnHealing;
-        Exiled.Events.Handlers.Player.UsingItem -= OnUsingItem;
+        // Exiled.Events.Handlers.Player.UsingItem -= OnUsingItem;
         Exiled.Events.Handlers.Player.UsingRadioBattery -= OnUsingRadioBattery;
         Exiled.Events.Handlers.Player.Shooting -= OnShooting;
         Exiled.Events.Handlers.Player.ChangingMicroHIDState -= OnChangingMicroHIDState;
@@ -252,12 +252,13 @@ internal class Unlimited : Mode
         ev.Player.MaxHealth += ev.Amount;
     }
 
-    private static IEnumerator<float> OnUsingItem(UsingItemEventArgs ev)
+    /*private static IEnumerator<float> OnUsingItem(UsingItemEventArgs ev)
     {
         yield return Timing.WaitForOneFrame;
 
+        ev.
         ev.Cooldown = 0.1f;
-    }
+    }*/
 
     private static void OnUsingRadioBattery(UsingRadioBatteryEventArgs ev)
     {
@@ -371,7 +372,7 @@ internal class Unlimited : Mode
 
     private static void OnHurting(HurtingEventArgs ev)
     {
-        if (ev.DamageHandler.Type == DamageType.Explosion)
+        if (ev.DamageHandler.Type.IsExplosion())
             return;
 
         if (ev.Attacker == null)

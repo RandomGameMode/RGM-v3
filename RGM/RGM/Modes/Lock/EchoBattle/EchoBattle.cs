@@ -189,7 +189,7 @@ Echo는 메인 1개 + 부가 4개까지 장착할 수 있습니다. (합산 Cost
 
                 player.AddEffect(EffectType.Ensnared, 1, 1);
                 player.AddEffect(EffectType.HeavyFooted, 100, 1);
-                player.AddEffect(EffectType.Blinded, 55, 1);
+                player.AddEffect(EffectType.Blindness, 55, 1);
             }
 
             yield return Timing.WaitForSeconds(1);

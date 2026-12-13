@@ -49,7 +49,7 @@ public static class TFTBattle
             }
         }
 
-        player.DisableEffect(EffectType.Blinded);
+        player.DisableEffect(EffectType.Blindness);
         player.DisableEffect(EffectType.SoundtrackMute);
 
         if (playCloseAudio)
@@ -326,7 +326,7 @@ public static class TFTBattle
 
         PlayAudio(player, "증강 선택창", 3);
 
-        player.EnableEffect(EffectType.Blinded, 30);
+        player.EnableEffect(EffectType.Blindness, 30);
         player.EnableEffect(EffectType.SoundtrackMute);
 
         List<TFTAbilityType> getAbilities() 
@@ -452,7 +452,7 @@ public static class TFTBattle
         IsSelecting[player] = false;
         Timing.KillCoroutines(_hintDisplay);
         removeHints();
-        player.DisableEffect(EffectType.Blinded);
+        player.DisableEffect(EffectType.Blindness);
         player.DisableEffect(EffectType.SoundtrackMute);
         PlayAudio(player, "증강 선택창 닫힘", 3);
 

@@ -68,7 +68,7 @@ public class Compulsion : Ability
                         QueryTriggerInteraction.Collide)) continue;
                 target.ForceLookAt(Owner.CameraTransform.position);
                 target.AddHint("강박증", "<b><color=#FF0000>눈을 떼지 않으면 안돼...</color></b>");
-                target.AddEffect(EffectType.Blinded, 1, 1);
+                target.AddEffect(EffectType.Blindness, 1, 1);
             }
             yield return Timing.WaitForSeconds(0.0667f);
         }

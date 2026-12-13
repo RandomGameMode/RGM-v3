@@ -16,6 +16,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Exiled.API.Features.Ragdoll;
 using UnityEngine;
 using Random = UnityEngine.Random;
 

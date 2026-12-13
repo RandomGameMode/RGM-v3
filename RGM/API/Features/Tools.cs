@@ -1245,7 +1245,7 @@ namespace RGM.API.Features
         public static void MessageTranslated(string message, string translation, bool isHeld = false,
             bool isNoisy = true, bool isSubtitles = true)
         {
-            Exiled.API.Features.Cassie.MessageTranslated(message, translation, isHeld, isNoisy, isSubtitles);
+            Exiled.API.Features.Cassie.MessageTranslated(message, translation, isHeld, isNoisy);
         }
 
         public static string InsertBreaks(string input, int maxLineLength)

@@ -59,7 +59,7 @@ namespace RGM.Modes
             Timing.KillCoroutines(_jumpHint);
         }
 
-        public IEnumerator<float> OnModeStarted()
+        private IEnumerator<float> OnModeStarted()
         {
             foreach (var player in PlayerManager.List)
             {
@@ -167,7 +167,7 @@ namespace RGM.Modes
             yield break;
         }
 
-        public IEnumerator<float> JumpHint()
+        private IEnumerator<float> JumpHint()
         {
             while (true)
             {
@@ -180,19 +180,20 @@ namespace RGM.Modes
             }
         }
 
-        public void OnJumping(JumpingEventArgs ev)
+        private void OnJumping(JumpingEventArgs ev)
         {
             if (!PassPlayers.Contains(ev.Player))
                 JumpingPlayers.Add(ev.Player);
         }
 
-        public void OnHurting(HurtingEventArgs ev)
+        private void OnHurting(HurtingEventArgs ev)
         {
-            if (ev.Player != ev.Attacker && ev.DamageHandler.Type == DamageType.Explosion)
+            if (ev.Player != ev.Attacker && 
+                !ev.DamageHandler.Type.IsExplosion())
                 ev.IsAllowed = false;
         }
 
-        public void OnKicking(KickingEventArgs ev)
+        private void OnKicking(KickingEventArgs ev)
         {
             if (ev.Reason.ToLower().Contains("afk"))
                 ev.IsAllowed = false;

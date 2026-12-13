@@ -61,7 +61,7 @@ public class BombGun : Ability
 
     private void OnHurting(HurtingEventArgs ev)
     {
-        if (ev.DamageHandler.Type != DamageType.Explosion) return;
+        if (!ev.DamageHandler.Type.IsExplosion()) return;
 
         if (ABattle.Instance.HasAbility(ev.Player, AbilityType.MYTHIC_BOMBGUN))
             ev.IsAllowed = false;

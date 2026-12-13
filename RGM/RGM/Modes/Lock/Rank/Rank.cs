@@ -96,7 +96,7 @@ namespace RGM.Modes
 
                     player.AddEffect(EffectType.Ensnared, 1, 1);
                     player.AddEffect(EffectType.HeavyFooted, 100, 1);
-                    player.AddEffect(EffectType.Blinded, 55, 1);
+                    player.AddEffect(EffectType.Blindness, 55, 1);
                 }
 
                 yield return Timing.WaitForSeconds(1);

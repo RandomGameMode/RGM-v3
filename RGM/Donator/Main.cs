@@ -16,6 +16,7 @@ using static RGM.Variables.Variable;
 using RGM.API.DataBases;
 using Exiled.API.Features.Roles;
 using AdminToys;
+using Exiled.API.Features.Ragdoll;
 using InventorySystem.Items.Firearms.ShotEvents;
 using InventorySystem.Items;
 using Exiled.Events.EventArgs.Player;

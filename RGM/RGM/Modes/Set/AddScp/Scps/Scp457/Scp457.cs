@@ -97,8 +97,16 @@ namespace RGM.Modes.Sets.AddScp.Scps
             {
                 if (ev.Player != player)
                     return;
-
-                if (ev.DamageHandler.Type == DamageType.Explosion)
+                
+                // 폭발 피해 전체로 통합 필요(
+                // `ExplosionGrenade`,
+                // `ExplosionScp018`,
+                // `ExplosionCola`,
+                // `ExplosionPinkCandy`,
+                // `ExplosionDisruptor`,
+                // `ExplosionJailbird`,
+                // `ExplosionCustom`)
+                if (ev.DamageHandler.Type == DamageType.ExplosionGrenade)
                 {
                     ev.DamageHandler.Damage /= 5;
                 }
@@ -206,7 +214,7 @@ namespace RGM.Modes.Sets.AddScp.Scps
                     {
                         if (hurtingEv.Player == null ||
                             hurtingEv.Attacker != Server.Host ||
-                            hurtingEv.DamageHandler.Type != DamageType.Explosion)
+                            hurtingEv.DamageHandler.Type != DamageType.ExplosionGrenade)
                             return;
 
                         hurtingEv.IsAllowed = false;
@@ -220,7 +228,7 @@ namespace RGM.Modes.Sets.AddScp.Scps
 
                         victim.Hurt(
                             amount: hurtingEv.DamageHandler.Damage,
-                            damageType: DamageType.Explosion,
+                            damageType: DamageType.ExplosionGrenade,
                             attacker: player);
                     }
 

@@ -1,4 +1,5 @@
-﻿using MEC;
+﻿using AdminToys;
+using MEC;
 using PlayerRoles.FirstPersonControl;
 using UnityEngine;
 using InventorySystem;
@@ -89,7 +90,7 @@ namespace RGM.Modes.PveExiledSystem.Enemies
             Vector3 gap = (pos1 - pos2);
             if (gap.sqrMagnitude == 0) return;
             // 문제 발생 시 PrimitiveToyType 로 교체 요망.
-            Primitive primitive = Primitive.Create(primitiveType: PrimitiveType.Cube, position: (pos1 + pos2) / 2, scale: new Vector3(0.05f, 0.05f, gap.magnitude), spawn: false);
+            Primitive primitive = Primitive.Create(type: PrimitiveToyType.Cube, position: (pos1 + pos2) / 2, scale: new Vector3(0.05f, 0.05f, gap.magnitude), spawn: false);
             primitives.Add(primitive);
             primitive.Collidable = false;
             primitive.Color = new Color(1, 0.25f, 0.25f, -10);

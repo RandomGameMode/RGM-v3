@@ -70,6 +70,7 @@
     <Compile Include="API\Features\AudioClipPlayback.cs" />
     <Compile Include="API\Features\AudioManager.cs" />
     <Compile Include="API\Features\ClipMixer.cs" />
+    <Compile Include="API\Features\CheckExplosionDamage.cs" />
     <Compile Include="API\Features\OggReaderFactory.cs" />
     <Compile Include="API\Features\ChatManager.cs" />
     <Compile Include="API\Features\EffectManager.cs" />

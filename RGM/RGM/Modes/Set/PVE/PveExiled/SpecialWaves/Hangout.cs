@@ -24,7 +24,7 @@ namespace RGM.Modes.PveExiledSystem.SpecialWaves
             {
                 EnemySpawnPoints.Add(pos);
             }
-            Vector3 surfaceSpawn = Room.Get(Exiled.API.Enums.RoomType.Surface).Position + Vector3.up;
+            Vector3 surfaceSpawn = Room.Get(Exiled.API.Enums.RoomType.SurfaceExterior).Position + Vector3.up;
 
             roundHandler.enemySpawnPoints.Clear();
             roundHandler.enemySpawnPoints.Add(surfaceSpawn);
