@@ -1,7 +1,7 @@
 ﻿using AdminToys;
 using Exiled.API.Features;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using System;
 using UnityEngine;
 using MEC;

@@ -6,7 +6,7 @@ using Exiled.Events.EventArgs.Server;
 using MapGeneration.Holidays;
 using MEC;
 using PlayerRoles;
-using ProjectMER.Features;
+using MER.Features;
 using RGM.API.Components;
 using RGM.API.Features;
 using RGM.Modes.Sets.AddScp.Scps;

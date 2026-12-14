@@ -1,8 +1,8 @@
 ﻿using CommandSystem;
 using Exiled.Events.EventArgs.Player;
 using MEC;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using System;
 using System.Collections.Generic;
 using System.Linq;

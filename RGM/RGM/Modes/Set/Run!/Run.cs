@@ -8,9 +8,9 @@ using RGM.API.Features;
 using static RGM.Variables.Variable;
 using UnityEngine;
 using AdminToys;
-using ProjectMER.Features;
+using MER.Features;
 using Exiled.API.Extensions;
-using ProjectMER.Features.Objects;
+using MER.Features.Objects;
 
 using Exiled.API.Enums;
 using Mirror;

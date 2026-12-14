@@ -9,7 +9,7 @@ using MapGeneration.Holidays;
 using MEC;
 using PlayerRoles;
 using PlayerStatsSystem;
-using ProjectMER.Features;
+using MER.Features;
 using RGM.API.DataBases;
 using RGM.API.Features;
 using RGM.API.Interfaces;

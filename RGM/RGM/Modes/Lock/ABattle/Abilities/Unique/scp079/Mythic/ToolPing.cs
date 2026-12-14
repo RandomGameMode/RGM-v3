@@ -1,6 +1,6 @@
 ﻿using Exiled.Events.EventArgs.Scp079;
 using MEC;
-using ProjectMER.Features.Serializable;
+using MER.Features.Serializable;
 using UnityEngine;
 
 namespace RGM.Modes.Abilities.Unique.Scp079.Mythic;

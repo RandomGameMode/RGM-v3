@@ -1,7 +1,7 @@
 ﻿using CommandSystem;
 using Exiled.API.Features;
 using System;
-using ProjectMER.Features.ToolGun;
+using MER.Features.ToolGun;
 
 namespace RGM.Commands.RemoteAdminCommands
 {

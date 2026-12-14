@@ -953,6 +953,9 @@
     <Reference Include="LiteNetLib4Mirror">
       <HintPath>$(EXILED_REFERENCES_NEW)\LiteNetLib4Mirror.dll</HintPath>
     </Reference>
+    <Reference Include="MER">
+      <HintPath>$(EXILED_REFERENCES_NEW)\MER.dll</HintPath>
+    </Reference>
     <!--    <Reference Include="LabApiExtensions">
       <HintPath>$(EXILED_REFERENCES_NEW)\LabApiExtensions.dll</HintPath>
     </Reference>-->
@@ -991,9 +994,6 @@
     </Reference>
     <Reference Include="Pooling">
       <HintPath>$(EXILED_REFERENCES_NEW)\Pooling.dll</HintPath>
-    </Reference>
-    <Reference Include="ProjectMER">
-      <HintPath>$(EXILED_REFERENCES_NEW)\ProjectMER.dll</HintPath>
     </Reference>
     <Reference Include="SecretAPI">
       <HintPath>$(EXILED_REFERENCES_NEW)\SecretAPI.dll</HintPath>
