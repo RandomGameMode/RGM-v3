@@ -1,7 +1,6 @@
 ﻿using Exiled.API.Features;
 using Exiled.API.Features.Roles;
 using HintServiceMeow.Core.Enum;
-using HintServiceMeow.Core.Extension;
 using MEC;
 using System.Collections.Generic;
 using static DAONTFT.Core.Variables.Base;
@@ -53,7 +52,7 @@ namespace DAONTFT.Core.IEnumerators
 
                     yield return Timing.WaitForOneFrame;
 
-                    Owner.RemoveHint(hint);
+                    Owner.RemoveCustomHint(hint);
                 }
                 else if (Owner.Role is SpectatorRole spectator && spectator.SpectatedPlayer != null)
                 {
@@ -87,7 +86,7 @@ namespace DAONTFT.Core.IEnumerators
 
                     yield return Timing.WaitForOneFrame;
 
-                    Owner.RemoveHint(hint);
+                    Owner.RemoveCustomHint(hint);
                 }
                 else
                 {

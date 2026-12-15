@@ -98,7 +98,7 @@ namespace RGM.Modes
 
             for (var i = 60; i > 0; i--)
             {
-                MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(1,
+                BroadcastManager.AddMapBroadcast(1,
                     $"<size=25><b><color=red>{i}초 뒤 술래가 출몰합니다. 빨리 숨으세요!</color></b></size>");
 
                 yield return Timing.WaitForSeconds(1f);
@@ -143,7 +143,7 @@ namespace RGM.Modes
 
             for (var i = remaining; i > 0; i--)
             {
-                MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(1,
+                BroadcastManager.AddMapBroadcast(1,
                     $"<size=25><b><color=#2EFEF7>{i}초 뒤 술래가 패배합니다.</color></b></size>");
 
                 if (i == 60)
@@ -162,7 +162,7 @@ namespace RGM.Modes
                         finder.AddItem(ItemType.Radio);
                     }
 
-                    MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(10,
+                    BroadcastManager.AddMapBroadcast(10,
                         $"<size=30><color=red>버닝 타임</color>이 시작됩니다, 행운을 빕니다!</size>");
                 }
 

@@ -1,6 +1,5 @@
 ﻿using Exiled.API.Features;
 using HintServiceMeow.Core.Enum;
-using HintServiceMeow.Core.Extension;
 using MEC;
 using RGM.API.Features;
 using System.Collections.Generic;
@@ -49,7 +48,7 @@ public class FindLocation : TFTAbility
 
                 yield return Timing.WaitForSeconds(1f);
 
-                Owner.RemoveHint(hint);
+                Owner.RemoveCustomHint(hint);
             }
             else
             {

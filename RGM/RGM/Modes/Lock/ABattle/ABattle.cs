@@ -1,7 +1,6 @@
 ﻿// ReSharper disable IteratorNeverReturns
 
 using CommandSystem;
-using DiscordInteraction.Discord;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
 using InventorySystem.Items.Firearms.Attachments;
@@ -69,7 +68,7 @@ public class ABattle : Mode
         """;
 
     public override string Color => "AAFF00";
-    public override string Map => "ABattle";
+    public override string Map => "Abattle150";
 
     public override string Author => "GoldenPig1205, DeniA, and RGM Contributors :D";
 
@@ -138,13 +137,13 @@ public class ABattle : Mode
         { "더블업", "2가지 추가 모드가 동시에 적용됩니다. 단, 난장판은 제외됩니다." },
         { "지원", "45 ~ 165초 중 랜덤 간격으로 모두에게 능력 선택창이 열립니다." },
         // { "오리지널", "변이, 시험, 리롤류 능력이 등장하지 않습니다. 순수 운빨 싸움입니다."},
-        {
+        /*{
             "난장판",
             """
             유령이 시스템을 장악하여 난장판이 되었습니다. 이로 인해 관리자의 제약이 모두 풀립니다.
             아, 빼먹은 것이 있군요. <b><color=#FF5F1F>HYPER BURNING</color></b>이 활성화됩니다.
             """
-        }
+        }*/
     };
 
     private static readonly List<ICommand> DotCommands =
@@ -220,7 +219,7 @@ public class ABattle : Mode
             newlyAdded = true;
         }
 
-        Webhook.Send($"추가 모드: {extraMode}");
+        DiscordWebhookManager.Send($"추가 모드: {extraMode}");
         Log.Info($"추가 모드: {extraMode}");
 
         if (!newlyAdded)
@@ -594,18 +593,7 @@ public class ABattle : Mode
     {
         yield return Timing.WaitForOneFrame;
 
-        Tools.LoadMap("AddCamera");
-        if (CurrentExtraModes.Contains("난장판") || Convert.ToByte(Random.Range(1, 101)) <= 8)
-        {
-            Tools.LoadMap("AddWorkstation");
-            foreach (var player in PlayerManager.List)
-            {
-                player.AddBroadcast(10, $"""
-                                         <size=25><b><color=#FF5F1F>HYPER BURNING</color></b></size>
-                                         <size=20><color=#DC143C>더욱 더 많은 워크스테이션!!!</color></size>
-                                         """);
-            }
-        }
+        // Tools.LoadMap("AddCamera");
 
         foreach (var player in PlayerManager.List)
         {

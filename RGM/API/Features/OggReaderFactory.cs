@@ -38,7 +38,22 @@ namespace RGM.API.Features
         public override long Position
         {
             get => _reader.SamplePosition * WaveFormat.BlockAlign;
-            set => _reader.SamplePosition = value / WaveFormat.BlockAlign;
+            set
+            {
+                if (value < 0)
+                    throw new ArgumentOutOfRangeException(nameof(value));
+
+                long targetSample = value / WaveFormat.BlockAlign;
+                if (targetSample == _reader.SamplePosition)
+                    return;
+
+                // NVorbis 0.10.5 는 페이지 테이블이 초기화되기 전에 0으로 시크하면
+                // StreamPageReader.FindFirstDataPage() 에서 ArgumentOutOfRangeException 이 발생합니다
+                if (targetSample == 0)
+                    _ = _reader.TotalSamples;
+
+                _reader.SamplePosition = targetSample;
+            }
         }
 
         public override int Read(byte[] buffer, int offset, int count)

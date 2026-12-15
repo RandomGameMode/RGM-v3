@@ -15,7 +15,6 @@ using System.Linq;
 using RGM.API.Features;
 using UnityEngine;
 using UnityEngine.AI;
-using mbc = MultiBroadcast;
 using PlayerEvents = Exiled.Events.Handlers.Player;
 using ServerEventArgs = Exiled.Events.EventArgs.Server;
 
@@ -181,7 +180,7 @@ namespace RGM.Modes.PveExiledSystem
                     }
                     for (int i = 5; i > 0; i--)
                     {
-                        mbc.API.MultiBroadcast.AddMapBroadcast(1, $"<color=\"red\">투표권은 없습니다: {i}</color>");
+                        BroadcastManager.AddMapBroadcast(1, $"<color=\"red\">투표권은 없습니다: {i}</color>");
                         yield return Timing.WaitForSeconds(1);
                     }
                     waveConfig = new Difficulty.Insane();
@@ -223,7 +222,7 @@ namespace RGM.Modes.PveExiledSystem
                     }
                     for (int i = 15; i > 0; i--)
                     {
-                        mbc.API.MultiBroadcast.AddMapBroadcast(1, $"투표 종료까지 남은 시간: {i}");
+                        BroadcastManager.AddMapBroadcast(1, $"투표 종료까지 남은 시간: {i}");
 
                         foreach (Player player in Player.List)
                         {
@@ -271,7 +270,7 @@ namespace RGM.Modes.PveExiledSystem
                         default: waveConfig = new Difficulty.Insane(); break;
                     }
                 }
-                mbc.API.MultiBroadcast.AddMapBroadcast(5, $"선택된 난이도: {waveConfig.DifficultyName}");
+                BroadcastManager.AddMapBroadcast(5, $"선택된 난이도: {waveConfig.DifficultyName}");
                 //이벤트연결
                 PlayerEvents.Hurting += waveConfig.OnHurting;
                 Exiled.Events.Handlers.Map.PickupAdded += waveConfig.OnPickupAdded;
@@ -331,13 +330,13 @@ namespace RGM.Modes.PveExiledSystem
 
                 for (int i = waveInfo.IntermissionTime; i > 0; i--)//타이머
                 {
-                    //mbc.API.MultiBroadcast.AddMapBroadcast(duration: 1, text: $"다음 웨이브까지 남은 시간: {i}");
-                    mbc.API.MultiBroadcast.AddMapBroadcast(1, $"<size=20>다음 웨이브까지 남은 시간: {i}</size>");
+                    //BroadcastManager.AddMapBroadcast(duration: 1, text: $"다음 웨이브까지 남은 시간: {i}");
+                    BroadcastManager.AddMapBroadcast(1, $"<size=20>다음 웨이브까지 남은 시간: {i}</size>");
                     yield return Timing.WaitForSeconds(1f);
                 }
                 if (waveConfig.IsSpecial)
                 {
-                    mbc.API.MultiBroadcast.AddMapBroadcast(duration: 10, text: waveInfo.BCtext);
+                    BroadcastManager.AddMapBroadcast(duration: 10, text: waveInfo.BCtext);
 
                     List<string> spawnQueue = new List<string>();
                     int maxEnemy = (int)(waveInfo.MaxEnemyCount + waveConfig.MulCount * waveInfo.MaxEnemyPerPlayer);
@@ -379,7 +378,7 @@ namespace RGM.Modes.PveExiledSystem
                     Type selectedType = types[UnityEngine.Random.Range(0, types.Length)];
                     specialWave = (SpecialWave)Activator.CreateInstance(selectedType);
 
-                    mbc.API.MultiBroadcast.AddMapBroadcast(duration: 10, text: $"스페셜 웨이브: {specialWave.SpecialWaveName}");
+                    BroadcastManager.AddMapBroadcast(duration: 10, text: $"스페셜 웨이브: {specialWave.SpecialWaveName}");
 
                     Tools.PlayGlobalAudio("SpecialWaveSound", volume:1.5f, isNoNotice: true);
 
@@ -394,7 +393,7 @@ namespace RGM.Modes.PveExiledSystem
                 }
                 else
                 {
-                    mbc.API.MultiBroadcast.AddMapBroadcast(duration: 10, text: waveInfo.BCtext);
+                    BroadcastManager.AddMapBroadcast(duration: 10, text: waveInfo.BCtext);
                     Tools.PlayGlobalAudio("WaveStartSound", volume:1.5f, isNoNotice: true);
 
                     List<string> spawnQueue = new List<string>();
@@ -429,7 +428,7 @@ namespace RGM.Modes.PveExiledSystem
                 Tools.PlayGlobalAudio("WaveEndSound", volume:1.5f, isNoNotice: true);
             }
 
-            mbc.API.MultiBroadcast.AddMapBroadcast(duration: 10,
+            BroadcastManager.AddMapBroadcast(duration: 10,
                 text: won
                     ? "<color=#1010ff>Site-02</color> 구성원들이 시설 방어에 성공했습니다."
                     : "<color=#1010ff>Site-02</color> 시설이 <color=#80ff80>혼돈의 반란</color> 세력에게 점령당했습니다.");

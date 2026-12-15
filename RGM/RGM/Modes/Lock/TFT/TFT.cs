@@ -111,7 +111,7 @@ public class TFT : Mode
 
         // --------------------------------------------------
 
-        MultiBroadcast.API.MultiBroadcast.ClearAllBroadcasts();
+        BroadcastManager.ClearAllBroadcasts();
 
         GlobalPlayer.TryPlay("게임 시작", 2);
 

@@ -1,7 +1,6 @@
 using Exiled.API.Features;
 using Exiled.API.Features.Roles;
 using HintServiceMeow.Core.Enum;
-using HintServiceMeow.Core.Extension;
 using MEC;
 using RGM.API.Features;
 using System;
@@ -347,9 +346,9 @@ public static class EchoBattleCore
             yield return Timing.WaitForOneFrame;
 
             if (statusHint != null)
-                owner.RemoveHint(statusHint);
+                owner.RemoveCustomHint(statusHint);
             if (notificationHint != null)
-                owner.RemoveHint(notificationHint);
+                owner.RemoveCustomHint(notificationHint);
         }
     }
 

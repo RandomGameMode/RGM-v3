@@ -2,7 +2,6 @@
 using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
-using HintServiceMeow.Core.Extension;
 using MEC;
 using PlayerRoles;
 using RGM.API.Features;
@@ -35,7 +34,7 @@ public static class TFTBattle
         {
             foreach (var hint in hints.Where(x => x.Id == "증강").ToList())
             {
-                player.RemoveHint(hint);
+                player.RemoveCustomHint(hint);
                 hints.Remove(hint);
             }
         }
@@ -371,7 +370,7 @@ public static class TFTBattle
 
             foreach (var hint in playerHints.Where(x => x.Id == "증강").ToList())
             {
-                player.RemoveHint(hint);
+                player.RemoveCustomHint(hint);
             }
         }
 

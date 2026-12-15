@@ -7,7 +7,7 @@ using static RGM.Variables.Variable;
 
 namespace RGM.Patches;
 
-public sealed class AutoWarhead(int delayMinutes = 20, int warningMinutes = 0)
+public sealed class AutoWarhead(int delayMinutes = 24, int warningMinutes = 0)
 {
     private CoroutineHandle _coroutine;
     private bool _isRunning;
