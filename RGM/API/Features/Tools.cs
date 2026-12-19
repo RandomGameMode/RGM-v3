@@ -20,7 +20,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using RGM.Discord.API.Discord;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using static RGM.Variables.Variable;
@@ -353,19 +352,19 @@ namespace RGM.API.Features
 
         public static IEnumerator<float> SetWinner(List<Player> playerList, int amount)
         {
-            const bool isPreSeason = false; // 프리시즌 때 마다 Toggle. True 시 EXP 지급을 pass.
+            const bool isPreSeason = true; // 프리시즌 때 마다 Toggle. True 시 EXP 지급을 pass.
             // 랜덤게임모드 시즌 3 정식 시작 일자: 2027년 1월 7일. 그 전까지는 프리시즌 운영
             if (IsWinnerSelected || Main.Instance.Config.FixedModes.Any()) yield break;
 
             IsWinnerSelected = true;
 
-            if (Server.PlayerCount >= 10)
+            if (Server.PlayerCount >= 2)
             {
                 int IsUsingGameChipUsers(Player player)
                 {
                     if (!UsingGameChipUsers.Contains(player.UserId)) return 1;
                     PlaySound(player.Transform, "money-soundfx", 2);
-                    return 10;
+                    return 5;
                 }
 
                 foreach (var player in playerList.Where(x =>

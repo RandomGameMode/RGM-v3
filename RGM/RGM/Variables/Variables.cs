@@ -173,7 +173,8 @@ namespace RGM.Variables
                         string[] audioFiles = Directory.GetFiles(audioDir).Select(Path.GetFileName).ToArray();
                         string clipName = audioFiles.GetRandomValue().Replace(".ogg", "").Replace(audioDir, "");
 
-                        if (radio.TryPlay(arg, 0.5f) != null)
+                        var clip = radio.TryPlay(arg, 0.5f);
+                        if (clip != null)
                             clipName = arg;
                         else
                             clip = radio.TryPlay(clipName, 0.5f);

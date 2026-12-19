@@ -22,7 +22,7 @@ namespace RGM.API.Features
                 Scp330Candies.DictionarizedCandies.Add(data.Key, data.Value);
 
             GlobalPlayer = AudioManager.CreateOrGet("Global AudioPlayer",
-                new SpeakerSettings { IsSpatial = false, Volume = 1, MinDistance = 5, MaxDistance = 5000 },
+                new SpeakerSettings { IsSpatial = false, Volume = 1, MinDistance = 5, MaxDistance = float.MaxValue },
                 player => !MuteBGMPlayers.Contains(player));
 
             Timing.RunCoroutine(InputCooldown());

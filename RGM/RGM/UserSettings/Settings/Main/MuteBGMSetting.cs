@@ -22,14 +22,10 @@ public static partial class MainSettingManager
             Player player = Player.Get(KnownOwner.ReferenceHub);
 
             if (IsOptionA)
-            {
-                if (!Variable.MuteBGMPlayers.Contains(player))
-                    Variable.MuteBGMPlayers.Add(player);
-            }
-            else if (Variable.MuteBGMPlayers.Contains(player))
-            {
+                SendServerUpdate(true);
+
+            if (player != null)
                 Variable.MuteBGMPlayers.Remove(player);
-            }
         }
     }
 }

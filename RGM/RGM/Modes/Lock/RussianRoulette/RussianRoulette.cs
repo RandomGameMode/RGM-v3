@@ -209,7 +209,7 @@ namespace RGM.Modes
                     {
                         if (roundName == "결승전")
                         {
-                            BroadcastManager.AddMapBroadcast(1, Message);
+                            BroadcastManager.AddMapBroadcast(1, message);
                         }
                         else
                             foreach (var player in players)
@@ -249,7 +249,7 @@ namespace RGM.Modes
             {
                 Round.IsLocked = false;
 
-                BroadcastManager.AddMapBroadcast(20, $"<size=25>🎉 축하합니다, <b><color=yellow>{Finals[0].DisplayNickname}</color></b>(이)가 <b><color=#{ModeType.RussianRoulette.GetModeData().Color}>러시안 룰렛</color></b>에서 우승하였습니다! 🎉</size>");
+                BroadcastManager.AddMapBroadcast(20, $"<size=25>🎉 축하합니다, <b><color=yellow>{_finals[0].DisplayNickname}</color></b>(이)가 <b><color=#{ModeType.RussianRoulette.GetModeData().Color}>러시안 룰렛</color></b>에서 우승하였습니다! 🎉</size>");
 
                 _finals[0].DisableEffect(EffectType.Ensnared);
                 Timing.RunCoroutine(Tools.SetWinner([_finals[0]], 5));

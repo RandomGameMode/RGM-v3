@@ -12,7 +12,6 @@ using UnityEngine;
 using static RGM.Variables.Variable;
 using Exiled.API.Features.Items;
 using MEC;
-using RGM.Discord.API.Discord;
 using RGM.Modes.SubClass;
 
 namespace RGM.Commands.ClientCommands

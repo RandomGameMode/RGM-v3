@@ -14,7 +14,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using RGM.Discord.API.Discord;
 using RGM.Patches;
 using UnityEngine;
 using Random = UnityEngine.Random;
