@@ -111,7 +111,7 @@ namespace RGM.Modes
                 return;
 
             if (player.Role.Type != RoleTypeId.ClassD)
-                player.Role.Set(RoleTypeId.ClassD, RoleSpawnFlags.All);
+                player.Role.Set(RoleTypeId.ClassD, RoleSpawnFlags.UseSpawnpoint | RoleSpawnFlags.AssignInventory);
 
             Timing.CallDelayed(0.1f, () =>
             {
