@@ -65,7 +65,7 @@ public class WarGod : Ability
         }
 
         if (ev.Player != Owner) return;
-        if (ev.DamageHandler.Type == DamageType.Explosion)
+        if (ev.DamageHandler.Type.IsExplosion())
             ev.IsAllowed = false;
     }
     

@@ -16,6 +16,7 @@ namespace RGM.API.DataBases
             {RoleTypeId.Scp106, "SCP-106"},
             {RoleTypeId.Scp173,  "SCP-173"},
             {RoleTypeId.Scp939, "SCP-939"},
+            {RoleTypeId.Scp953, "SCP-953"},
             {RoleTypeId.Scp3114, "SCP-3114"},
             {RoleTypeId.ClassD, "D계급"},
             {RoleTypeId.Scientist, "과학자"},

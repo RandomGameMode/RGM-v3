@@ -15,7 +15,7 @@ namespace RGM.RGM.Modes.Lock.Rank.RankAbilityList.가젯
             foreach (var enemy in Player.List.Where(x => Vector3.Distance(x.Position, Owner.Position) < 5 && HitboxIdentity.IsEnemy(x.ReferenceHub, Owner.ReferenceHub)))
             {
                 enemy.AddEffect(EffectType.Ensnared, 1, 1);
-                enemy.AddEffect(EffectType.Blinded, 10, 5);
+                enemy.AddEffect(EffectType.Blindness, 10, 5);
                 enemy.AddEffect(EffectType.Corroding, 1, 5);
                 enemy.AddEffect(EffectType.Slowness, 40, 5);
             }

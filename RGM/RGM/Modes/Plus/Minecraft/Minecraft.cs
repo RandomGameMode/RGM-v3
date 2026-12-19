@@ -148,7 +148,8 @@ public class Minecraft : Mode
             return false;
 
         Transform cam = player.CameraTransform;
-        if (!Physics.Raycast(cam.position, cam.forward, out RaycastHit hit, MaxDistance, BuildMask)) return false;
+        if (!Physics.Raycast(cam.position, cam.forward, out RaycastHit hit, MaxDistance, BuildMask,
+                QueryTriggerInteraction.Collide)) return false;
 
         Vector3Int grid = ToGrid(hit.point + hit.normal * (GridSize * 0.05f));
         if (_world.ContainsKey(grid)) return false;
@@ -202,7 +203,8 @@ public class Minecraft : Mode
         block = null;
 
         Transform cam = player.CameraTransform;
-        if (!Physics.Raycast(cam.position, cam.forward, out RaycastHit hit, MaxDistance, BuildMask))
+        if (!Physics.Raycast(cam.position, cam.forward, out RaycastHit hit, MaxDistance, BuildMask,
+                QueryTriggerInteraction.Collide))
             return false;
 
         Vector3Int grid = ToGrid(hit.point - hit.normal * (GridSize * 0.5f));

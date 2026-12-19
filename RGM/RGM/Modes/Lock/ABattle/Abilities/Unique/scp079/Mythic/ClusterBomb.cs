@@ -84,10 +84,11 @@ public class ClusterBomb : Ability
     {
         var RealPosition = pos;
 
-        if (Physics.Raycast(pos, Vector3.down, out var hitDown, 100f, (LayerMask)1))
+        if (Physics.Raycast(pos, Vector3.down, out var hitDown, 100f, (LayerMask)1, QueryTriggerInteraction.Collide))
             RealPosition = hitDown.point;
 
-        else if (Physics.Raycast(pos, Vector3.up, out var hitUp, 100f, (LayerMask)1)) RealPosition = hitUp.point;
+        else if (Physics.Raycast(pos, Vector3.up, out var hitUp, 100f, (LayerMask)1, QueryTriggerInteraction.Collide))
+            RealPosition = hitUp.point;
 
         var Missile = ObjectSpawner.SpawnSchematic("Missile", RealPosition);
         yield return Timing.WaitForSeconds(0.16f);

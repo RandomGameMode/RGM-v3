@@ -232,7 +232,8 @@ namespace RGM.Modes
                 {
                     foreach (var vector in new List<Vector3> { Vector3.down, Vector3.forward, Vector3.back, Vector3.left, Vector3.right })
                     {
-                        if (!Physics.Raycast(player.Position, vector, out RaycastHit hit, 0.8f)) continue;
+                        if (!Physics.Raycast(player.Position, vector, out RaycastHit hit, 0.8f,
+                                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide)) continue;
                         if (new List<string> { "Oh no", "BorderForSomething" }.Contains(hit.transform.name))
                             player.Kill("안타깝군요..");
                     }

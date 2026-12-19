@@ -11,6 +11,7 @@ using RemoteAdmin;
 using RGM.API.Features;
 using RGM.Modes.Commands;
 using RGM.Modes.Lock.ABattle;
+using SecretLabNAudio.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -444,17 +445,13 @@ public class ABattle : Mode
             dummy.transform.position = player.Position;
             Timing.RunCoroutine(Teleporter(player));
 
-            var radio = AudioPlayer.CreateOrGet("AudioPlayer", condition: hub
-                => !MuteBGMPlayers.Contains(Player.Get(hub)), onIntialCreation: p =>
-            {
-                Speaker speaker = p.AddSpeaker("Main", 1.5f, isSpatial: true, minDistance: 1f, maxDistance: 50f);
-                p.transform.parent = dummy.gameObject.transform;
-                speaker.transform.parent = dummy.gameObject.transform;
-                speaker.transform.localPosition = Vector3.zero;
-            });
+            var radio = AudioManager.CreateTemporary(
+                new SpeakerSettings { IsSpatial = true, Volume = 1.5f, MinDistance = 1f, MaxDistance = 50f },
+                listener => !MuteBGMPlayers.Contains(listener), dummy.transform);
 
+            var playback = radio.TryPlay(arg, 1.5f);
 
-            Timing.CallDelayed(radio.TryPlay(arg, 1.5f).Duration.Seconds + 1, ()
+            Timing.CallDelayed(playback == null ? 0 : (float)playback.Duration.TotalSeconds + 1, ()
                 => NetworkServer.Destroy(dummy.gameObject));
 
             return;
@@ -778,7 +775,7 @@ public class ABattle : Mode
                 default: name = "누군가가 전설 능력을 획득하였습니다"; break;
             }
 
-            if (GlobalPlayer.ClipsById.Count(x => x.Value.Clip == name) < 1)
+            if (!GlobalPlayer.HasClip(name))
                 Tools.PlayGlobalAudio(name, 1.5f);
         }
         else if (type.ToString().Contains("MYTHIC"))
@@ -791,14 +788,14 @@ public class ABattle : Mode
                 default: name = "누군가가 신화 능력을 영접하였습니다"; break;
             }
 
-            if (GlobalPlayer.ClipsById.Count(x => x.Value.Clip == name) < 1)
+            if (!GlobalPlayer.HasClip(name))
                 Tools.PlayGlobalAudio(name, 2.5f);
         }
         else if (type.ToString().Contains("ANCIENT"))
         {
             const string name = "누군가가 고대의 무한한 힘을 손에 얻었습니다";
 
-            if (GlobalPlayer.ClipsById.Count(x => x.Value.Clip == name) < 1)
+            if (!GlobalPlayer.HasClip(name))
                 Tools.PlayGlobalAudio(name, 2f);
         }
         
@@ -888,7 +885,7 @@ public class ABattle : Mode
                         default: name = "누군가가 전설 능력을 획득하였습니다"; break;
                     }
 
-                    if (GlobalPlayer.ClipsById.Count(x => x.Value.Clip == name) < 1)
+                    if (!GlobalPlayer.HasClip(name))
                         Tools.PlayGlobalAudio(name, 1.5f);
                 }
                 else if (type.ToString().Contains("MYTHIC"))
@@ -901,14 +898,14 @@ public class ABattle : Mode
                         default: name = "누군가가 신화 능력을 영접하였습니다"; break;
                     }
 
-                    if (GlobalPlayer.ClipsById.Count(x => x.Value.Clip == name) < 1)
+                    if (!GlobalPlayer.HasClip(name))
                         Tools.PlayGlobalAudio(name, 2.5f);
                 }
                 else if (type.ToString().Contains("ANCIENT"))
                 {
                     const string name = "누군가가 고대의 무한한 힘을 손에 얻었습니다";
 
-                    if (GlobalPlayer.ClipsById.Count(x => x.Value.Clip == name) < 1)
+                    if (!GlobalPlayer.HasClip(name))
                         Tools.PlayGlobalAudio(name, 2f);
                 }
 

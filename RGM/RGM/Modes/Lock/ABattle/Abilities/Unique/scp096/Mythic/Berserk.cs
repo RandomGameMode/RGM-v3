@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Exiled.API.Enums;
+using Exiled.API.Extensions;
 using Exiled.API.Features.Items;
 using Exiled.API.Features.Roles;
 using Exiled.Events.EventArgs.Player;
@@ -41,7 +42,7 @@ public class Berserk : Ability
     private void OnHurting(HurtingEventArgs ev)
     {
         if (_berserkExplosionActive &&
-            ev.DamageHandler.Type == DamageType.Explosion &&
+            ev.DamageHandler.Type == DamageType.ExplosionGrenade &&
             ev.Attacker == Owner &&
             (ev.Player == Owner || ev.Player.Role.Team == Owner.Role.Team))
         {
@@ -52,8 +53,7 @@ public class Berserk : Ability
         if (ev.Attacker == null || ev.Attacker != Owner)
             return;
 
-        if (ev.DamageHandler.Type != DamageType.Scp096)
-            return;
+        if (!ev.DamageHandler.Type.IsScp096()) return;
 
         if (Owner.Role is not Scp096Role scp096 || !scp096.RageManager.IsEnraged)
             return;

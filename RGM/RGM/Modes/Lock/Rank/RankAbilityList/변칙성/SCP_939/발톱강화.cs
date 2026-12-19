@@ -21,7 +21,7 @@ namespace RGM.RGM.Modes.Lock.Rank.RankAbilityList.변칙성
         private void OnHurting(HurtingEventArgs ev)
         {
             if (Owner.Role is not Scp939Role scp939) return;
-            if (ev.DamageHandler.Type != DamageType.Scp939) return;
+            if (ev.DamageHandler.Type != DamageType.Scp939Claw) return;
             if (ev.Attacker.ReferenceHub == scp939.Owner.ReferenceHub && scp939.Owner.HumeShield < 1000) {
                 scp939.Owner.HumeShield += 20;
             }

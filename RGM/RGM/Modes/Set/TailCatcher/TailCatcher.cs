@@ -117,7 +117,7 @@ namespace RGM.Modes
 
         private void OnSpawned(SpawnedEventArgs ev)
         {
-            Server.ExecuteCommand($"/speak {ev.Player.Id} 1");
+            ev.Player.SetGlobalIntercom(true);
             IntercomPlayers.Add(ev.Player);
         }
 

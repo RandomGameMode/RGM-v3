@@ -10,6 +10,7 @@ using Exiled.API.Features.Doors;
 using Exiled.API.Extensions;
 using UnityEngine;
 using RGM.API.DataBases;
+using SecretLabNAudio.Core;
 
 using static RGM.Variables.Variable;
 
@@ -98,11 +99,11 @@ namespace RGM.Modes
                         switch (Random.Range(1, 3))
                         {
                             case 1:
-                                teslaGate.RpcPlayAnimation();
+                                teslaGate.RpcPlayAnimation(TeslaGate.TriggerReason.PlayerTriggering);
                                 break;
 
                             case 2:
-                                teslaGate.RpcInstantBurst();
+                                teslaGate.RpcInstantBurst(TeslaGate.TriggerReason.PlayerTriggering);
                                 break;
                         }
 
@@ -123,16 +124,11 @@ namespace RGM.Modes
                         break;
 
                     case 11:
-                        var audioPlayer = AudioPlayer.CreateOrGet($"{Random.Range(1, 10000001)}",
-                            condition: (ReferenceHub hub) => !MuteBGMPlayers.Contains(Player.Get(hub)),
-                            onIntialCreation: (p) =>
-                            {
-                                var speaker = p.AddSpeaker("Main", isSpatial: true, minDistance: 1, maxDistance: 10);
+                        var audioPlayer = AudioManager.CreateTemporary(
+                            new SpeakerSettings { IsSpatial = true, Volume = 1, MinDistance = 1, MaxDistance = 10 },
+                            listener => !MuteBGMPlayers.Contains(listener), position: door.Position);
 
-                                speaker.transform.position = door.Position;
-                            });
-
-                        audioPlayer.TryPlay(AudioClipStorage.AudioClips.Select(x => x.Key).ToList().GetRandomValue());
+                        audioPlayer.TryPlay(AudioManager.LoadedClips.ToList().GetRandomValue());
                         break;
 
                     case 12:

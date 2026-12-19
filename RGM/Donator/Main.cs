@@ -20,6 +20,17 @@ using System.Linq;
 using UnityEngine;
 using static RGM.Variables.Variable;
 
+using RGM.API.DataBases;
+using Exiled.API.Features.Roles;
+using AdminToys;
+using Exiled.API.Features.Ragdoll;
+using InventorySystem.Items.Firearms.ShotEvents;
+using InventorySystem.Items;
+using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items.Identifiers;
+using Mirror;
+using SecretLabNAudio.Core;
+
 namespace RGM.Donator
 {
     public class Main
@@ -36,15 +47,9 @@ namespace RGM.Donator
 
         public void PlaySound(Vector3 pos, string clip, float volume = 1)
         {
-            AudioPlayer audioPlayer = AudioPlayer.CreateOrGet($"{UnityEngine.Random.Range(1, 10000001)}", condition: (ReferenceHub hub) =>
-            {
-                return !MuteBGMPlayers.Contains(Player.Get(hub));
-            }, onIntialCreation: (p) =>
-            {
-                Speaker speaker = p.AddSpeaker("Main", isSpatial: true, minDistance: 1, maxDistance: 5);
-
-                speaker.transform.position = pos;
-            });
+            AudioPlayer audioPlayer = AudioManager.CreateTemporary(
+                new SpeakerSettings { IsSpatial = true, Volume = 1, MinDistance = 1, MaxDistance = 5 },
+                listener => !MuteBGMPlayers.Contains(listener), position: pos);
 
             audioPlayer.TryPlay($"Effect-{clip}", volume: volume);
         }
@@ -321,7 +326,8 @@ namespace RGM.Donator
 
             if (ev.Player.IsAlive)
             {
-                if (Physics.Raycast(ev.Player.Position, Vector3.down, out RaycastHit hit, 100, (LayerMask)1))
+                if (Physics.Raycast(ev.Player.Position, Vector3.down, out RaycastHit hit, 100, (LayerMask)1,
+                        QueryTriggerInteraction.Collide))
                 {
                     Vector3 _pos = hit.point;
 

@@ -12,10 +12,12 @@ using PlayerRoles;
 using RGM.API.DataBases;
 using RGM.API.Features;
 using RGM.API.Interfaces;
+using SecretLabNAudio.Core;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Exiled.API.Features.Ragdoll;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -163,21 +165,15 @@ namespace RGM.Variables
 
                     async Task AsyncScript()
                     {
-                        var radio = AudioPlayer.CreateOrGet($"Radio {player.UserId}",
-                            condition: hub => !MuteBGMPlayers.Contains(Player.Get(hub)), onIntialCreation: (p) =>
-                            {
-                                p.transform.parent = player.GameObject.transform;
-                                var speaker = p.AddSpeaker("Main", isSpatial: true, minDistance: 1f, maxDistance: 50f);
-                                speaker.transform.parent = player.GameObject.transform;
-                                speaker.transform.localPosition = Vector3.zero;
-                            });
+                        AudioPlayer radio = AudioManager.CreateOrGet($"Radio {player.UserId}",
+                            new SpeakerSettings { IsSpatial = true, Volume = 1, MinDistance = 1f, MaxDistance = 50f },
+                            listener => !MuteBGMPlayers.Contains(listener), player.GameObject.transform);
 
-                        var audioDir = Paths.Plugins + "/audio/";
-                        var audioFiles = Directory.GetFiles(audioDir).Select(Path.GetFileName).ToArray();
-                        var clipName = audioFiles.GetRandomValue().Replace(".ogg", "").Replace(audioDir, "");
+                        string audioDir = Paths.Plugins + "/audio/";
+                        string[] audioFiles = Directory.GetFiles(audioDir).Select(Path.GetFileName).ToArray();
+                        string clipName = audioFiles.GetRandomValue().Replace(".ogg", "").Replace(audioDir, "");
 
-                        var clip = radio.TryPlay(arg, 0.5f);
-                        if (clip != null)
+                        if (radio.TryPlay(arg, 0.5f) != null)
                             clipName = arg;
                         else
                             clip = radio.TryPlay(clipName, 0.5f);

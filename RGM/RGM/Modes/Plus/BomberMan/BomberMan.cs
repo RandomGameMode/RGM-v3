@@ -148,7 +148,8 @@ namespace RGM.Modes
                 ev.Player.Role.Type == RoleTypeId.Scp079) yield break;
             while (!grenade.IsAlreadyDetonated)
             {
-                if (Physics.OverlapSphere(grenade.Position, 0.3f).Length > 4)
+                if (Physics.OverlapSphere(grenade.Position, 0.3f, Physics.AllLayers,
+                        QueryTriggerInteraction.Collide).Length > 4)
                     grenade.Base.Network_syncTargetTime = 0.1f;
 
                 yield return Timing.WaitForOneFrame;

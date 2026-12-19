@@ -9,7 +9,7 @@ using Exiled.API.Enums;
 using ProjectMER.Features.Objects;
 using ProjectMER.Features;
 using Mirror;
-using LabApi.Features.Wrappers;
+using AdminToys;
 
 namespace RGM.Modes.Abilities.Mythic;
 
@@ -51,7 +51,7 @@ public class EyeMan : Ability
                         _beam.Position = Owner.CameraTransform.position + Owner.CameraTransform.forward * 0.3f;
                         _beam.Rotation = Quaternion.LookRotation(Owner.CameraTransform.forward);
                         target.EnableEffect(EffectType.SinkHole, 1, 0.5f);
-                        target.EnableEffect(EffectType.Blinded, 1, 0.5f);
+                        target.EnableEffect(EffectType.Blindness, 1, 0.5f);
                         target.EnableEffect(EffectType.Slowness, 60, 0.5f);
                         target.CurrentItem = null;
                         ApplyFixedDamage.Apply(Owner, target,

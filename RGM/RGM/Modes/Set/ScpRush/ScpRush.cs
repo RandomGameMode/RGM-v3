@@ -38,7 +38,8 @@ SCP-3114도 동일한 확률로 러쉬에 참여할 수 있습니다.
             RoleTypeId.Scp173,
             RoleTypeId.Scp939,
             RoleTypeId.Scp079,
-            RoleTypeId.Scp3114
+            RoleTypeId.Scp3114,
+            RoleTypeId.Scp953
         ];
 
         public override void OnEnabled()

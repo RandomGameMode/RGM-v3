@@ -65,7 +65,7 @@ namespace RGM.Modes.SnakeSystem
 
             try
             {
-                snakeDisplays = UnityEngine.Object.FindObjectsByType<SnakeDisplay>(FindObjectsSortMode.None);
+                snakeDisplays = UnityEngine.Object.FindObjectsByType<SnakeDisplay>();
             }
             catch (System.Exception)
             {

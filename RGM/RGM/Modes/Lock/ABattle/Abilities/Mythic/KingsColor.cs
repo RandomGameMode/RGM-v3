@@ -45,35 +45,39 @@ public class KingsColor : Ability
             yield break;
         
         _lightSource = LabApi.Features.Wrappers.LightSourceToy.Create();
-        _lightSource.Color = Color.red;
-        _lightSource.Intensity = 8;
-        _lightSource.Range = 24;
-        var abilityCount = Owner.AbilityCount(AbilityType.MYTHIC_KINGSCOLOR);
-        
-        while (IsOwnerValid())
+        if (_lightSource != null)
         {
-            foreach (var player in PlayerManager.List.Where(x => x.IsAlive && x != Owner))
+            _lightSource.Color = Color.red;
+            _lightSource.Intensity = 8;
+            _lightSource.Range = 24;
+            var abilityCount = Owner.AbilityCount(AbilityType.MYTHIC_KINGSCOLOR);
+
+            while (IsOwnerValid())
             {
-                if (!player.TryGetLookPlayer(50f, out Player target, out var hit))
-                    continue;
+                foreach (var player in PlayerManager.List.Where(x => x.IsAlive && x != Owner))
+                {
+                    if (!player.TryGetLookPlayer(50f, out Player target, out var hit))
+                        continue;
 
-                if (Owner != target || !HitboxIdentity.IsEnemy(player.ReferenceHub, target.ReferenceHub))
-                    continue;
+                    if (Owner != target || !HitboxIdentity.IsEnemy(player.ReferenceHub, target.ReferenceHub))
+                        continue;
 
-                _lightSource.Position = Owner.Position;
+                    _lightSource.Position = Owner.Position;
 
-                Hitmarker.SendHitmarkerDirectly(Owner.ReferenceHub, 1f);
-                player.EnableEffect(EffectType.Slowness, 80, 1f);
-                player.CurrentItem = null;
-                ApplyFixedDamage.Apply(player, target,
-                    (target.IsScpRole() ? target.MaxHealth * 0.04f : target.MaxHealth * 0.16f) * abilityCount);
+                    Hitmarker.SendHitmarkerDirectly(Owner.ReferenceHub, 1f);
+                    player.EnableEffect(EffectType.Slowness, 80, 1f);
+                    player.CurrentItem = null;
+                    ApplyFixedDamage.Apply(player, target,
+                        (target.IsScpRole() ? target.MaxHealth * 0.04f : target.MaxHealth * 0.16f) * abilityCount);
+                }
+
+                yield return Timing.WaitForSeconds(0.067f);
             }
 
-            yield return Timing.WaitForSeconds(0.067f);
+            if (_lightSource == null) yield break;
+            _lightSource.Destroy();
         }
 
-        if (_lightSource == null) yield break;
-        _lightSource.Destroy();
         _lightSource = null;
     }
 
@@ -102,7 +106,7 @@ public class KingsColor : Ability
                     {
                         player.EnableEffect(EffectType.Ensnared, 1, 1);
                         player.EnableEffect(EffectType.SinkHole, 1, 3);
-                        player.EnableEffect(EffectType.Blinded, 1, 3);
+                        player.EnableEffect(EffectType.Blindness, 1, 3);
                     }
                 });
 

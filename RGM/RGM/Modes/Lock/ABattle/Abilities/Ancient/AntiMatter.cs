@@ -55,7 +55,7 @@ public class AntiMatter : Ability
             ev.Player == Owner ||
             !ev.IsAllowed ||
             ev.DamageHandler.Damage <= 0f ||
-            ev.DamageHandler.Type == DamageType.Explosion ||
+            ev.DamageHandler.Type.IsExplosion() ||
             ev.DamageHandler.Type == DamageType.Falldown ||
             !HitboxIdentity.IsEnemy(Owner.ReferenceHub, ev.Player.ReferenceHub) ||
             Time.time < _nextExplosionTime)

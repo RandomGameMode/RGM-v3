@@ -64,6 +64,9 @@ public class ABattleEventHandler(ABattle aBattle)
 
     private void OnLeft(LeftEventArgs ev)
     {
+        if (ev.Player == null)
+            return;
+
         _pendingAbilityRestores.Remove(ev.Player);
         _dementiaFailedWorkstations.Remove(ev.Player);
         aBattle.CleanupPlayer(ev.Player);
@@ -97,7 +100,8 @@ public class ABattleEventHandler(ABattle aBattle)
     {
         aBattle.EnsurePlayer(ev.Player);
 
-        if (!Physics.Raycast(ev.Player.Position, Vector3.down, out var hit, 5, (LayerMask)1)) return;
+        if (!Physics.Raycast(ev.Player.Position, Vector3.down, out var hit, 5, (LayerMask)1,
+                QueryTriggerInteraction.Collide)) return;
         if (hit.transform == null) return;
 
         var controller = hit.transform.GetComponentInParent<WorkstationController>();
@@ -159,7 +163,8 @@ public class ABattleEventHandler(ABattle aBattle)
 
         Vector3 pos = ev.Position;
 
-        if (!Physics.Raycast(new Vector3(pos.x, pos.y + 1, pos.z), Vector3.down, out var hit, 5, (LayerMask)1)) return;
+        if (!Physics.Raycast(new Vector3(pos.x, pos.y + 1, pos.z), Vector3.down, out var hit, 5, (LayerMask)1,
+                QueryTriggerInteraction.Collide)) return;
         if (hit.transform == null) return;
 
         var controller = hit.transform.GetComponentInParent<WorkstationController>();

@@ -236,7 +236,7 @@ public static class ServerIEnumerator
             if (Warhead.IsDetonated)
                 foreach (var player in PlayerManager.List)
                 {
-                    if (player.CurrentRoom.Type == RoomType.Surface) continue;
+                    if (player.Zone == ZoneType.Surface) continue;
                     if (GodModePlayers.Contains(player))
                         GodModePlayers.Remove(player);
 

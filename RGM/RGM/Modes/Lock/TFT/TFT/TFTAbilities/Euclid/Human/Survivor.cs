@@ -51,7 +51,8 @@ public class Survivor : TFTAbility
         if (_isEnabled) return;
         _isEnabled = true;
 
-        ev.IsAllowed = false;
+                ev.Player.EnableEffect(EffectType.Blindness, 1, 3);
+                ev.Player.AddEffect(EffectType.MovementBoost, 10, 3);
 
         ev.Player.EnableEffect(EffectType.Invisible, 1, 5);
         ev.Player.AddEffect(EffectType.Ghostly, 1, 5);

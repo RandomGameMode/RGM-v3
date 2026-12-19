@@ -45,9 +45,12 @@ namespace RGM.Modes
 
                 if (!IntercomPlayers.Exists(player => PlayerManager.List.Contains(player)))
                 {
-                    Server.ExecuteCommand($"/speak {string.Join(".", PlayerManager.List.Select(x => x.Id))}. 1");
-                    foreach (var player in PlayerManager.List.Where(player => !IntercomPlayers.Contains(player)))
-                        IntercomPlayers.Add(player);
+                    foreach (var player in PlayerManager.List)
+                    {
+                        player.SetGlobalIntercom(true);
+                        if (!IntercomPlayers.Contains(player))
+                            IntercomPlayers.Add(player);
+                    }
                 }
 
                 if (count >= 50)

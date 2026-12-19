@@ -114,11 +114,13 @@ namespace RGM.Modes.Sets.AddScp.Scps
 
         private static void OnFlippingCoin(FlippingCoinEventArgs ev)
         {
-            if (!Physics.Raycast(
+            if (Physics.Raycast(
                     ev.Player.ReferenceHub.PlayerCameraReference.position +
                     ev.Player.ReferenceHub.PlayerCameraReference.forward * 0.2f,
-                    ev.Player.ReferenceHub.PlayerCameraReference.forward, out var hit, 10)) return;
-            var transform = hit.transform;
+                    ev.Player.ReferenceHub.PlayerCameraReference.forward, out RaycastHit hit, 10,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
+            {
+                var transform = hit.transform;
 
             if (!transform.name.StartsWith("Input")) return;
             ev.IsAllowed = false;
@@ -128,11 +130,13 @@ namespace RGM.Modes.Sets.AddScp.Scps
 
         private static void OnDroppingItem(DroppingItemEventArgs ev)
         {
-            if (!Physics.Raycast(
+            if (Physics.Raycast(
                     ev.Player.ReferenceHub.PlayerCameraReference.position +
                     ev.Player.ReferenceHub.PlayerCameraReference.forward * 0.2f,
-                    ev.Player.ReferenceHub.PlayerCameraReference.forward, out var hit, 10)) return;
-            var transform = hit.transform;
+                    ev.Player.ReferenceHub.PlayerCameraReference.forward, out RaycastHit hit, 10,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
+            {
+                var transform = hit.transform;
 
             if (!transform.name.StartsWith("Input")) return;
             ev.IsAllowed = false;

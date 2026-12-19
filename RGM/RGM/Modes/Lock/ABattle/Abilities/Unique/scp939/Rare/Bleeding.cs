@@ -24,7 +24,7 @@ public class Bleeding : Ability
     {
         if (Owner.Role is not Scp939Role scp939) return;
         if (ev.Attacker == null || ev.Attacker.ReferenceHub != scp939.Owner.ReferenceHub) return;
-        if (ev.DamageHandler.Type != DamageType.Scp939) return;
+        if (ev.DamageHandler.Type != DamageType.Scp939Claw) return;
 
         ev.Player.AddEffect(EffectType.Bleeding, 1, 15f);
     }

@@ -1,9 +1,7 @@
-﻿using Exiled.API.Enums;
+﻿using Exiled.API.Extensions;
 using Exiled.API.Features.Roles;
 using Exiled.Events.EventArgs.Player;
 using RGM.API.Features;
-
-using static RGM.Variables.Variable;
 
 namespace RGM.Modes.Abilities.Unique.Scp096.Epic;
 
@@ -24,7 +22,7 @@ public class StarTearing : Ability
     {
         if (Owner.Role is not Scp096Role scp096) return;
         if (ev.Attacker == null || ev.Attacker.ReferenceHub != scp096.Owner.ReferenceHub) return;
-        if (ev.DamageHandler.Type != DamageType.Scp096) return;
+        if (!ev.DamageHandler.Type.IsScp096()) return;
         if (UnityEngine.Random.Range(1, 101) > 50) return;
 
         ev.Player.Hit(ev.Attacker, ev.Player.MaxHealth);

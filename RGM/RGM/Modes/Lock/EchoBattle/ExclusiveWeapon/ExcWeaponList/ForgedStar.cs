@@ -160,7 +160,7 @@ public class ForgedStar : ExcWeapon
         _exploding = true;
         try
         {
-            target.Hurt(amount: amount, damageType: DamageType.Explosion, attacker: Owner);
+            target.Hurt(amount: amount, damageType: DamageType.ExplosionGrenade, attacker: Owner);
         }
         finally
         {

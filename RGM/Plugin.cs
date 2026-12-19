@@ -7,7 +7,6 @@ using RGM.Patches;
 using RGM.UserSettings;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Reflection;
 using static RGM.Events.MEREvents;
 using static RGM.Events.PlayerEvents;
@@ -29,8 +28,8 @@ namespace RGM
 
         public override string Name => "RGM";
         public override string Author => "GoldenPig1205";
-        public override Version Version { get; } = new(3, 25, 3);
-        public override Version RequiredExiledVersion { get; } = new(9, 15, 0, 0);
+        public override Version Version { get; } = new(4, 0, 0);
+        public override Version RequiredExiledVersion { get; } = new(10, 0, 0, 0);
 
         public override void OnEnabled()
         {
@@ -209,6 +208,9 @@ namespace RGM
 
         private static void OnFixedModeLeft(LeftEventArgs ev)
         {
+            if (ev.Player == null)
+                return;
+
             TranslatorPlayers.Remove(ev.Player);
             Chats.Remove(ev.Player);
             if (Texts.ContainsKey(ev.Player))
@@ -216,9 +218,16 @@ namespace RGM
                 Texts[ev.Player].Destroy();
                 Texts.Remove(ev.Player);
             }
-            OnGround.Remove(ev.Player.UserId);
+            if (!string.IsNullOrEmpty(ev.Player.UserId))
+                OnGround.Remove(ev.Player.UserId);
             EffectIntensities.Remove(ev.Player);
-            PlayersAudio.Remove(ev.Player);
+            if (PlayersAudio.TryGetValue(ev.Player, out var playerAudio))
+            {
+                if (playerAudio != null)
+                    playerAudio.Destroy();
+
+                PlayersAudio.Remove(ev.Player);
+            }
         }
     }
 }
