@@ -134,7 +134,7 @@ namespace RGM.API.Features
             if (!PlayersAudio.ContainsKey(player))
             {
                 AudioPlayer audioPlayer = AudioManager.CreateOrGet($"Player - {player.UserId}",
-                    new SpeakerSettings { IsSpatial = false, Volume = 1, MinDistance = 0, MaxDistance = 5000 },
+                    new SpeakerSettings { IsSpatial = false, Volume = 1, MinDistance = 0, MaxDistance = float.MaxValue },
                     ply => (ply == player && !MuteBGMPlayers.Contains(ply)) ||
                            (player.CurrentSpectatingPlayers.Contains(ply) && !MuteBGMPlayers.Contains(ply)));
 
