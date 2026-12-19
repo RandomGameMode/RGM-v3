@@ -1,9 +1,9 @@
 using System;
-using DiscordInteraction.IEnumerators;
-using DiscordInteraction.Variables;
 using Exiled.API.Features;
 using MEC;
 using RGM.Discord.API.Discord;
+using RGM.Discord.IEnumerators;
+using RGM.Discord.Variables;
 
 namespace RGM.Discord
 {

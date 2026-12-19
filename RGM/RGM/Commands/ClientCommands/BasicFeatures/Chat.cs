@@ -10,9 +10,9 @@ using RGM.API.DataBases;
 using UnityEngine;
 
 using static RGM.Variables.Variable;
-using DiscordInteraction.Discord;
 using Exiled.API.Features.Items;
 using MEC;
+using RGM.Discord.API.Discord;
 using RGM.Modes.SubClass;
 
 namespace RGM.Commands.ClientCommands

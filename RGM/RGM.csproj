@@ -926,9 +926,6 @@
     <Reference Include="CommandSystem.Core, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>$(EXILED_REFERENCES)\CommandSystem.Core.dll</HintPath>
     </Reference>
-    <Reference Include="DiscordInteraction">
-      <HintPath>$(EXILED_REFERENCES)\DiscordInteraction.dll</HintPath>
-    </Reference>
     <Reference Include="Exiled.API">
       <HintPath>$(EXILED_REFERENCES)\Exiled.API.dll</HintPath>
     </Reference>
@@ -1044,6 +1041,7 @@
     <Reference Include="YamlDotNet, Version=11.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
       <HintPath>$(EXILED_REFERENCES)\YamlDotNet.dll</HintPath>
     </Reference>
+    <ProjectReference Include="RGM.Discord\RGM.Discord.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="RGM\Commands\RemoteAdminCommands\AdminFeatures\PlayerManages\" />

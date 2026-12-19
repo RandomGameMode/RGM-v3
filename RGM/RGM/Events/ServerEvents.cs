@@ -1,5 +1,4 @@
-﻿using DiscordInteraction.Discord;
-using Exiled.API.Enums;
+﻿using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.Events.EventArgs.Server;
@@ -15,6 +14,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using RGM.Discord.API.Discord;
 using RGM.Patches;
 using UnityEngine;
 using Random = UnityEngine.Random;

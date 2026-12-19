@@ -1,5 +1,4 @@
 ﻿using AdminToys;
-using DiscordInteraction.Discord;
 using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
@@ -20,6 +19,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using RGM.Discord.API.Discord;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using static RGM.Variables.Variable;
