@@ -3,8 +3,8 @@ using System.Linq;
 using AdminToys;
 using Exiled.API.Features;
 using MEC;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using UnityEngine;
 
 namespace RGM.Modes.Abilities.Rare;

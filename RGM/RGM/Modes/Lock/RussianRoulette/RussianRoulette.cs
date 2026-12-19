@@ -80,8 +80,7 @@ namespace RGM.Modes
 
             for (var i = 10; i > 0; i--)
             {
-                MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(1,
-                    $"{i}초 뒤 <b><color=#F2F5A9>예선전</color></b>이 시작됩니다.");
+                BroadcastManager.AddMapBroadcast(1, $"{11 - i}초 뒤 <b><color=#F2F5A9>예선전</color></b>이 시작됩니다.");
 
                 yield return Timing.WaitForSeconds(1);
             }
@@ -125,8 +124,7 @@ namespace RGM.Modes
 
             for (var i = 10; i > 0; i--)
             {
-                MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(1,
-                    $"{i}초 뒤 <b><color=#F7D358>결승전</color></b>이 시작됩니다.");
+                BroadcastManager.AddMapBroadcast(1, $"{11 - i}초 뒤 <b><color=#F7D358>결승전</color></b>이 시작됩니다.");
 
                 yield return Timing.WaitForSeconds(1);
             }
@@ -210,7 +208,9 @@ namespace RGM.Modes
                     void SendAlert(string message)
                     {
                         if (roundName == "결승전")
-                            MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(1, message);
+                        {
+                            BroadcastManager.AddMapBroadcast(1, Message);
+                        }
                         else
                             foreach (var player in players)
                                 player.AddBroadcast(1, message);
@@ -249,8 +249,7 @@ namespace RGM.Modes
             {
                 Round.IsLocked = false;
 
-                MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(20,
-                    $"<size=25>🎉 축하합니다, <b><color=yellow>{_finals[0].DisplayNickname}</color></b>(이)가 <b><color=#{ModeType.RussianRoulette.GetModeData().Color}>러시안 룰렛</color></b>에서 우승하였습니다! 🎉</size>");
+                BroadcastManager.AddMapBroadcast(20, $"<size=25>🎉 축하합니다, <b><color=yellow>{Finals[0].DisplayNickname}</color></b>(이)가 <b><color=#{ModeType.RussianRoulette.GetModeData().Color}>러시안 룰렛</color></b>에서 우승하였습니다! 🎉</size>");
 
                 _finals[0].DisableEffect(EffectType.Ensnared);
                 Timing.RunCoroutine(Tools.SetWinner([_finals[0]], 5));

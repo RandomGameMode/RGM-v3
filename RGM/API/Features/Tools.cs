@@ -9,8 +9,8 @@ using Mirror;
 using NetworkManagerUtils.Dummies;
 using PlayerRoles;
 using PlayerRoles.PlayableScps;
-using ProjectMER.Features;
-using ProjectMER.Features.Serializable;
+using MER.Features;
+using MER.Features.Serializable;
 using RGM.API.Components;
 using RGM.API.DataBases;
 using RGM.API.Interfaces;
@@ -754,7 +754,7 @@ namespace RGM.API.Features
             onEnabledMethod?.Invoke(modeInstance, null);
 
             if (!Main.Instance.Config.IsDevMode && !Round.IsEnded && Server.PlayerCount >= 10)
-                Webhook.Send($"{m.GetModeData().Name}",
+                DiscordWebhookManager.Send($"{m.GetModeData().Name}",
                     ReadTextFile(Path.Combine(Paths.Configs, "RGM"), "Webhook3.txt"));
 
             return true;
@@ -819,7 +819,7 @@ namespace RGM.API.Features
             int RequiredCount = PlayerManager.List.Count / 2;
             bool IsSuccess = false;
 
-            Webhook.Send($"🗳️ **게임 진행 불가 투표**ㅣ{host.Nickname}에 의해 시작됨 ({reason})");
+            DiscordWebhookManager.Send($"🗳️ **게임 진행 불가 투표**ㅣ{host.Nickname}에 의해 시작됨 ({reason})");
 
             for (int i = 1; i < 21; i++)
             {
@@ -839,10 +839,10 @@ namespace RGM.API.Features
 
             if (IsSuccess)
             {
-                MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(5,
+                BroadcastManager.AddMapBroadcast(5,
                     $"게임 진행 불가 투표가 <b><color=#9AFE2E>가결</color></b>되었습니다. 곧 서버가 재시작됩니다.");
 
-                Webhook.Send(
+                DiscordWebhookManager.Send(
                     $"🗳️ **게임 진행 불가 투표**ㅣ✅ 가결됨 (투표자: {string.Join(", ", BugVotePlayers.Select(x => x.Nickname))})");
 
                 yield return Timing.WaitForSeconds(5);
@@ -851,10 +851,10 @@ namespace RGM.API.Features
             }
             else
             {
-                MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(5,
+                BroadcastManager.AddMapBroadcast(5,
                     $"게임 진행 불가 투표가 <b><color=#FE2E2E>부결</color></b>되었습니다.");
 
-                Webhook.Send(
+                DiscordWebhookManager.Send(
                     $"🗳️ **게임 진행 불가 투표**ㅣ❌ 부결됨 (투표자: {string.Join(", ", BugVotePlayers.Select(x => x.Nickname))})");
             }
 
@@ -867,7 +867,7 @@ namespace RGM.API.Features
             int RequiredCount = PlayerManager.List.Count / 2;
             bool IsSuccess = false;
 
-            Webhook.Send($"🔐 **의문의 제안**ㅣ{host.Nickname}에 의해 시작됨 ({reason})");
+            DiscordWebhookManager.Send($"🔐 **의문의 제안**ㅣ{host.Nickname}에 의해 시작됨 ({reason})");
 
             for (int i = 1; i < 31; i++)
             {
@@ -887,15 +887,15 @@ namespace RGM.API.Features
 
             if (IsSuccess)
             {
-                MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(5, $"의문의 제안이 <b><color=#9AFE2E>가결</color></b>되었습니다.");
+                BroadcastManager.AddMapBroadcast(5, $"의문의 제안이 <b><color=#9AFE2E>가결</color></b>되었습니다.");
 
-                Webhook.Send($"🔐 **의문의 제안**ㅣ✅ 가결됨 (투표자: {string.Join(", ", SuggestPlayers.Select(x => x.Nickname))})");
+                DiscordWebhookManager.Send($"🔐 **의문의 제안**ㅣ✅ 가결됨 (투표자: {string.Join(", ", SuggestPlayers.Select(x => x.Nickname))})");
             }
             else
             {
-                MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(5, $"의문의 제안이 <b><color=#FE2E2E>부결</color></b>되었습니다.");
+                BroadcastManager.AddMapBroadcast(5, $"의문의 제안이 <b><color=#FE2E2E>부결</color></b>되었습니다.");
 
-                Webhook.Send($"🔐 **의문의 제안**ㅣ❌ 부결됨 (투표자: {string.Join(", ", SuggestPlayers.Select(x => x.Nickname))})");
+                DiscordWebhookManager.Send($"🔐 **의문의 제안**ㅣ❌ 부결됨 (투표자: {string.Join(", ", SuggestPlayers.Select(x => x.Nickname))})");
             }
 
             IsSuggestProcessing = false;

@@ -3,7 +3,7 @@ using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.API.Features.Toys;
 using MEC;
-using ProjectMER.Events.Arguments;
+using MER.Events.Arguments;
 using RGM.API.Features;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,7 +1,6 @@
 ﻿using CommandSystem;
 using Exiled.API.Features;
 using HintServiceMeow.Core.Enum;
-using HintServiceMeow.Core.Extension;
 using MEC;
 using RGM.API.Features;
 using System;
@@ -33,7 +32,7 @@ public class ShowHint : ICommand
 
         Timing.CallDelayed(5, () =>
         {
-            player.RemoveHint(hint);
+            player.RemoveCustomHint(hint);
         });
 
         response = "힌트를 표시했습니다.";

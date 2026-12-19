@@ -11,8 +11,8 @@ using PlayerRoles.FirstPersonControl;
 using PlayerRoles.FirstPersonControl.Thirdperson;
 using PlayerRoles.FirstPersonControl.Thirdperson.Subcontrollers.OverlayAnims;
 using PlayerStatsSystem;
-using ProjectMER.Features;
-using ProjectMER.Features.Objects;
+using MER.Features;
+using MER.Features.Objects;
 using RGM.API.Interfaces;
 using RGM.Modes.SubClass;
 using SecretLabNAudio.Core;
@@ -957,17 +957,37 @@ namespace RGM.API.Features
             string tag = "")
         {
             message = message.Replace("<color=#855439>*</color>", "");
-            MultiBroadcast.API.BroadcastExtensions.AddBroadcast(player, duration, message, priority, tag);
+            BroadcastManager.AddPlayerBroadcast(player, duration, message, priority, tag);
         }
 
         public static void EditBroadcast(this Player player, string text, string tag)
         {
-            MultiBroadcast.API.BroadcastExtensions.EditBroadcast(player, text, tag);
+            BroadcastManager.EditPlayerBroadcast(player, text, tag);
         }
 
-        public static void AddCustomHint(this Player player, HintServiceMeow.Core.Models.Hints.Hint hint)
+        private static readonly string HintGroupName = typeof(PlayerManager).Assembly.FullName;
+
+        public static HintServiceMeow.Core.Utilities.PlayerDisplay GetPlayerDisplay(this Player player)
         {
-            HintServiceMeow.Core.Extension.ExiledPlayerExtension.AddHint(player, hint);
+            return player?.ReferenceHub != null
+                ? HintServiceMeow.Core.Utilities.PlayerDisplay.Get(player.ReferenceHub)
+                : null;
+        }
+
+        public static void AddCustomHint(this Player player, HintServiceMeow.Core.Models.Hints.AbstractHint hint)
+        {
+            if (player?.ReferenceHub == null || hint == null)
+                return;
+
+            HintServiceMeow.Core.Utilities.PlayerDisplay.Get(player.ReferenceHub).AddHint(hint, HintGroupName);
+        }
+
+        public static void RemoveCustomHint(this Player player, HintServiceMeow.Core.Models.Hints.AbstractHint hint)
+        {
+            if (player?.ReferenceHub == null || hint == null)
+                return;
+
+            HintServiceMeow.Core.Utilities.PlayerDisplay.Get(player.ReferenceHub).RemoveHint(hint, HintGroupName);
         }
 
         public static void ExplodeGrenade(this Player player, Vector3? pos = null, float fuseTime = 0,

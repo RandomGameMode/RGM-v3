@@ -220,7 +220,7 @@ namespace RGM.Modes
         {
             while (_phase < 11)
             {
-                MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(1,
+                BroadcastManager.AddMapBroadcast(1,
                     $"<b><color=#FFF700>P</color><color=#FFC516>h</color><color=#FF942C>a</color><color=#FF6242>s</color><color=#FF3158>e</color></b> {_phase}");
 
                 yield return Timing.WaitForSeconds(1f);

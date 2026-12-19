@@ -5,7 +5,7 @@ using Exiled.API.Features;
 using Exiled.Events.EventArgs.Player;
 using MEC;
 using PlayerRoles;
-using ProjectMER.Features;
+using MER.Features;
 using RGM.API.Features;
 using System.Collections.Generic;
 using System.Linq;

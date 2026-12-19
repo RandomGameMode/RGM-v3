@@ -1,7 +1,6 @@
 ﻿using Exiled.API.Features;
 using Exiled.API.Features.Roles;
 using HintServiceMeow.Core.Enum;
-using HintServiceMeow.Core.Extension;
 using MEC;
 using RGM.API.Features;
 using System;
@@ -120,7 +119,7 @@ namespace RGM.Modes
 
                     yield return Timing.WaitForOneFrame;
 
-                    Owner.RemoveHint(hint);
+                    Owner.RemoveCustomHint(hint);
                 }
                 else if (Owner.Role is SpectatorRole spectator && spectator.SpectatedPlayer != null)
                 {
@@ -151,7 +150,7 @@ namespace RGM.Modes
 
                     yield return Timing.WaitForOneFrame;
 
-                    Owner.RemoveHint(hint);
+                    Owner.RemoveCustomHint(hint);
                 }
                 else
                 {

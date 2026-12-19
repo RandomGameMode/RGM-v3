@@ -11,7 +11,7 @@ using MEC;
 using PlayerRoles;
 using PlayerRoles.FirstPersonControl;
 using PlayerRoles.PlayableScps.Scp1507;
-using ProjectMER.Features;
+using MER.Features;
 using RGM.API.Features;
 using RGM.API.Interfaces;
 using System;

@@ -8,7 +8,7 @@ using MapGeneration.Holidays;
 using MEC;
 using PlayerRoles;
 using PlayerStatsSystem;
-using ProjectMER.Features;
+using MER.Features;
 using RGM.API.DataBases;
 using RGM.API.Features;
 using RGM.API.Interfaces;
@@ -534,7 +534,7 @@ namespace RGM.Events
 
                 yield return Timing.WaitForSeconds(1f);
 
-                Webhook.Send($"**⚖️ 재접속 대기**ㅣ`{nickname}`({role}, {userId})");
+                DiscordWebhookManager.Send($"**⚖️ 재접속 대기**ㅣ`{nickname}`({role}, {userId})");
 
                 for (int i = 1; i < 181; i++)
                 {
@@ -564,7 +564,7 @@ namespace RGM.Events
                         PlayerManager.List.Where(x => x.IsDead).ToList().ForEach(x =>
                             x.AddBroadcast(10,
                                 $"<size=20>❤️ SCP 재접속 -> <b><i>{player.DisplayNickname}</i></b>(<color={player.Role.Color.ToHex()}>{Trans.Role[player.Role.Type]}</color>)</size>"));
-                        Webhook.Send($"**✅ 재접속 완료**ㅣ`{nickname}`({role}, {userId})");
+                        DiscordWebhookManager.Send($"**✅ 재접속 완료**ㅣ`{nickname}`({role}, {userId})");
                         yield break;
                     }
 
@@ -1041,7 +1041,7 @@ namespace RGM.Events
                 target.Health = hp;
             }
 
-            MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(10,
+            BroadcastManager.AddMapBroadcast(10,
                 $"<size=20>{ev.Target.Nickname}(이)가 서버에서 <color=red>추방</color>되었습니다. (사유: {ev.Reason})</size>");
         }
 
@@ -1053,7 +1053,7 @@ namespace RGM.Events
                 return;
             }
 
-            MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(10,
+            BroadcastManager.AddMapBroadcast(10,
                 $"<size=20>{ev.Target.Nickname}(이)가 서버에서 <color=red>차단</color>되었습니다. (사유: {ev.Reason})</size>");
         }
 

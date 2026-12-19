@@ -5,7 +5,7 @@ using MEC;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
-using ProjectMER.Features;
+using MER.Features;
 
 namespace RGM.Modes.Abilities.Unique.Scp079.Mythic;
 

@@ -3,7 +3,7 @@ using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.Events.EventArgs.Player;
 using MEC;
-using ProjectMER.Features.Serializable;
+using MER.Features.Serializable;
 using RGM.API.Features;
 using UnityEngine;
 

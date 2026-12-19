@@ -182,7 +182,7 @@ namespace RGM.Modes
 
             for (var i = 540; i > 0; i--)
             {
-                MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(1, $"<b><size=25>{i}초 뒤 인류가 승리합니다.</size></b>");
+                BroadcastManager.AddMapBroadcast(1, $"<b><size=25>{i}초 뒤 인류가 승리합니다.</size></b>");
 
                 yield return Timing.WaitForSeconds(1);
             }
@@ -217,7 +217,7 @@ namespace RGM.Modes
                     Timing.RunCoroutine(
                         Tools.SetWinner([.. PlayerManager.List.Where(x => x.Role.Type == RoleTypeId.Scp0492)], 1));
 
-                    MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(20,
+                    BroadcastManager.AddMapBroadcast(20,
                         "<size=30><b>숙주의 승리입니다. <color=red>남겨진 인류는 안타까운 결말을 맞이할 것입니다.</color></b></size>");
 
                     yield break;

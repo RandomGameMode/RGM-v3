@@ -6,8 +6,8 @@ using System.Linq;
 using System;
 using UnityEngine;
 using Exiled.API.Enums;
-using ProjectMER.Features.Objects;
-using ProjectMER.Features;
+using MER.Features.Objects;
+using MER.Features;
 using Mirror;
 using AdminToys;
 

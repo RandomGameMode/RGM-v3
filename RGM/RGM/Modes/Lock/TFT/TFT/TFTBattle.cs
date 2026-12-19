@@ -6,7 +6,6 @@ using RGM.Modes.Lock.TFT;
 using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
-using HintServiceMeow.Core.Extension;
 using MEC;
 using PlayerRoles;
 using RGM.API.Features;
@@ -34,7 +33,7 @@ public static class TFTBattle
         if (PlayerHints.TryGetValue(player, out var hints))
             foreach (var hint in hints.Where(x => x.Id == "증강").ToList())
             {
-                player.RemoveHint(hint);
+                player.RemoveCustomHint(hint);
                 hints.Remove(hint);
             }
 

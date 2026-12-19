@@ -135,7 +135,7 @@ namespace RGM.Commands.ClientCommands
                     }
                 }
 
-                Webhook.Send($"**{chatType}**ㅣ`<b><i>{player.DisplayNickname}</i></b>`[{player.IPAddress}, {player.UserId}]({( Trans.Role[player.Role.Type])}) - {string.Join(" ", arguments)}");
+                DiscordWebhookManager.Send($"**{chatType}**ㅣ`<b><i>{player.DisplayNickname}</i></b>`[{player.IPAddress}, {player.UserId}]({( Trans.Role[player.Role.Type])}) - {string.Join(" ", arguments)}");
 
                 return $"'{text2}'";
             }

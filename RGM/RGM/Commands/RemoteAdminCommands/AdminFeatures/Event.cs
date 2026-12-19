@@ -80,7 +80,7 @@ namespace RGM.Commands.RemoteAdminCommands
                 float midDelay = 0.15f;
                 float slowDelay = 0.35f;
 
-                MultiBroadcast.API.MultiBroadcast.AddMapBroadcast(20, "test", tag: "룰렛");
+                BroadcastManager.AddMapBroadcast(20, "test", tag: "룰렛");
 
                 // 빠른 회전
                 for (int i = 0; i < fastSpins; i++)
@@ -118,7 +118,7 @@ namespace RGM.Commands.RemoteAdminCommands
                     yield return Timing.WaitForSeconds(slowDelay + (i * 0.1f));
                 }
 
-                MultiBroadcast.API.MultiBroadcast.EditBroadcast($"{args}\n<size=25><b><color=#00FF00>룰렛 결과: {result}</color></b></size>", tag: "룰렛");
+                BroadcastManager.EditBroadcast($"{args}\n<size=25><b><color=#00FF00>룰렛 결과: {result}</color></b></size>", tag: "룰렛");
             }
 
             Timing.RunCoroutine(roulette());

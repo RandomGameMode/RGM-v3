@@ -5,7 +5,7 @@ using Exiled.Events.EventArgs.Server;
 using MapGeneration.Holidays;
 using MEC;
 using PlayerRoles;
-using ProjectMER.Features;
+using MER.Features;
 using RGM.API.Components;
 using RGM.API.Features;
 using RGM.Modes.Sets.AddScp.Scps;
@@ -48,7 +48,7 @@ namespace RGM.Events
                     FileInfo secondOldest = files[1];
                     string content = File.ReadAllText(secondOldest.FullName);
 
-                    Webhook.Send($"LocalAdminLogs : {Server.Port}",
+                    DiscordWebhookManager.Send($"LocalAdminLogs : {Server.Port}",
                         Tools.ReadTextFile(Path.Combine(Paths.Configs, "RGM"), "Webhook2.txt"),
                         $"{secondOldest.FullName}");
                 }
@@ -207,7 +207,7 @@ namespace RGM.Events
 
             Timing.RunCoroutine(Detonation());
 
-            Webhook.Send($"시작된 모드 : {CurrentMode.GetModeData().Name}");
+            DiscordWebhookManager.Send($"시작된 모드 : {CurrentMode.GetModeData().Name}");
             Log.Info($"시작된 모드 : {CurrentMode.GetModeData().Name}");
 
             if (CurrentMode == ModeType.Develop) yield break;
@@ -332,7 +332,7 @@ namespace RGM.Events
                     }
                 }
 
-                Webhook.Send($"# {Server.IpAddress}:{Server.Port}",
+                DiscordWebhookManager.Send($"# {Server.IpAddress}:{Server.Port}",
                     Tools.ReadTextFile(Path.Combine(Paths.Configs, "RGM"), "Webhook4.txt"), path);
             }
             catch (Exception e)
