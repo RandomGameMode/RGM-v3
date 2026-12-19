@@ -19,7 +19,7 @@ using Player = Exiled.API.Features.Player;
 
 namespace RGM.Modes
 {
-    [Mode(ModeCategory.Public, ModeInfo.Set, ModeType.PirateRoulette)]
+    [Mode(ModeCategory.Private, ModeInfo.Set, ModeType.PirateRoulette)]
     public class PirateRoulette : Mode
     {
         public override string Name => "해적 룰렛";

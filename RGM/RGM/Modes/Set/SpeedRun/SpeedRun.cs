@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.EventArgs.Warhead;
@@ -116,6 +117,7 @@ namespace RGM.Modes
             {
                 foreach (var item in _itemsList)
                     player.AddItem(item);
+                player.AddEffect(EffectType.MovementBoost, 30);
             });
         }
 

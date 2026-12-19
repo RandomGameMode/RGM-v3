@@ -30,7 +30,7 @@ using Warhead = Exiled.API.Features.Warhead;
 
 namespace RGM.Modes
 {
-    [Mode(ModeCategory.Public, ModeInfo.Set, ModeType.Juggernaut)]
+    [Mode(ModeCategory.Private, ModeInfo.Set, ModeType.Juggernaut)]
     internal class Juggernaut : Mode
     {
         public override string Name => "저거너트";
