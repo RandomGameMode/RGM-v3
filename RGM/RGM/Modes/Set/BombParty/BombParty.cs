@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace RGM.Modes
 {
-    [Mode(ModeCategory.Public, ModeInfo.Set, ModeType.BombParty)]
+    [Mode(ModeCategory.Private, ModeInfo.Set, ModeType.BombParty)]
     internal class BombParty : Mode
     {
         public override string Name => "폭탄 파티";

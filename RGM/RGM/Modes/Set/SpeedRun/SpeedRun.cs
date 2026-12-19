@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.EventArgs.Warhead;
@@ -110,12 +111,13 @@ namespace RGM.Modes
                 return;
 
             if (player.Role.Type != RoleTypeId.ClassD)
-                player.Role.Set(RoleTypeId.ClassD, RoleSpawnFlags.All);
+                player.Role.Set(RoleTypeId.ClassD, RoleSpawnFlags.UseSpawnpoint | RoleSpawnFlags.AssignInventory);
 
             Timing.CallDelayed(0.1f, () =>
             {
                 foreach (var item in _itemsList)
                     player.AddItem(item);
+                player.AddEffect(EffectType.MovementBoost, 30);
             });
         }
 
