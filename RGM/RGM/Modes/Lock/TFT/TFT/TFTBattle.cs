@@ -43,6 +43,8 @@ public static class TFTBattle
             {
                 if (clip.Clip.Contains("증강"))
                     clip.IsPaused = true;
+            }
+        }
 
         player.DisableEffect(EffectType.Blindness);
         player.DisableEffect(EffectType.SoundtrackMute);
@@ -111,7 +113,7 @@ public static class TFTBattle
             try
             {
                 foreach (var hint in pair.Value.ToList())
-                    pair.Key.RemoveHint(hint);
+                    pair.Key.RemoveCustomHint(hint);
 
                 pair.Value.Clear();
             }
@@ -387,7 +389,7 @@ public static class TFTBattle
         IsSelecting[player] = false;
         Timing.KillCoroutines(hintDisplay);
         RemoveHints();
-        player.DisableEffect(EffectType.Blinded);
+        player.DisableEffect(EffectType.Blindness);
         player.DisableEffect(EffectType.SoundtrackMute);
         PlayAudio(player, "증강 선택창 닫힘", 3);
 
@@ -457,22 +459,14 @@ public static class TFTBattle
             if (!PlayerHints.TryGetValue(player, out var playerHints))
                 return;
 
-            foreach (var hint in playerHints.Where(x => x.Id == "증강").ToList()) player.RemoveHint(hint);
+            foreach (var hint in playerHints.Where(x => x.Id == "증강").ToList()) player.RemoveCustomHint(hint);
         }
 
-        IsSelecting[player] = false;
-        Timing.KillCoroutines(_hintDisplay);
-        removeHints();
-        player.DisableEffect(EffectType.Blindness);
-        player.DisableEffect(EffectType.SoundtrackMute);
-        PlayAudio(player, "증강 선택창 닫힘", 3);
-
-        if (!Selections.ContainsKey(player))
-            yield break;
-
-        var random = Random.Range(0, getAbilities().Count);
-
-        player.AddTFTAbility(getAbilities().ElementAt(random));
+        void TftAbilityAdd(TFTAbilityType tftAbility)
+        {
+            var data = tftAbility.GetData();
+            if (data == null)
+                return;
 
             upgrades.Add(new Upgrade
             {

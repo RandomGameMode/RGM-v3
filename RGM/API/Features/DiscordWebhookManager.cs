@@ -7,9 +7,26 @@ namespace RGM.API.Features
 {
     public static class DiscordWebhookManager
     {
-        private const string AssemblyName = "DiscordInteraction";
-        private const string PluginTypeName = "DiscordInteraction.DiscordInteraction";
-        private const string WebhookTypeName = "DiscordInteraction.Discord.Webhook";
+        private sealed class WebhookTarget
+        {
+            public WebhookTarget(string assemblyName, string pluginTypeName, string webhookTypeName)
+            {
+                AssemblyName = assemblyName;
+                PluginTypeName = pluginTypeName;
+                WebhookTypeName = webhookTypeName;
+            }
+
+            public string AssemblyName { get; }
+            public string PluginTypeName { get; }
+            public string WebhookTypeName { get; }
+        }
+
+        private static readonly WebhookTarget[] Targets =
+        {
+            new("RGM.Discord", "RGM.Discord.Plugin", "RGM.Discord.API.Discord.Webhook"),
+            new("DiscordInteraction", "DiscordInteraction.DiscordInteraction", "DiscordInteraction.Discord.Webhook"),
+        };
+
         private const string SendMethodName = "Send";
 
         private static readonly object SyncRoot = new();
@@ -37,7 +54,7 @@ namespace RGM.API.Features
             }
             catch (Exception e)
             {
-                Log.Error($"[RGM] DiscordInteraction webhook send failed: {e}");
+                Log.Error($"[RGM] Discord webhook send failed: {e}");
                 return false;
             }
         }
@@ -54,7 +71,7 @@ namespace RGM.API.Features
                 return;
             }
 
-            if (!string.Equals(loadedName, AssemblyName, StringComparison.OrdinalIgnoreCase))
+            if (!Targets.Any(t => string.Equals(loadedName, t.AssemblyName, StringComparison.OrdinalIgnoreCase)))
                 return;
 
             lock (SyncRoot)
@@ -100,7 +117,7 @@ namespace RGM.API.Features
                 }
                 catch (Exception e)
                 {
-                    Log.Error($"[RGM] Failed to check DiscordInteraction plugin state: {e}");
+                    Log.Error($"[RGM] Failed to check Discord plugin state: {e}");
                     send = null;
                     return false;
                 }
@@ -112,12 +129,15 @@ namespace RGM.API.Features
 
         private static void ResolveLocked()
         {
-            Assembly assembly = AppDomain.CurrentDomain.GetAssemblies()
-                .FirstOrDefault(a =>
+            Assembly[] loadedAssemblies = AppDomain.CurrentDomain.GetAssemblies();
+
+            foreach (WebhookTarget target in Targets)
+            {
+                Assembly assembly = loadedAssemblies.FirstOrDefault(a =>
                 {
                     try
                     {
-                        return string.Equals(a.GetName().Name, AssemblyName, StringComparison.OrdinalIgnoreCase);
+                        return string.Equals(a.GetName().Name, target.AssemblyName, StringComparison.OrdinalIgnoreCase);
                     }
                     catch
                     {
@@ -125,45 +145,45 @@ namespace RGM.API.Features
                     }
                 });
 
-            if (assembly == null)
-            {
-                if (!_loggedUnavailable)
+                if (assembly == null)
+                    continue;
+
+                try
                 {
-                    _loggedUnavailable = true;
-                    Log.Debug("[RGM] DiscordInteraction.dll is not loaded. Discord webhook calls will be skipped.");
-                }
+                    Type webhookType = assembly.GetType(target.WebhookTypeName, throwOnError: false);
+                    MethodInfo sendMethod = webhookType?.GetMethod(
+                        SendMethodName,
+                        BindingFlags.Public | BindingFlags.Static,
+                        binder: null,
+                        types: [typeof(string), typeof(string), typeof(string)],
+                        modifiers: null);
 
-                return;
-            }
+                    if (sendMethod == null)
+                    {
+                        Log.Warn($"[RGM] Failed to locate {target.WebhookTypeName}.{SendMethodName}(string, string, string) in {assembly.FullName}.");
+                        continue;
+                    }
 
-            try
-            {
-                Type webhookType = assembly.GetType(WebhookTypeName, throwOnError: false);
-                MethodInfo sendMethod = webhookType?.GetMethod(
-                    SendMethodName,
-                    BindingFlags.Public | BindingFlags.Static,
-                    binder: null,
-                    types: [typeof(string), typeof(string), typeof(string)],
-                    modifiers: null);
+                    _sendDelegate = (Action<string, string, string>)Delegate.CreateDelegate(
+                        typeof(Action<string, string, string>),
+                        sendMethod);
 
-                if (sendMethod == null)
-                {
-                    Log.Warn($"[RGM] Failed to locate {WebhookTypeName}.{SendMethodName}(string, string, string) in {assembly.FullName}.");
+                    Type pluginType = assembly.GetType(target.PluginTypeName, throwOnError: false);
+                    _pluginInstanceField = pluginType?.GetField("Instance", BindingFlags.Public | BindingFlags.Static);
                     return;
                 }
-
-                _sendDelegate = (Action<string, string, string>)Delegate.CreateDelegate(
-                    typeof(Action<string, string, string>),
-                    sendMethod);
-
-                Type pluginType = assembly.GetType(PluginTypeName, throwOnError: false);
-                _pluginInstanceField = pluginType?.GetField("Instance", BindingFlags.Public | BindingFlags.Static);
+                catch (Exception e)
+                {
+                    Log.Error($"[RGM] Failed to bind {target.AssemblyName} webhook: {e}");
+                    _sendDelegate = null;
+                    _pluginInstanceField = null;
+                }
             }
-            catch (Exception e)
+
+            if (!_loggedUnavailable)
             {
-                Log.Error($"[RGM] Failed to bind DiscordInteraction webhook: {e}");
-                _sendDelegate = null;
-                _pluginInstanceField = null;
+                _loggedUnavailable = true;
+                Log.Debug("[RGM] RGM.Discord.dll / DiscordInteraction.dll is not loaded. Discord webhook calls will be skipped.");
             }
         }
     }

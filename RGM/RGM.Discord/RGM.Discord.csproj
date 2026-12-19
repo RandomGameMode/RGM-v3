@@ -34,13 +34,13 @@
     </PropertyGroup>
     <ItemGroup>
         <Reference Include="Assembly-CSharp-firstpass">
-          <HintPath>..\..\..\EXILED_REFERENCES\Assembly-CSharp-firstpass.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES_NEW)\Assembly-CSharp-firstpass.dll</HintPath>
         </Reference>
         <Reference Include="CommandSystem.Core, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
           <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\CommandSystem.Core.dll</HintPath>
         </Reference>
         <Reference Include="DiscordInteraction">
-          <HintPath>..\..\..\EXILED_REFERENCES\DiscordInteraction.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES_NEW)\DiscordInteraction.dll</HintPath>
         </Reference>
         <Reference Include="Exiled.API, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
           <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\Exiled.API.dll</HintPath>
@@ -64,49 +64,51 @@
           <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\Exiled.Permissions.dll</HintPath>
         </Reference>
         <Reference Include="HintServiceMeow">
-          <HintPath>..\..\..\EXILED_REFERENCES\HintServiceMeow-Exiled.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES_NEW)\HintServiceMeow.dll</HintPath>
         </Reference>
         <Reference Include="LabApi, Version=2.0.0.0, Culture=neutral, processorArchitecture=Amd64">
           <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\LabApi.dll</HintPath>
         </Reference>
         <Reference Include="Mirror">
-          <HintPath>..\..\..\EXILED_REFERENCES\Mirror.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES_NEW)\Mirror.dll</HintPath>
         </Reference>
         <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
           <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
         </Reference>
-        <Reference Include="Northwood.SCPSL, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-          <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\Northwood.SCPSL-Publicized.dll</HintPath>
-        </Reference>
         <Reference Include="NorthwoodLib, Version=1.5.0.0, Culture=neutral, processorArchitecture=MSIL">
           <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\NorthwoodLib.dll</HintPath>
         </Reference>
-        <Reference Include="Mirror, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
+        <!-- <Reference Include="Mirror, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
             <HintPath>C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed\Mirror.dll</HintPath>
-        </Reference>
+        </Reference> -->
         <!--BUG: 컴파일 오류 발생 시 변경해야할 수 있습니다.-->
-        <Reference Include="Northwood.SCPSL, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
-            <HintPath>C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed\Northwood.SCPSL.dll</HintPath>
+        <Reference Include="Northwood.SCPSL">
+            <HintPath>$(EXILED_REFERENCES_NEW)\Northwood.SCPSL-Publicized.dll</HintPath>
         </Reference>
-        <Reference Include="DigitalDust, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
-            <HintPath>C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed\DigitalDust.dll</HintPath>
+        <Reference Include="DigitalDust">
+            <HintPath>$(EXILED_REFERENCES_NEW)\DigitalDust.dll</HintPath>
         </Reference>
-        <Reference Include="mscorlib, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
-            <HintPath>C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed\mscorlib.dll</HintPath>
+        <Reference Include="mscorlib">
+            <HintPath>$(EXILED_REFERENCES_NEW)\mscorlib.dll</HintPath>
         </Reference>
-        <Reference Include="System.Net.Http, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
-            <HintPath>C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed\System.Net.Http.dll</HintPath>
+        <Reference Include="System.Net.Http">
+            <HintPath>$(EXILED_REFERENCES_NEW)\System.Net.Http.dll</HintPath>
         </Reference>
         <!--/컴파일 시 변경해야할 수 있습니다.-->
         <ProjectReference Include="..\RGM.csproj">
           <Project>{de4a6cc5-c16a-4e1d-9512-9cb02625b72b}</Project>
           <Name>RGM</Name>
         </ProjectReference>
-        <ProjectReference Include="RGM" />
         <Reference Include="System"/>
         <Reference Include="System.Core"/>
         <Reference Include="System.Data"/>
         <Reference Include="System.Xml"/>
+        <Reference Include="UnityEngine">
+            <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.dll</HintPath>
+        </Reference>
+        <Reference Include="UnityEngine.CoreModule">
+            <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.CoreModule.dll</HintPath>
+        </Reference>
         <Reference Include="YamlDotNet, Version=11.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
           <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\YamlDotNet.dll</HintPath>
         </Reference>

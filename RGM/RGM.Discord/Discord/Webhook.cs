@@ -14,6 +14,7 @@ using Exiled.Events.Features;
 using MEC;
 using Mirror;
 using Newtonsoft.Json;
+using StringContent = System.Net.Http.StringContent;
 
 namespace RGM.Discord.API.Discord
 {

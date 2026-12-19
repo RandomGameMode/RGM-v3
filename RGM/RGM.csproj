@@ -1077,7 +1077,6 @@
     <Reference Include="YamlDotNet, Version=11.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
       <HintPath>$(EXILED_REFERENCES_NEW)\YamlDotNet.dll</HintPath>
     </Reference>
-    <ProjectReference Include="RGM.Discord\RGM.Discord.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="RGM\Commands\RemoteAdminCommands\AdminFeatures\PlayerManages\" />

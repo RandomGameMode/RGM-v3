@@ -23,7 +23,6 @@ using Exiled.API.Features.Doors;
 using Mirror;
 using NetworkManagerUtils.Dummies;
 using PlayerRoles.FirstPersonControl.Thirdperson.Subcontrollers;
-using RGM.Discord.API.Discord;
 using RGM.Modes.Abilities.Normal;
 using UnityEngine;
 using UserSettings.ServerSpecific;

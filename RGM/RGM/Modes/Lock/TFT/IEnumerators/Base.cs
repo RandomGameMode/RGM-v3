@@ -59,7 +59,7 @@ public static class Enumerator
 
                 yield return Timing.WaitForOneFrame;
 
-                Owner.RemoveHint(hint);
+                Owner.RemoveCustomHint(hint);
             }
             else if (Owner.Role is SpectatorRole spectator && spectator.SpectatedPlayer != null)
             {
@@ -93,7 +93,7 @@ public static class Enumerator
 
                 yield return Timing.WaitForOneFrame;
 
-                Owner.RemoveHint(hint);
+                Owner.RemoveCustomHint(hint);
             }
             else
             {
