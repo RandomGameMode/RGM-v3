@@ -30,5 +30,10 @@ namespace RGM.Discord
             new Command().OnEnabled();
             Timing.RunCoroutine(ServerManagers.SendHeartbeat());
         }
+        public override void OnDisabled()
+        {
+            base.OnDisabled();
+            DiscordInteraction.DiscordInteraction.Instance = null;
+        }
     }
 }
