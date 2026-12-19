@@ -603,8 +603,18 @@
     <Compile Include="RGM\Modes\Lock\TFT\Commands\RemoteadminCommands\adminfeatures\StartSelect.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\EventArgs\PlayerEvents.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\IEnumerators\Base.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\All\Fortunate.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\All\Mutation2.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Human\Breach.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Human\DefenseBreak.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Human\Miniaturization2.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\FallenSword.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\Miniaturization3.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Special\Scp049\CodeBlue.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Special\Scp096\StarTearing.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Special\Scp106\ReturnTFT.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Special\Scp173\LightningFastTFT.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Safe\All\Mutation1.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTInputSetting.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTSetting.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTBattle.cs" />
@@ -641,7 +651,6 @@
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp096\Enraging.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp096\OutSider.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp096\Seer.cs" />
-    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp096\StarTearing.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp106\Capture.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp106\Swamp.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Euclid\Special\Scp173\Blink.cs" />
@@ -659,14 +668,13 @@
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\All\AddQuick3.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\All\AddSpeed3.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\All\Diver.cs" />
-    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\All\Fortunate.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\All\Ghost.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\Adventure.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\Armory2.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\CandyAddict.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\DevilContract.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\Gambler.cs" />
-    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\Pandora.cs" />
+    <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\InfiniteAmmo.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Human\BullsEyeTFT.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Scp\TestSubject.cs" />
     <Compile Include="RGM\Modes\Lock\TFT\TFT\TFTAbilities\Keter\Special\Scp049\BestDoctor.cs" />
@@ -851,7 +859,14 @@
     <Compile Include="RGM\Modes\Set\Tomb\Tomb.cs" />
     <Compile Include="RGM\Modes\Plus\TrickorTreat\TrickorTreat.cs" />
     <Compile Include="RGM\Modes\Plus\Unlimited\Unlimited.cs" />
+    <Compile Include="RGM\Modes\Set\TTT\Roles\Innocents\Detective.cs" />
+    <Compile Include="RGM\Modes\Set\TTT\Roles\Innocents\Innocent.cs" />
+    <Compile Include="RGM\Modes\Set\TTT\Roles\Innocents\Soulmate.cs" />
+    <Compile Include="RGM\Modes\Set\TTT\Roles\Neutral\Jester.cs" />
+    <Compile Include="RGM\Modes\Set\TTT\Roles\Neutral\O5.cs" />
+    <Compile Include="RGM\Modes\Set\TTT\Roles\Traitor\Traitor.cs" />
     <Compile Include="RGM\Modes\Set\TTT\TTT.cs" />
+    <Compile Include="RGM\Modes\Set\TTT\TTTrole.cs" />
     <Compile Include="RGM\Modes\Set\WhereamI\WhereamI.cs" />
     <Compile Include="RGM\Modes\Set\WhoamI1\WhoamI1.cs" />
     <Compile Include="Plugin.cs" />
@@ -1062,10 +1077,10 @@
     <Reference Include="YamlDotNet, Version=11.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
       <HintPath>$(EXILED_REFERENCES_NEW)\YamlDotNet.dll</HintPath>
     </Reference>
+    <ProjectReference Include="RGM.Discord\RGM.Discord.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="RGM\Commands\RemoteAdminCommands\AdminFeatures\PlayerManages\" />
-    <Folder Include="RGM\Modes\Set\TTT\Roles\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

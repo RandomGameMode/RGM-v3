@@ -6,6 +6,7 @@ using Exiled.API.Features.Core.UserSettings;
 using Exiled.API.Features.Doors;
 using Exiled.API.Features.Toys;
 using InventorySystem.Items.Usables.Scp330;
+using MEC;
 
 using PlayerRoles;
 using RGM.API.DataBases;
@@ -33,7 +34,6 @@ namespace RGM.Variables
         public static readonly byte StartupRandom = Convert.ToByte(Random.Range(1, 31));
         public static string WinMessage = "";
         public static bool FreezeGameStart = false;
-        public static bool ShootingTargetSignal = false;
         public static bool IsBugVoteProcessing = false;
         public static bool IsUsersFileLoaded = false;
         public static bool IsWinnerSelected = false;
@@ -42,9 +42,12 @@ namespace RGM.Variables
         public static bool IsSuggestProcessing = false;
         public static bool IsWaveEnabled = true;
         public static bool IsNonePlayerAllowed = true;
+        private static readonly HashSet<string> PortableRadioPlayingUsers = [];
         
         public static TimeSpan BanTime =>
             TimeSpan.TryParse(Main.Instance?.Config?.BanTime, out var data) ? data : TimeSpan.FromDays(7);
+
+        public static bool IsPortableRadioPlaying(string userId) => PortableRadioPlayingUsers.Contains(userId);
 
         // -------------------------------------------------------------------------------------------------
 
@@ -83,18 +86,21 @@ namespace RGM.Variables
             "TarkovStreet",
             "Airplane6",
             "OperationHarvest",
-            // "OperationNightFlight",
+            // "OperationNightFlight", // 맵버그가 심함
             "China",
             "CityPlusCITY",
             "Castle",
             "FNAF2",
             // "VirtualWorld",
             "SnowForest"
-        ];
+        ]; // 맵 사이즈 별로 분할 예정. (소형, 중형, 대형)
+
+        public static readonly List<string> SmallMaps = [];
+        public static readonly List<string> MediumMaps = [];
+        public static readonly List<string> LargeMaps = [];
         
         public static readonly List<string> Specials =
         [
-            //"TRRBR",
             "Moszka",
             "Agar"
         ];
@@ -146,14 +152,17 @@ namespace RGM.Variables
             },
 
             new()
-            {   
+            {
                 IsPubliced = true,
                 Name = "휴대용 라디오",
-                Description = $".구매 휴대용 라디오/<노래 이름>ㅣ이 서버에 등록된 소리 파일 중 하나를 랜덤으로 재생합니다.",
+                Description = $".구매 휴대용 라디오/<노래 이름>ㅣ지정한 소리 파일이 없으면 랜덤으로 재생합니다. 자신의 휴대용 라디오가 재생 중이면 사용할 수 없습니다.",
                 Price = 5,
-                Check = (player, _) => player.IsAlive,
+                Check = (player, _) => player.IsAlive && !IsPortableRadioPlaying(player.UserId),
                 Script = (player, arg) =>
                 {
+                    _ = AsyncScript();
+                    return;
+
                     async Task AsyncScript()
                     {
                         AudioPlayer radio = AudioManager.CreateOrGet($"Radio {player.UserId}",
@@ -166,14 +175,19 @@ namespace RGM.Variables
 
                         if (radio.TryPlay(arg, 0.5f) != null)
                             clipName = arg;
+                        else
+                            clip = radio.TryPlay(clipName, 0.5f);
 
-                        else radio.TryPlay(clipName, 0.5f);
+                        if (clip == null)
+                            return;
+
+                        var userId = player.UserId;
+                        PortableRadioPlayingUsers.Add(userId);
+                        Timing.CallDelayed((float)clip.Duration.TotalSeconds, () => PortableRadioPlayingUsers.Remove(userId));
                         await Task.Delay(200);
 
                         player.AddHint("휴대용 라디오", $"<size=20>{clipName} 재생 중..</size>", 5);
                     }
-
-                    _ = AsyncScript();
                 }
             },
 

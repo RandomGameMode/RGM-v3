@@ -12,6 +12,7 @@ using UnityEngine;
 
 namespace RGM.Modes.Abilities.Unique.Scp173.Mythic;
 
+/*
 [Ability("강박증",
     """
     40m 이내의 플레이어가 자신을 강제로 보게 하며. 보는 시간이 길어질수록 점차 강해지는 실명 효과를 부여합니다.
@@ -20,6 +21,7 @@ namespace RGM.Modes.Abilities.Unique.Scp173.Mythic;
     AbilityCategory.Mythic,
     AbilityType.MYTHIC_SCP173_COMPULSION,
     RoleAbility.Scp173)]
+    */
 
 public class Compulsion : Ability
 {

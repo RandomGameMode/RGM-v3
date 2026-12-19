@@ -10,7 +10,10 @@ using RGM.API.Features;
 
 namespace RGM.Modes.Abilities.Legend;
 
-[Ability("뱀의 손 무전기", "무전기를 든 상태로 우클릭하면 뱀의 손 지원을 부르며, 자신도 뱀의 손 소속이 됩니다. 이후 럭키비키를 획득합니다.",
+[Ability("뱀의 손 무전기", """
+                     뱀의 손 지원을 호출하는 무전기를 지급합니다.
+                     사용 시, 자신 및 관전자 전체가 뱀의 손 소속이 되며, 워크스테이션 이용 기록을 초기화합니다.
+                     """,
     AbilityCategory.Legend, AbilityType.LEGEND_SNAKEHANDRADIO)]
 public class SnakeHandRadio : Ability
 {
@@ -26,8 +29,7 @@ public class SnakeHandRadio : Ability
     }
     private void OnChangedItem(ChangedItemEventArgs ev)
     {
-        if (ev.Item?.Serial != _callSnakeHandsSerial)
-            return;
+        if (ev.Item?.Serial != _callSnakeHandsSerial) return;
         
         ev.Player.AddHint("뱀의 손 무전기", $"<b><color={ABattle.RatingColor["전설"]}>뱀의 손 무전기</color></b> 능력이 있는 <b>무전기</b>입니다!");
     }
@@ -39,10 +41,7 @@ public class SnakeHandRadio : Ability
         List<Player> deadPlayers = PlayerManager.List.Where(x => x.IsDead).ToList();
         Tools.CallSnakeHand(ev.Player, deadPlayers);
 
-        Timing.CallDelayed(1, () =>
-        {
-            ev.Player.Position = deadPlayers.FirstOrDefault()!.Position;
-        });
+        Timing.CallDelayed(1, () => ev.Player.Position = deadPlayers.FirstOrDefault()!.Position);
         
         ev.Item.Destroy();
         ev.Player.AddAbility(AbilityType.DUMMY_USEDSNAKEHANDRADIO);
