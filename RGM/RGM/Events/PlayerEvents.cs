@@ -1,5 +1,4 @@
 ﻿using CustomPlayerEffects;
-using DiscordInteraction.Discord;
 using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
@@ -18,6 +17,7 @@ using RGM.Modes.SubClass;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using RGM.Discord.API.Discord;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using static RGM.IEnumerators.ServerIEnumerator;

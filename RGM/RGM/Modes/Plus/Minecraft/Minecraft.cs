@@ -26,7 +26,7 @@ public class Minecraft : Mode
         블록은 설치할 수 있으며, 도구는 파괴 속도에 영향을 줍니다.
         """;
 
-    public override string Color => "#00FF00";
+    public override string Color => "00FF00";
     public override string Author => "Ragdoll";
 
     public static Minecraft Instance;

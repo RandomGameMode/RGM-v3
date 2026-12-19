@@ -89,7 +89,7 @@ namespace RGM.Modes.Sets.AddScp.Scps
                         yield return Timing.WaitForSeconds(1);
                     }
 
-                    yield return Timing.WaitForSeconds(60);
+                    yield return Timing.WaitForSeconds(40);
                 }
             }
 

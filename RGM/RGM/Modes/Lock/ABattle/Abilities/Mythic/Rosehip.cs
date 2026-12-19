@@ -1,11 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.Events.EventArgs.Player;
-using MEC;
 using PlayerRoles;
 using PlayerStatsSystem;
 using RGM.API.Features;
@@ -39,29 +38,26 @@ public class Rosehip : Ability
     
     private void OnChangedItem(ChangedItemEventArgs ev)
     {
-        if (ev.Item?.Serial != _serial)
-            return;
-            
+        if (ev.Item?.Serial != _serial) return;
         ev.Player.AddHint("장미칼", $"<b><color={ABattle.RatingColor["신화"]}>장미칼</color></b> 능력이 있는 <b>SCP-1509</b>입니다!");
     }
 
     private void OnHurting(HurtingEventArgs ev)
     {
-        if (ev.Attacker != Owner ||
-            ev.Player == null ||
+        // 낙하/출혈/환경 피해 등 공격자가 없는 피해에서는 ev.Attacker 가 null 이다.
+        if (ev.Player == null ||
+            ev.Attacker == null ||
             ev.Player == ev.Attacker ||
-            ev.Attacker.CurrentItem == null ||
-            ev.Attacker.CurrentItem.Serial != _serial) return;
+            ev.Attacker.CurrentItem?.Serial != _serial) return;
 
         // SCP-1509 의 근접 공격만 판정한다.
         // 장미칼을 들고 있는 동안 발생하는 다른 모든 피해(폭발, 지속 피해, 다른 능력의 피해 등)와
         // ApplyInstantKill 이 내부적으로 일으키는 Crushed 피해에도 확률 판정이 반복되던 문제를 막는다.
-        if (ev.DamageHandler.Type != DamageType.Scp1509) return;
+        if (ev.DamageHandler?.Type != DamageType.Scp1509) return;
 
         // 이미 다른 효과로 취소된 공격이나 아군에 대한 공격은 판정하지 않는다.
         if (!ev.IsAllowed ||
-            (!HitboxIdentity.IsEnemy(ev.Attacker.ReferenceHub, ev.Player.ReferenceHub) && !Server.FriendlyFire))
-            return;
+            (!HitboxIdentity.IsEnemy(ev.Attacker.ReferenceHub, ev.Player.ReferenceHub) && !Server.FriendlyFire)) return;
 
         float now = UnityEngine.Time.realtimeSinceStartup;
 
@@ -78,10 +74,12 @@ public class Rosehip : Ability
         ev.IsAllowed = false;
         if (Random.Range(0, 100) < SideChangeChance)
         {
-            Side attackerSide = ev.Attacker.Role.Type.GetSide();
-            ev.Player.Role.Set(
-                Tools.EnumToList<RoleTypeId>().GetRandomValue(x => x.GetSide() == attackerSide),
-                RoleSpawnFlags.None);
+            ev.Player.RoleManager.ServerSetRole(
+                Tools.EnumToList<RoleTypeId>().GetRandomValue(x => x.GetSide() == ev.Attacker.Role.Type.GetSide()),
+                RoleChangeReason.None);
+
+            if (ev.Player.Role.Type is RoleTypeId.None)
+                ev.Player.RoleManager.ServerSetRole(RoleTypeId.Spectator, RoleChangeReason.None);
             return;
         }
 
@@ -91,23 +89,8 @@ public class Rosehip : Ability
 
     private void PruneResolved(float now)
     {
-        if (_resolvedUntil.Count == 0)
-            return;
-
-        List<Player> expired = null;
-        foreach (KeyValuePair<Player, float> pair in _resolvedUntil)
-        {
-            if (pair.Value > now)
-                continue;
-
-            expired ??= [];
-            expired.Add(pair.Key);
-        }
-
-        if (expired == null)
-            return;
-
-        foreach (Player player in expired)
-            _resolvedUntil.Remove(player);
+        if (_resolvedUntil.Count == 0) return;
+        List<Player> expired = [.. _resolvedUntil.Where(pair => !(pair.Value > now)).Select(pair => pair.Key)];
+        expired.ForEach(x => _resolvedUntil.Remove(x));
     }
 }

@@ -5,6 +5,8 @@ VisualStudioVersion = 17.11.35208.52
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RGM", "RGM.csproj", "{DE4A6CC5-C16A-4E1D-9512-9CB02625B72B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RGM.Discord", "RGM.Discord\RGM.Discord.csproj", "{C3B3BA21-B056-4833-BF9D-BBDBD3D40C04}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,14 @@ Global
 		{DE4A6CC5-C16A-4E1D-9512-9CB02625B72B}.Release|x64.Build.0 = Release|x64
 		{DE4A6CC5-C16A-4E1D-9512-9CB02625B72B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{DE4A6CC5-C16A-4E1D-9512-9CB02625B72B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3B3BA21-B056-4833-BF9D-BBDBD3D40C04}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3B3BA21-B056-4833-BF9D-BBDBD3D40C04}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3B3BA21-B056-4833-BF9D-BBDBD3D40C04}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C3B3BA21-B056-4833-BF9D-BBDBD3D40C04}.Debug|x64.Build.0 = Debug|Any CPU
+		{C3B3BA21-B056-4833-BF9D-BBDBD3D40C04}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3B3BA21-B056-4833-BF9D-BBDBD3D40C04}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3B3BA21-B056-4833-BF9D-BBDBD3D40C04}.Release|x64.ActiveCfg = Release|Any CPU
+		{C3B3BA21-B056-4833-BF9D-BBDBD3D40C04}.Release|x64.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

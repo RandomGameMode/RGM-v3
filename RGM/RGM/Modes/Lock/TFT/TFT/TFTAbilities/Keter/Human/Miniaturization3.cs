@@ -1,8 +1,9 @@
 using UnityEngine;
 
-namespace DAONTFT.Core.TFT.Keter.Human;
+namespace RGM.Modes.Lock.TFT.Keter.Human;
 
-[TFTAbility("소인화 · 통달", "몸의 크기가 40% 줄어듭니다.", TFTAbilityLevel.Keter, TFTAbilityCategory.Human, TFTAbilityPoint.Once, TFTAbilityType.Miniaturization3, "👤")]
+[TFTAbility("소인화 · 통달", "몸의 크기가 40% 줄어듭니다.",
+    TFTAbilityLevel.Keter, TFTAbilityCategory.Human, TFTAbilityPoint.Once, TFTAbilityType.Miniaturization3, "👤")]
 public class Miniaturization3 : TFTAbility
 {
     public override void OnEnabled()

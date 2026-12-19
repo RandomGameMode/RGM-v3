@@ -1,5 +1,4 @@
 ﻿using AdminToys;
-using DiscordInteraction.Discord;
 using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
@@ -21,7 +20,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using RGM.Modes;
+using RGM.Discord.API.Discord;
 using UnityEngine;
 using Random = UnityEngine.Random;
 using static RGM.Variables.Variable;
@@ -355,6 +354,7 @@ namespace RGM.API.Features
         public static IEnumerator<float> SetWinner(List<Player> playerList, int amount)
         {
             const bool isPreSeason = false; // 프리시즌 때 마다 Toggle. True 시 EXP 지급을 pass.
+            // 랜덤게임모드 시즌 3 정식 시작 일자: 2027년 1월 7일. 그 전까지는 프리시즌 운영
             if (IsWinnerSelected || Main.Instance.Config.FixedModes.Any()) yield break;
 
             IsWinnerSelected = true;
@@ -1086,7 +1086,7 @@ namespace RGM.API.Features
 
         public static IEnumerator<float> DoRocket(Player attacker, Player player, float speed = 1f)
         {
-            float elapsed = 0f;
+            var elapsed = 0f;
             while (player.Role != RoleTypeId.Spectator)
             {
                 player.Position += Vector3.up * speed;
@@ -1097,11 +1097,25 @@ namespace RGM.API.Features
                     grenade.FuseTime = 0.2f;
                     grenade.SpawnActive(player.Position, attacker);
                     GodModePlayers.Remove(player);
+
+                    // 첫 공격 개시 이후 지속적으로 치명 피해를 적용하고,
+                    // 3초가 지나도 죽지 않았다면 강제로 관전자로 전환
+                    const float damageInterval = 0.1f;
+                    const float forceSpectatorDelay = 3f;
+                    var attackElapsed = 0f;
+
                     while (player.IsAlive)
                     {
+                        if (attackElapsed >= forceSpectatorDelay)
+                        {
+                            player.Role.Set(RoleTypeId.Spectator);
+                            break;
+                        }
+
                         ApplyLethalDamage.Apply(attacker, player);
-                        player.Role.Set(RoleTypeId.Spectator);
-                        yield return Timing.WaitForSeconds(0.1f);
+
+                        yield return Timing.WaitForSeconds(damageInterval);
+                        attackElapsed += damageInterval;
                     }
 
                     yield break;

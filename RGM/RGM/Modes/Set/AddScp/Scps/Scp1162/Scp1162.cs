@@ -18,14 +18,14 @@ namespace RGM.Modes.Sets.AddScp.Scps
             Timing.RunCoroutine(OnStarted());
         }
 
-        public static IEnumerator<float> OnStarted()
+        private static IEnumerator<float> OnStarted()
         {
             Tools.LoadMap("Scp1162");
 
             yield return 0;
         }
 
-        public static void OnDroppedItem(DroppedItemEventArgs ev)
+        private static void OnDroppedItem(DroppedItemEventArgs ev)
         {
             if (Physics.Raycast(
                     ev.Player.ReferenceHub.PlayerCameraReference.position +
@@ -38,19 +38,17 @@ namespace RGM.Modes.Sets.AddScp.Scps
                     List<ItemType> ItemList = Tools.EnumToList<ItemType>();
                     ItemType Item = ItemList.GetRandomValue();
 
-                    int rand = UnityEngine.Random.Range(1, 101);
+            var rand = Random.Range(1, 101);
 
-                    if (0 < rand && rand < 3)
-                    {
-                        ev.Player.EnableEffect(EffectType.SeveredHands, 1, 50);
-                    }
-                    else
-                    {
-                        ev.Pickup.Destroy();
-                        Item CurrentItem = ev.Player.AddItem(Item);
-                        ev.Player.DropItem(CurrentItem);
-                    }
-                }
+            if (rand == 77)
+            {
+                ev.Player.Kill("탕진했습니다...");
+            }
+            else
+            {
+                ev.Pickup.Destroy();
+                var currentItem = ev.Player.AddItem(item);
+                ev.Player.DropItem(currentItem);
             }
         }
     }
