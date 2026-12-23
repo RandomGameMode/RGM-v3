@@ -12,7 +12,7 @@ public class ScientistSpeedRun : Ability
 {
     public override void OnEnabled()
     {
-        Owner.Position = Door.Get(DoorType.EscapeSecondary).Position + Vector3.up * 1.5f;
+        Owner.Position = Door.Get(DoorType.SurfaceExteriorSingleDoor).Position + Vector3.up * 1.5f;
         Timing.CallDelayed(Timing.WaitForOneFrame, () => Owner.RemoveAbility(this));
     }
 }
