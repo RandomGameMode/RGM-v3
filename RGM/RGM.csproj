@@ -916,166 +916,166 @@
   </ItemGroup>
   <ItemGroup>
     <Reference Include="0Harmony">
-      <HintPath>$(EXILED_REFERENCES_NEW)\0Harmony.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\0Harmony.dll</HintPath>
     </Reference>
     <Reference Include="Assembly-CSharp">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Assembly-CSharp-firstpass">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Assembly-CSharp-firstpass.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Assembly-CSharp-firstpass.dll</HintPath>
     </Reference>
     <Reference Include="Caress">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Caress.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Caress.dll</HintPath>
     </Reference>
     <Reference Include="CommandSystem.Core, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>$(EXILED_REFERENCES_NEW)\CommandSystem.Core.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\CommandSystem.Core.dll</HintPath>
     </Reference>
     <Reference Include="DigitalDust">
-      <HintPath>$(EXILED_REFERENCES_NEW)\DigitalDust.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\DigitalDust.dll</HintPath>
     </Reference>
     <Reference Include="DiscordGameSDK">
-      <HintPath>$(EXILED_REFERENCES_NEW)\DiscordGameSDK.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\DiscordGameSDK.dll</HintPath>
     </Reference>
     <Reference Include="Exiled.API">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.API.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Exiled.API.dll</HintPath>
     </Reference>
     <Reference Include="Exiled.CreditTags">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.CreditTags.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Exiled.CreditTags.dll</HintPath>
     </Reference>
     <Reference Include="Exiled.CustomItems">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.CustomItems.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Exiled.CustomItems.dll</HintPath>
     </Reference>
     <Reference Include="Exiled.CustomRoles">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.CustomRoles.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Exiled.CustomRoles.dll</HintPath>
     </Reference>
     <Reference Include="Exiled.Events">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.Events.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Exiled.Events.dll</HintPath>
     </Reference>
     <Reference Include="Exiled.Loader">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.Loader.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Exiled.Loader.dll</HintPath>
     </Reference>
     <Reference Include="Exiled.Permissions">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.Permissions.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Exiled.Permissions.dll</HintPath>
     </Reference>
     <Reference Include="HintServiceMeow">
-      <HintPath>$(EXILED_REFERENCES_NEW)\HintServiceMeow.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\HintServiceMeow.dll</HintPath>
     </Reference>
     <Reference Include="LabApi">
-      <HintPath>$(EXILED_REFERENCES_NEW)\LabApi.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\LabApi.dll</HintPath>
     </Reference>
     <Reference Include="LiteNetLib4Mirror">
-      <HintPath>$(EXILED_REFERENCES_NEW)\LiteNetLib4Mirror.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\LiteNetLib4Mirror.dll</HintPath>
     </Reference>
     <Reference Include="MER">
-      <HintPath>$(EXILED_REFERENCES_NEW)\MER.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\MER.dll</HintPath>
     </Reference>
     <!--    <Reference Include="LabApiExtensions">
-      <HintPath>$(EXILED_REFERENCES_NEW)\LabApiExtensions.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\LabApiExtensions.dll</HintPath>
     </Reference>-->
     <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=9.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>$(EXILED_REFERENCES_NEW)\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
     </Reference>
     <Reference Include="Mirror">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Mirror.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Mirror.dll</HintPath>
     </Reference>
     <Reference Include="NAudio.Core, Version=2.2.1.0, Culture=neutral, PublicKeyToken=e279aa5131008a41, processorArchitecture=MSIL">
       <HintPath>packages\NAudio.Core.2.2.1\lib\netstandard2.0\NAudio.Core.dll</HintPath>
     </Reference>
     <Reference Include="netstandard" />
     <Reference Include="Newtonsoft.Json">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Newtonsoft.Json.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="Northwood.SCPSL">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Northwood.SCPSL-Publicized.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Northwood.SCPSL-Publicized.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Northwood.Snake">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Northwood.Snake.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Northwood.Snake.dll</HintPath>
     </Reference>
     <Reference Include="Northwood.Versioning">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Northwood.Versioning.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Northwood.Versioning.dll</HintPath>
     </Reference>
     <Reference Include="NorthwoodLib">
-      <HintPath>$(EXILED_REFERENCES_NEW)\NorthwoodLib.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\NorthwoodLib.dll</HintPath>
     </Reference>
     <Reference Include="NVorbis">
-      <HintPath>$(EXILED_REFERENCES_NEW)\NVorbis.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\NVorbis.dll</HintPath>
     </Reference>
     <Reference Include="Pooling">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Pooling.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Pooling.dll</HintPath>
     </Reference>
     <Reference Include="SecretAPI">
-      <HintPath>$(EXILED_REFERENCES_NEW)\SecretAPI.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\SecretAPI.dll</HintPath>
     </Reference>
     <Reference Include="SecretLabNAudio.Core">
-      <HintPath>$(EXILED_REFERENCES_NEW)\SecretLabNAudio.Core.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\SecretLabNAudio.Core.dll</HintPath>
     </Reference>
     <Reference Include="SecretLabNAudio.FFmpeg">
-      <HintPath>$(EXILED_REFERENCES_NEW)\SecretLabNAudio.FFmpeg.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\SecretLabNAudio.FFmpeg.dll</HintPath>
     </Reference>
     <Reference Include="SemanticVersioning">
-      <HintPath>$(EXILED_REFERENCES_NEW)\SemanticVersioning.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\SemanticVersioning.dll</HintPath>
     </Reference>
     <Reference Include="StandardAssets">
-      <HintPath>$(EXILED_REFERENCES_NEW)\StandardAssets.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\StandardAssets.dll</HintPath>
     </Reference>
     <Reference Include="SteamUtils">
-      <HintPath>$(EXILED_REFERENCES_NEW)\SteamUtils.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\SteamUtils.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Memory">
-      <HintPath>$(EXILED_REFERENCES_NEW)\System.Memory.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\System.Memory.dll</HintPath>
     </Reference>
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="Unity.TextMeshPro">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Unity.TextMeshPro.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Unity.TextMeshPro.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine">
-      <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\UnityEngine.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.AIModule">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.AIModule.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\UnityEngine.AIModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.AnimationModule">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.AnimationModule.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\UnityEngine.AnimationModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.AudioModule">
-      <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.AudioModule.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\UnityEngine.AudioModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\UnityEngine.CoreModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.ParticleSystemModule">
-      <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.ParticleSystemModule.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\UnityEngine.ParticleSystemModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.PhysicsModule">
-      <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.PhysicsModule.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\UnityEngine.PhysicsModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\UnityEngine.TextRenderingModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.UI">
-      <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.UI.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\UnityEngine.UI.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.UIElementsModule">
-      <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.UIElementsModule.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\UnityEngine.UIElementsModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.UnityWebRequestModule">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.UnityWebRequestModule.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\UnityEngine.UnityWebRequestModule.dll</HintPath>
     </Reference>
     <Reference Include="Utf8Json">
-      <HintPath>$(EXILED_REFERENCES_NEW)\Utf8Json.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\Utf8Json.dll</HintPath>
     </Reference>
     <Reference Include="YamlDotNet, Version=11.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
-      <HintPath>$(EXILED_REFERENCES_NEW)\YamlDotNet.dll</HintPath>
+      <HintPath>$(EXILED_REFERENCES)\YamlDotNet.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
