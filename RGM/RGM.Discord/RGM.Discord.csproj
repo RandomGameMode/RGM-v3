@@ -34,50 +34,50 @@
     </PropertyGroup>
     <ItemGroup>
         <Reference Include="CommandSystem.Core">
-          <HintPath>$(EXILED_REFERENCES_NEW)\CommandSystem.Core.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\CommandSystem.Core.dll</HintPath>
         </Reference>
         <Reference Include="DigitalDust">
-            <HintPath>$(EXILED_REFERENCES_NEW)\DigitalDust.dll</HintPath>
+            <HintPath>$(EXILED_REFERENCES)\DigitalDust.dll</HintPath>
         </Reference>
         <Reference Include="Exiled.API">
-          <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.API.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\Exiled.API.dll</HintPath>
         </Reference>
         <Reference Include="Exiled.CreditTags">
-          <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.CreditTags.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\Exiled.CreditTags.dll</HintPath>
         </Reference>
         <Reference Include="Exiled.CustomItems">
-          <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.CustomItems.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\Exiled.CustomItems.dll</HintPath>
         </Reference>
         <Reference Include="Exiled.CustomRoles">
-          <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.CustomRoles.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\Exiled.CustomRoles.dll</HintPath>
         </Reference>
         <Reference Include="Exiled.Events">
-          <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.Events.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\Exiled.Events.dll</HintPath>
         </Reference>
         <Reference Include="Exiled.Loader">
-          <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.Loader.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\Exiled.Loader.dll</HintPath>
         </Reference>
         <Reference Include="Exiled.Permissions">
-          <HintPath>$(EXILED_REFERENCES_NEW)\Exiled.Permissions.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\Exiled.Permissions.dll</HintPath>
         </Reference>
         <Reference Include="LabApi">
-          <HintPath>$(EXILED_REFERENCES_NEW)\LabApi.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\LabApi.dll</HintPath>
         </Reference>
         <Reference Include="Mirror">
-          <HintPath>$(EXILED_REFERENCES_NEW)\Mirror.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\Mirror.dll</HintPath>
         </Reference>
         <Reference Include="Newtonsoft.Json">
-          <HintPath>$(EXILED_REFERENCES_NEW)\Newtonsoft.Json.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\Newtonsoft.Json.dll</HintPath>
         </Reference>
         <Reference Include="Northwood.SCPSL">
-            <HintPath>$(EXILED_REFERENCES_NEW)\Northwood.SCPSL-Publicized.dll</HintPath>
+            <HintPath>$(EXILED_REFERENCES)\Northwood.SCPSL-Publicized.dll</HintPath>
             <Private>False</Private>
         </Reference>
         <Reference Include="NorthwoodLib">
-          <HintPath>$(EXILED_REFERENCES_NEW)\NorthwoodLib.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\NorthwoodLib.dll</HintPath>
         </Reference>
         <Reference Include="System.Net.Http">
-            <HintPath>$(EXILED_REFERENCES_NEW)\System.Net.Http.dll</HintPath>
+            <HintPath>$(EXILED_REFERENCES)\System.Net.Http.dll</HintPath>
         </Reference>
         <ProjectReference Include="..\RGM.csproj">
           <Project>{de4a6cc5-c16a-4e1d-9512-9cb02625b72b}</Project>
@@ -88,13 +88,13 @@
         <Reference Include="System.Data"/>
         <Reference Include="System.Xml"/>
         <Reference Include="UnityEngine">
-            <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.dll</HintPath>
+            <HintPath>$(EXILED_REFERENCES)\UnityEngine.dll</HintPath>
         </Reference>
         <Reference Include="UnityEngine.CoreModule">
-            <HintPath>$(EXILED_REFERENCES_NEW)\UnityEngine.CoreModule.dll</HintPath>
+            <HintPath>$(EXILED_REFERENCES)\UnityEngine.CoreModule.dll</HintPath>
         </Reference>
         <Reference Include="YamlDotNet">
-          <HintPath>$(EXILED_REFERENCES_NEW)\YamlDotNet.dll</HintPath>
+          <HintPath>$(EXILED_REFERENCES)\YamlDotNet.dll</HintPath>
         </Reference>
     </ItemGroup>
     <ItemGroup>
