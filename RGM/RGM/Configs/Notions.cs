@@ -20,7 +20,7 @@
 """
 <size=120><b><color=#e5dd84>❓</color> ({Logo}) <color=#84e5db>❓</color></b></size>
 <size=80><b>[RGM] 랜덤게임모드</b></size> <size=25>(ver. {Version})</size>
-<align=right><size=20><b>시즌 2) 체스판 왕좌의 주인은 누구일까?</b></size></align>
+<align=right><size=20><b>Pre-Season</b></size></align>
 <align=left>
 Exp: {Exp}
 랜덤코인: {RC}

@@ -88,7 +88,7 @@ namespace RGM.Events
             Timing.RunCoroutine(IsFallDown());
             Timing.RunCoroutine(Ball());
 
-            var rand = Random.Range(1, 6);
+            var rand = Random.Range(1, 5);
 
             switch (rand)
             {
@@ -100,10 +100,6 @@ namespace RGM.Events
                     break;
                 case 3:
                     SelectMode = "SecretVote";
-                    break;
-                case 4:
-                    SelectMode = "FightVote";
-                    Server.FriendlyFire = true;
                     break;
                 default:
                     SelectMode = "MostVote";
