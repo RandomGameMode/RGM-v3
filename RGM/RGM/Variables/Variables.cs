@@ -77,25 +77,48 @@ namespace RGM.Variables
         [
             "BarotraumaWinterhalter3",
             "City17v3",
-            "DeathInAir4",
-            "NoMercyCP1v1",
-            "Airship",
-            "Lighthouse1",
-            "TarkovStreet",
-            "Airplane6",
-            "OperationHarvest",
+            "DeathInAir4",//
+            "NoMercyCP1v1",//
+            "Airship",//
+            "Lighthouse1",//
+            "TarkovStreet",//
+            "Airplane6", //
+            "OperationHarvest", //
             // "OperationNightFlight", // 맵버그가 심함
-            "China",
-            "CityPlusCITY",
-            "Castle",
-            "FNAF2",
-            // "VirtualWorld",
-            "SnowForest"
+            "China", //
+            "CityPlusCITY", //
+            "Castle",//
+            "FNAF2", //
+            // "VirtualWorld", //
+            "SnowForest" //
         ]; // 맵 사이즈 별로 분할 예정. (소형, 중형, 대형)
 
-        public static readonly List<string> SmallMaps = [];
-        public static readonly List<string> MediumMaps = [];
-        public static readonly List<string> LargeMaps = [];
+        public static readonly List<string> SmallMaps =
+        [
+            "Lighthouse1",
+            "TarkovStreet", 
+            "Airplane6",
+            "FNAF2"
+        ];
+
+        public static readonly List<string> MediumMaps =
+        [
+            "SnowForest",
+            "NoMercyCP1v1",
+            // "VirtualWorld",
+            "Airship"
+        ];
+
+        public static readonly List<string> LargeMaps =
+        [
+            "China",
+            "CityPlusCITY",
+            "OperationHarvest",
+            "DeathInAir4",
+            "Castle",
+            "BarotraumaWinterhalter3",
+            "City17v3"
+        ];
         
         public static readonly List<string> Specials =
         [
